@@ -5,11 +5,12 @@ import { defineConfig } from 'vite'
 import { jonbeoMsw } from './experiments/jonbeo-msw/server.ts'
 import { dashboardRefresh } from './experiments/dashboard-refresh/server.ts'
 import { jobStatus } from './experiments/job-status/server.ts'
+import { frameworkTickets } from './experiments/framework-tickets/server.ts'
 
 const input = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwind(), dashboardRefresh(mode === 'test'), jobStatus(mode === 'test'), jonbeoMsw()],
+  plugins: [react(), tailwind(), dashboardRefresh(mode === 'test'), jobStatus(mode === 'test'), jonbeoMsw(), frameworkTickets()],
   resolve: { alias: { '@': input('./experiments/brand-theme/shadcn') } },
   optimizeDeps: { entries: ['index.html', 'experiments/**/index.html'] },
   build: {
@@ -33,6 +34,8 @@ export default defineConfig(({ mode }) => ({
         'chart-split': input('./experiments/chart-loading/split/index.html'),
         'chart-observer': input('./experiments/chart-loading/observer/index.html'),
         'chart-idle': input('./experiments/chart-loading/idle/index.html'),
+        'framework-tickets': input('./experiments/framework-tickets/index.html'),
+        'framework-tickets-react': input('./experiments/framework-tickets/react/index.html'),
       },
     },
   },

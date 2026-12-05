@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run build:frameworks && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "playwright test",
     "measure:charts": "node scripts/measure-chart-loading.mjs",
@@ -12,10 +12,13 @@
     "measure:state": "node scripts/measure-state-subscription.mjs",
     "measure:refresh": "node scripts/measure-dashboard-refresh.mjs",
     "measure:job-status": "node scripts/measure-job-status.mjs",
-    "measure:msw": "node scripts/measure-jonbeo-msw.mjs"
+    "measure:msw": "node scripts/measure-jonbeo-msw.mjs",
+    "build:frameworks": "npm run build --workspaces",
+    "measure:frameworks": "node scripts/measure-framework-tickets.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-query": "^5.108.4",
     "chart.js": "^4.6.2",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
@@ -37,5 +40,8 @@
     "@vitejs/plugin-react": "^6.3.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.8"
-  }
+  },
+  "workspaces": [
+    "frameworks/*"
+  ]
 }
