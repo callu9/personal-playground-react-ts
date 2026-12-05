@@ -17,3 +17,6 @@
 .tradeoffs div { border: 1px solid #d3e1dc; border-radius: .65rem; background: #fff; padding: .8rem; }
 .tradeoffs dt { font-weight: 700; }
 .tradeoffs dd { margin: .35rem 0 0; color: #415b55; font-size: .875rem; }
+.axisTable td { min-width: 9rem; vertical-align: top; }
+.axisTable th[scope='row'] { min-width: 7rem; vertical-align: top; }
+.tradeoffRow td { background: #f6faf8; color: #415b55; font-size: .875rem; }
