@@ -8,6 +8,7 @@
     ],
     "module": "ESNext",
     "moduleResolution": "Bundler",
+    "customConditions": ["playground-source"],
     "jsx": "react-jsx",
     "strict": true,
     "skipLibCheck": true,
@@ -28,5 +29,9 @@
     "vite.config.ts",
     "playwright.config.ts",
     "tests"
+  ],
+  "exclude": [
+    "**/node_modules",
+    "**/dist"
   ]
 }

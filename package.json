@@ -13,8 +13,9 @@
     "measure:refresh": "node scripts/measure-dashboard-refresh.mjs",
     "measure:job-status": "node scripts/measure-job-status.mjs",
     "measure:msw": "node scripts/measure-jonbeo-msw.mjs",
-    "build:frameworks": "npm run build --workspaces",
-    "measure:frameworks": "node scripts/measure-framework-tickets.mjs"
+    "build:frameworks": "npm run build --workspaces --if-present",
+    "measure:frameworks": "node scripts/measure-framework-tickets.mjs",
+    "measure:packages": "node scripts/measure-design-system-packages.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -42,6 +43,8 @@
     "vite": "^8.3.8"
   },
   "workspaces": [
-    "frameworks/*"
+    "frameworks/*",
+    "experiments/design-system-packages/packages/*",
+    "experiments/design-system-packages/apps/*"
   ]
 }

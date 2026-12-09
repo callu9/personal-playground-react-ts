@@ -1,0 +1,517 @@
+{
+  "environment": {
+    "platform": "darwin 27.2.0 arm64",
+    "cpu": "Apple M2",
+    "cores": 8,
+    "memoryGiB": 24,
+    "node": "v24.18.0",
+    "npm": "11.16.0",
+    "chrome": "158.0.8127.109",
+    "react": "19.3.1",
+    "vite": "8.3.8",
+    "typescript": "7.0.2"
+  },
+  "protocol": {
+    "runs": 5,
+    "flows": 3,
+    "sandbox": "copies of the committed package and consumer under test-results/, installed with npm offline; peer dependencies are not installed, React comes from the repository root",
+    "build": "vite build and tsc run as separate Node processes (CLI), so each time includes Node start and config loading",
+    "propagation": "starts after the UI source edit is written and ends when the consumer build output contains the new marker; includes version bump, package build, pack and install, not dev-server reload or human time"
+  },
+  "consumption": {
+    "uiDistIndexJsBytes": 970,
+    "tarball": {
+      "fileCount": 8,
+      "files": [
+        "dist/Badge.d.ts",
+        "dist/Button.d.ts",
+        "dist/Card.d.ts",
+        "dist/index.d.ts",
+        "dist/index.js",
+        "dist/meta.d.ts",
+        "dist/styles.css",
+        "package.json"
+      ]
+    },
+    "premises": {
+      "monorepo": {
+        "type": "symlink",
+        "resolvesTo": "packages/ui",
+        "visibleEntries": [
+          "dist",
+          "package.json",
+          "src",
+          "tsconfig.build.json",
+          "tsconfig.json",
+          "vite.config.ts"
+        ]
+      },
+      "multirepo": {
+        "type": "directory",
+        "resolvesTo": "node_modules/@playground/ds-ui",
+        "visibleEntries": [
+          "dist",
+          "package.json"
+        ]
+      }
+    },
+    "rows": [
+      {
+        "mode": "source",
+        "typecheck": {
+          "ok": true,
+          "errors": 0
+        },
+        "build": {
+          "ok": true,
+          "ms": {
+            "median": 163.9,
+            "min": 159,
+            "max": 168.8,
+            "runs": 5
+          }
+        },
+        "bundle": {
+          "jsGzipBytes": 68227,
+          "cssHasToken": true,
+          "uiBuild": "build-0"
+        },
+        "page": {
+          "rendered": true,
+          "styled": true,
+          "errors": []
+        }
+      },
+      {
+        "mode": "dist",
+        "typecheck": {
+          "ok": true,
+          "errors": 0
+        },
+        "build": {
+          "ok": true,
+          "ms": {
+            "median": 158.4,
+            "min": 154.4,
+            "max": 170.9,
+            "runs": 5
+          }
+        },
+        "bundle": {
+          "jsGzipBytes": 68229,
+          "cssHasToken": true,
+          "uiBuild": "build-0"
+        },
+        "page": {
+          "rendered": true,
+          "styled": true,
+          "errors": []
+        }
+      },
+      {
+        "mode": "packed",
+        "typecheck": {
+          "ok": true,
+          "errors": 0
+        },
+        "build": {
+          "ok": true,
+          "ms": {
+            "median": 162.1,
+            "min": 160,
+            "max": 173.6,
+            "runs": 5
+          }
+        },
+        "bundle": {
+          "jsGzipBytes": 68229,
+          "cssHasToken": true,
+          "uiBuild": "build-0"
+        },
+        "page": {
+          "rendered": true,
+          "styled": true,
+          "errors": []
+        }
+      }
+    ]
+  },
+  "propagation": [
+    {
+      "mode": "source",
+      "flows": 3,
+      "reflected": 3,
+      "steps": [
+        {
+          "name": "consumer build",
+          "ms": {
+            "median": 157.6,
+            "min": 156.8,
+            "max": 161.4,
+            "runs": 3
+          }
+        }
+      ],
+      "totalMs": {
+        "median": 157.6,
+        "min": 156.8,
+        "max": 161.4,
+        "runs": 3
+      }
+    },
+    {
+      "mode": "dist",
+      "flows": 3,
+      "reflected": 3,
+      "steps": [
+        {
+          "name": "ui build",
+          "ms": {
+            "median": 292.4,
+            "min": 289.2,
+            "max": 297.1,
+            "runs": 3
+          }
+        },
+        {
+          "name": "consumer build",
+          "ms": {
+            "median": 156.9,
+            "min": 154.1,
+            "max": 173.4,
+            "runs": 3
+          }
+        }
+      ],
+      "totalMs": {
+        "median": 446.5,
+        "min": 446.1,
+        "max": 470.5,
+        "runs": 3
+      }
+    },
+    {
+      "mode": "packed",
+      "flows": 3,
+      "reflected": 3,
+      "steps": [
+        {
+          "name": "version bump",
+          "ms": {
+            "median": 195.5,
+            "min": 192.1,
+            "max": 317.6,
+            "runs": 3
+          }
+        },
+        {
+          "name": "ui build",
+          "ms": {
+            "median": 288.1,
+            "min": 282.1,
+            "max": 292.1,
+            "runs": 3
+          }
+        },
+        {
+          "name": "pack",
+          "ms": {
+            "median": 183.2,
+            "min": 183,
+            "max": 184.7,
+            "runs": 3
+          }
+        },
+        {
+          "name": "install",
+          "ms": {
+            "median": 197.7,
+            "min": 196.9,
+            "max": 210.8,
+            "runs": 3
+          }
+        },
+        {
+          "name": "consumer build",
+          "ms": {
+            "median": 157.6,
+            "min": 154.1,
+            "max": 162.8,
+            "runs": 3
+          }
+        }
+      ],
+      "totalMs": {
+        "median": 1017.9,
+        "min": 1012.4,
+        "max": 1168.1,
+        "runs": 3
+      }
+    }
+  ],
+  "breaking": {
+    "baseline": {
+      "monorepoSource": 0,
+      "monorepoDist": 0,
+      "packed": 0
+    },
+    "afterRename": {
+      "monorepoSource": 2,
+      "monorepoDistBeforeRebuild": 0,
+      "packedStillOnV1": 0,
+      "monorepoDistAfterRebuild": 2,
+      "packedAfterUpgrade": 2
+    },
+    "fixed": {
+      "monorepoSource": 0,
+      "monorepoDist": 0,
+      "packed": 0,
+      "builds": true
+    },
+    "upgradeInstalled": true,
+    "changedFiles": {
+      "ui": [
+        "package.json",
+        "src/Button.tsx",
+        "src/Card.tsx"
+      ],
+      "monorepoApp": [
+        "src/main.tsx"
+      ],
+      "packedApp": [
+        "package-lock.json",
+        "package.json",
+        "src/main.tsx"
+      ]
+    }
+  },
+  "defects": {
+    "files": {
+      "tarballHasStyles": false,
+      "uiDistIndexJsBytes": 970,
+      "source": {
+        "typecheck": {
+          "ok": true,
+          "errors": 0,
+          "error": null
+        },
+        "build": {
+          "ok": true,
+          "error": null
+        },
+        "cssHasToken": true,
+        "page": {
+          "rendered": true,
+          "styled": true,
+          "errors": []
+        }
+      },
+      "dist": {
+        "typecheck": {
+          "ok": true,
+          "errors": 0,
+          "error": null
+        },
+        "build": {
+          "ok": true,
+          "error": null
+        },
+        "cssHasToken": true,
+        "page": {
+          "rendered": true,
+          "styled": true,
+          "errors": []
+        }
+      },
+      "packed": {
+        "typecheck": {
+          "ok": true,
+          "errors": 0,
+          "error": null
+        },
+        "build": {
+          "ok": false,
+          "error": "Error: [vite]: Rolldown failed to resolve import \"@playground/ds-ui/styles.css\" from \"<repo>/test-results/design-system-packages-work/defect-files-packed/src/main.tsx\"."
+        }
+      }
+    },
+    "bundledReact": {
+      "tarballHasStyles": true,
+      "uiDistIndexJsBytes": 2789,
+      "source": {
+        "typecheck": {
+          "ok": true,
+          "errors": 0,
+          "error": null
+        },
+        "build": {
+          "ok": true,
+          "error": null
+        },
+        "cssHasToken": true,
+        "page": {
+          "rendered": true,
+          "styled": true,
+          "errors": []
+        }
+      },
+      "dist": {
+        "typecheck": {
+          "ok": true,
+          "errors": 0,
+          "error": null
+        },
+        "build": {
+          "ok": true,
+          "error": null
+        },
+        "cssHasToken": true,
+        "page": {
+          "rendered": false,
+          "styled": false,
+          "errors": [
+            "Cannot read properties of null (reading 'useState')"
+          ]
+        }
+      },
+      "packed": {
+        "typecheck": {
+          "ok": true,
+          "errors": 0,
+          "error": null
+        },
+        "build": {
+          "ok": true,
+          "error": null
+        },
+        "cssHasToken": true,
+        "page": {
+          "rendered": false,
+          "styled": false,
+          "errors": [
+            "Cannot read properties of null (reading 'useState')"
+          ]
+        }
+      }
+    },
+    "sideEffects": {
+      "tarballHasStyles": true,
+      "uiDistIndexJsBytes": 970,
+      "source": {
+        "typecheck": {
+          "ok": true,
+          "errors": 0,
+          "error": null
+        },
+        "build": {
+          "ok": true,
+          "error": null
+        },
+        "cssHasToken": true,
+        "page": {
+          "rendered": true,
+          "styled": true,
+          "errors": []
+        }
+      },
+      "dist": {
+        "typecheck": {
+          "ok": true,
+          "errors": 0,
+          "error": null
+        },
+        "build": {
+          "ok": true,
+          "error": null
+        },
+        "cssHasToken": true,
+        "page": {
+          "rendered": true,
+          "styled": true,
+          "errors": []
+        }
+      },
+      "packed": {
+        "typecheck": {
+          "ok": true,
+          "errors": 0,
+          "error": null
+        },
+        "build": {
+          "ok": true,
+          "error": null
+        },
+        "cssHasToken": true,
+        "page": {
+          "rendered": true,
+          "styled": true,
+          "errors": []
+        }
+      }
+    },
+    "deepImport": {
+      "withExports": {
+        "ok": false,
+        "error": "src/deep.ts(1,24): error TS2307: Cannot find module '@playground/ds-ui/src/Button' or its corresponding type declarations."
+      },
+      "withoutExports": {
+        "ok": true,
+        "error": null
+      }
+    }
+  },
+  "workspace": {
+    "specs": [
+      {
+        "spec": "workspace:*",
+        "install": {
+          "ok": false,
+          "error": "npm error code EUNSUPPORTEDPROTOCOL"
+        },
+        "linked": false
+      },
+      {
+        "spec": "*",
+        "install": {
+          "ok": true,
+          "error": null
+        },
+        "linked": true
+      },
+      {
+        "spec": "^2.0.0",
+        "install": {
+          "ok": false,
+          "error": "npm error code ENOTCACHED"
+        },
+        "linked": false
+      }
+    ],
+    "buildOrder": [
+      {
+        "workspaces": [
+          "packages/*",
+          "apps/*"
+        ],
+        "ok": true,
+        "error": null,
+        "built": [
+          "@playground/ds-ui",
+          "@playground/ds-consumer"
+        ]
+      },
+      {
+        "workspaces": [
+          "apps/*",
+          "packages/*"
+        ],
+        "ok": false,
+        "error": "Error: [vite]: Rolldown failed to resolve import \"@playground/ds-ui\" from \"<repo>/test-results/design-system-packages-work/order-apps-first/apps/consumer/src/main.tsx\".",
+        "built": [
+          "@playground/ds-consumer",
+          "@playground/ds-ui"
+        ]
+      }
+    ]
+  }
+}
