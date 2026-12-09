@@ -1,0 +1,15 @@
+:root {
+  --ds-color-primary: #3b4cca;
+  --ds-color-ok: #1f7a4d;
+  --ds-color-warn: #a35a00;
+  --ds-space: 0.75rem;
+}
+.ds-button { padding: 0.4rem var(--ds-space); border: 1px solid var(--ds-color-primary); border-radius: 6px; font: inherit; cursor: pointer; }
+.ds-button--primary { background: var(--ds-color-primary); color: #fff; }
+.ds-button--quiet { background: transparent; color: var(--ds-color-primary); }
+.ds-badge { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.85rem; color: #fff; }
+.ds-badge--ok { background: var(--ds-color-ok); }
+.ds-badge--warn { background: var(--ds-color-warn); }
+.ds-card { padding: var(--ds-space); border: 1px solid #d0d4dc; border-radius: 8px; }
+.ds-card > header { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space); }
+.ds-card h3 { margin: 0; font-size: 1rem; }

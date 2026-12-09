@@ -29,6 +29,18 @@
           <span class="finding">일상 운영 화면의 기본값은 고정 3초입니다. 정상 전달에서 20.6건/분/탭이었고, 낮은 지연이 필요한 관제에는 집중 갱신 p95 70 ms의 SSE가 유리했습니다.</span>
           <span class="arrow" aria-hidden="true">↗</span>
         </a>
+        <a href="/experiments/design-system-packages/">
+          <span class="card-title" lang="en">Design system packages: monorepo and multirepo</span>
+          <span class="problem">디자인시스템 UI 패키지를 같은 저장소에서 링크로 받을 때와 설치한 파일로 받을 때, 변경이 소비 앱에 닿는 과정은 어떻게 다르고 왜 그럴까?</span>
+          <span class="finding">모노레포는 UI를 고친 뒤 소비 앱에 1단계 약 160 ms로 반영됐고, 설치한 패키지 파일로 받는 멀티레포 모의는 5단계 약 1.0초였습니다. 배포 파일에서 CSS가 빠진 결함은 멀티레포에서만 빌드가 실패했습니다.</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="/experiments/framework-tickets/">
+          <span class="card-title" lang="en">React habits in Vue and Angular</span>
+          <span class="problem">React로 익힌 습관을 Vue와 Angular로 옮기면 무엇이 그대로 되고 무엇이 조용히 틀어질까?</span>
+          <span class="finding">Vue는 React 295줄 대비 289줄, JS gzip 53.3 kB로 가장 적게 바뀌었습니다. 페이지를 나누면 세 후보 모두 입력 반응이 64 ms 이하였고, 습관 여섯 개는 오류 없이 화면만 틀렸습니다.</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
         <a href="/experiments/job-status/">
           <span class="card-title" lang="en">Job status polling</span>
           <span class="problem">장시간 작업의 상태를 폴링으로 보여 줄 때 요청 제한과 취소 응답 시간까지 감당할 수 있을까?</span>

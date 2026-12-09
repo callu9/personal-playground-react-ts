@@ -14,6 +14,8 @@ export const experimentTitles = {
   'brand-theme': { label: 'Brand style runtime', title: 'Brand style runtime' },
   'chart-loading': { label: 'Chart loading', title: 'Chart loading strategies' },
   'dashboard-refresh': { label: 'Dashboard auto refresh', title: 'Dashboard auto refresh' },
+  'design-system-packages': { label: 'Design system', title: 'Design system packages: monorepo and multirepo' },
+  'framework-tickets': { label: 'Vue and Angular', title: 'React habits in Vue and Angular' },
   'job-status': { label: 'Job status polling', title: 'Job status polling' },
   'jonbeo-msw': { label: 'Jonbeo MSW performance', title: 'Jonbeo MSW performance lab' },
   'state-subscription': { label: 'State subscription and INP', title: 'State subscription and INP' },
