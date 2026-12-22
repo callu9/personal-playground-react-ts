@@ -34,7 +34,7 @@
 | Tailwind CSS | 915ms (761–1,272) | 1,145ms |
 | shadcn/ui | 944ms (838–1,048) | 1,189ms |
 
-이번 크기의 대시보드에서는 **styled-components가 빌드를 일관되게 더 느리게 한다는 근거가 없었습니다**. 중앙값 간격에 비해 실행 간 변동이 컸습니다. 이 실험의 styled-components에서 확인된 차이는 브라우저의 규칙 생성과 초기 자산입니다. styled-components 전용 컴파일러 플러그인을 추가한 빌드, 더 큰 규모의 프로젝트, CI 빌드 시간은 측정하지 않았습니다. [28회 빌드 원시 기록](evidence/theme-build-benchmark.json)
+이번 크기의 대시보드에서는 **styled-components가 빌드를 일관되게 더 느리게 한다는 근거가 없었습니다**. 중앙값 간격에 비해 실행 간 변동이 컸습니다. 이 실험의 styled-components에서 확인된 차이는 브라우저의 규칙 생성과 초기 자산입니다. [28회 빌드 원시 기록](evidence/theme-build-benchmark.json)
 
 ## 개발 중 색상 수정
 
@@ -47,7 +47,7 @@
 | Tailwind CSS | 56ms (51–56) | 3/3회 |
 | shadcn/ui | 179ms (178–181) | 3/3회 |
 
-이 시간에는 브라우저 스타일 정착까지 포함됩니다. shadcn 버튼의 150ms 전환과 페이지 새로고침이 영향을 줄 수 있습니다. 개발 로그에서 공통 `dashboard.tsx`의 `mountDashboard` 내보내기가 Fast Refresh 경계에서 무효화되는 현상과 일부 진입점의 중복 `createRoot` 경고를 확인했습니다. 따라서 표의 반영 시간은 현재 앱의 개발 피드백이며 스타일 라이브러리 자체의 HMR 지연으로 해석하기 어렵습니다. 이 측정에서는 해당 공통 구조를 수정하지 않았습니다. [12회 개발 수정 원시 기록](evidence/theme-dev-edit-benchmark.json)
+이 시간에는 브라우저 스타일 정착까지 포함됩니다. shadcn 버튼의 150ms 전환과 페이지 새로고침이 영향을 줄 수 있습니다. 개발 로그에서 공통 `dashboard.tsx`의 `mountDashboard` 내보내기가 Fast Refresh 경계에서 무효화되는 현상과 일부 진입점의 중복 `createRoot` 경고를 확인했습니다. 이 측정에서는 해당 공통 구조를 수정하지 않았습니다. [12회 개발 수정 원시 기록](evidence/theme-dev-edit-benchmark.json)
 
 ## 브라우저에서 생성된 규칙
 
@@ -60,8 +60,14 @@
 | Tailwind CSS | 0 → 0 → 0 → 0 | 15 |
 | shadcn/ui | 0 → 0 → 0 → 0 | 15 |
 
-styled-components는 **처음 방문한 브랜드마다 73개의 최상위 규칙을 추가**했습니다. Grove로 돌아갈 때 규칙 수가 그대로였습니다. CSS 변수 기반 후보도 브라우저에서 스타일을 재계산하지만, 관찰한 전환에서 스타일시트 규칙을 추가하지 않았습니다. 규칙 수는 메인 스레드 실행 시간, 메모리 사용량, 사용자 입력 지연을 직접 나타내지 않습니다. [CSSOM 원시 기록](evidence/theme-runtime-style-rules.json)
+styled-components는 **처음 방문한 브랜드마다 73개의 최상위 규칙을 추가**했습니다. Grove로 돌아갈 때 규칙 수가 그대로였습니다. CSS 변수 기반 후보도 브라우저에서 스타일을 재계산하지만, 관찰한 전환에서 스타일시트 규칙을 추가하지 않았습니다. [CSSOM 원시 기록](evidence/theme-runtime-style-rules.json)
+
+## 한계
+
+- styled-components 전용 컴파일러 플러그인을 추가한 빌드, 더 큰 규모의 프로젝트, CI 빌드 시간은 측정하지 않았습니다.
+- 개발 중 색상 수정의 반영 시간은 현재 앱의 개발 피드백입니다. 공통 `dashboard.tsx`의 Fast Refresh 무효화와 중복 `createRoot` 경고가 있었으므로 스타일 라이브러리 자체의 HMR 지연으로 해석하기 어렵습니다.
+- CSS 규칙 수는 메인 스레드 실행 시간, 메모리 사용량, 사용자 입력 지연을 직접 나타내지 않습니다.
 
 ## 재실행
 
-[실험 지침](README.md#재실행과-원본)에서 빌드, 개발 중 색상 수정, 스타일 전환의 재실행 명령과 출력 위치를 확인할 수 있습니다.
+빌드, 개발 중 색상 수정, 스타일 전환의 재실행 명령과 출력 위치는 [실험 지침](README.md#재실행과-원본)에 있습니다.
