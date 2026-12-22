@@ -10,18 +10,21 @@ export const projectDocuments = {
   guide: repositoryPath('AGENTS.md'),
 }
 
-export const experimentTitles = {
-  'brand-theme': { label: 'Brand style runtime', title: 'Brand style runtime' },
-  'chart-loading': { label: 'Chart loading', title: 'Chart loading strategies' },
-  'dashboard-refresh': { label: 'Dashboard auto refresh', title: 'Dashboard auto refresh' },
-  'design-system-packages': { label: 'Design system', title: 'Design system packages: monorepo and multirepo' },
-  'framework-tickets': { label: 'Vue and Angular', title: 'React habits in Vue and Angular' },
-  'job-status': { label: 'Job status polling', title: 'Job status polling' },
-  'jonbeo-msw': { label: 'Jonbeo MSW performance', title: 'Jonbeo MSW performance lab' },
-  'state-subscription': { label: 'State subscription and INP', title: 'State subscription and INP' },
+export const siteName = '프론트엔드 트레이드오프 실험실'
+
+// The one place an experiment is named: the screen title, the tab title, the experiment list and the README table use these.
+export const experimentNames = {
+  'brand-theme': '브랜드 테마 스타일링',
+  'chart-loading': '차트 지연 로딩',
+  'dashboard-refresh': '대시보드 실시간 갱신',
+  'design-system-packages': '모노레포와 멀티레포의 UI 패키지',
+  'framework-tickets': 'React 습관과 Vue·Angular',
+  'job-status': '작업 상태 조회',
+  'jonbeo-msw': 'MSW 준비와 첫 화면',
+  'state-subscription': '전역 상태 구독과 INP',
 } as const
 
-export type Experiment = keyof typeof experimentTitles
+export type Experiment = keyof typeof experimentNames
 
 export function documentsFor(experiment: Experiment) {
   const directory = `docs/experiments/${experiment}`
@@ -30,6 +33,11 @@ export function documentsFor(experiment: Experiment) {
     report: repositoryPath(`${directory}/results.md`),
     evidence: repositoryPath(`${directory}/evidence`, 'tree'),
   }
+}
+
+/** A link to the section of results.md that holds the full table behind a number shown on screen. */
+export function reportSection(experiment: Experiment, anchor: string) {
+  return `${documentsFor(experiment).report}#${anchor}`
 }
 
 export const brandBuildReport = repositoryPath('docs/experiments/brand-theme/build-runtime.md')

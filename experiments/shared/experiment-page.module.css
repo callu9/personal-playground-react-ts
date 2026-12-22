@@ -77,12 +77,18 @@
 }
 .sections { margin-top: 1rem; }
 .sections a { border: 1px solid var(--experiment-line); background: #fff; text-decoration: none; }
-.documents { margin-top: .5rem; }
+.documents { margin-top: 1rem; }
 .documents ul { gap: .15rem .65rem; }
 .documents a { display: inline-block; padding: .3rem .12rem; font-size: .875rem; }
 
 .section { margin-top: .85rem; padding-block: 1.15rem 1.65rem; border-top: 1px solid var(--experiment-line); scroll-margin-top: 1rem; }
 .section > h2 { margin: 0 0 .85rem; line-height: 1.25; font-size: clamp(1.35rem, 3.3vw, 1.85rem); letter-spacing: -.025em; }
+.section > :is(p, ol, ul) { max-width: 76ch; }
+.lead { margin: 0; font-size: 1.05rem; }
+.anchor { margin-top: 1rem; scroll-margin-top: 1rem; }
+.steps, .limits { margin: 0 0 1rem; padding-left: 1.3rem; color: var(--experiment-muted); }
+.steps li + li, .limits li + li { margin-top: .3rem; }
+.steps li::marker { color: var(--experiment-link); font-weight: 700; }
 .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: .7rem; margin: .65rem 0 0; }
 .options > div { padding: .85rem 1rem; border: 1px solid var(--experiment-line); border-radius: .7rem; background: #fff; }
 .options dt { font-weight: 700; }
@@ -112,3 +118,17 @@
 .frame a { color: var(--experiment-link); font-size: .875rem; font-weight: 700; }
 .frame a:focus-visible { outline-offset: 2px; }
 .frame iframe { display: block; width: 100%; height: clamp(28rem, 74dvh, 47rem); border: 0; }
+
+.bars { margin: 0 0 1rem; padding: .9rem 1rem; border: 1px solid var(--experiment-line); border-radius: .7rem; background: #fff; }
+.bars figcaption { font-weight: 700; }
+.bars ul { display: grid; gap: .45rem; margin: .7rem 0 0; padding: 0; list-style: none; }
+.bars li { display: grid; grid-template-columns: minmax(6rem, 14rem) minmax(3rem, 1fr) 6.5rem; align-items: center; gap: .75rem; font-size: .875rem; }
+.bars li[aria-current] { font-weight: 700; }
+.bar { height: .8rem; border-radius: .25rem; background: var(--experiment-tint); }
+.bar > span { display: block; height: 100%; min-inline-size: 2px; border-radius: inherit; background: var(--experiment-link); }
+.barValue { text-align: right; font-variant-numeric: tabular-nums; }
+.bars p { margin: .7rem 0 0; color: var(--experiment-muted); font-size: .825rem; }
+@media (max-width: 560px) {
+  .bars li { grid-template-columns: minmax(0, 1fr) 6.5rem; gap: .2rem .75rem; }
+  .bars li > :first-child { grid-column: 1 / -1; }
+}

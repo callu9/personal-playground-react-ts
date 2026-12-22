@@ -1,124 +1,74 @@
-import { aggregate, bundles, environment as measuredEnvironment } from '../../docs/experiments/chart-loading/evidence/chart-loading-benchmark.json'
-import { ExperimentOptions, ExperimentTable } from '../shared/ExperimentPage'
+import { aggregate } from '../../docs/experiments/chart-loading/evidence/chart-loading-benchmark.json'
+import { reportSection } from '../shared/experiment-documents'
+import { ExperimentBars, ExperimentCriteria, ExperimentOptions } from '../shared/ExperimentPage'
 import { strategyLabels, type Strategy } from './contract'
 import styles from './chart-loading.module.css'
 
-interface Range { median: number; min: number; max: number }
+interface Range { median: number }
 interface Row {
-  condition: 'throttled' | 'plain'; strategy: Strategy; paintLoads: number; inputLoads: number
-  lcpMs: Range; blockingMs: Range; longTaskCount: Range; drawnAtLoad: Range; drawnAfterScroll: Range
-  firstInputProcessingStartMs: Range; firstInputDelayMs: Range; scrollInpMs: Range; firstBlankMs: Range; maxBlankMs: Range; heapAfterLoadMb: Range; heapAfterScrollMb: Range; scriptKbBeforeLcp: Range
+  condition: 'throttled' | 'plain'; strategy: Strategy; paintLoads: number
+  lcpMs: Range; blockingMs: Range; firstBlankMs: Range; heapAfterLoadMb: Range
 }
-interface Bundle { initialJs: { gzipBytes: number }[]; deferredJs: { gzipBytes: number }[] }
-const environment = measuredEnvironment as Partial<Record<'platform' | 'cpu' | 'node' | 'chrome' | 'chartjs' | 'react', string>>
-const rows = aggregate as unknown as Row[]
-const bundleBytes = bundles as unknown as Record<Strategy, Bundle>
+// The screen shows the throttled condition only; results.md holds both conditions and every metric.
+const rows = (aggregate as unknown as Row[]).filter((row) => row.condition === 'throttled')
+const strategies = Object.keys(strategyLabels) as Strategy[]
+const median = (strategy: Strategy, metric: 'lcpMs' | 'blockingMs' | 'firstBlankMs' | 'heapAfterLoadMb') =>
+  rows.find((row) => row.strategy === strategy)?.[metric].median ?? 0
+const number = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 })
 
 const strategyDescription: Record<Strategy, string> = {
-  eager: '차트 모듈을 첫 번들에 정적으로 넣고 마운트 직후 열두 개를 모두 그립니다.',
-  split: '차트 모듈을 별도 청크로 나누지만 마운트 직후 청크를 받아 열두 개를 모두 그립니다.',
-  observer: '차트 모듈을 별도 청크로 나누고, 카드가 뷰포트 200px 안에 들어올 때 청크를 받아 그 차트를 그립니다.',
-  idle: 'Viewport와 같지만 load 뒤 브라우저가 한가할 때 청크를 미리 받아 둡니다. 그리는 시점은 여전히 뷰포트입니다.',
+  eager: '차트 라이브러리를 첫 번들에 넣고, 화면이 뜨자마자 열두 개를 모두 그립니다.',
+  split: '차트 라이브러리를 별도 청크로 나눕니다. 화면이 뜨자마자 청크를 받아 열두 개를 모두 그립니다.',
+  observer: '별도 청크로 나누고, 카드가 뷰포트 200px 안에 들어올 때 청크를 받아 그 차트만 그립니다.',
+  idle: 'Viewport와 같되 idle(브라우저가 처리할 일이 없는 시점)에 청크를 미리 받아 둡니다. 그리는 시점은 그대로입니다.',
 }
 
 export function ChartOptions() {
   return (
     <>
-      <h3 className={styles.groupTitle}>로딩 전략 <span lang="en">Strategy</span></h3>
-      <ExperimentOptions items={(Object.keys(strategyLabels) as Strategy[]).map((id) => ({
-        label: <span lang="en">{strategyLabels[id]}</span>, description: strategyDescription[id],
-      }))} />
-      <p className={styles.note}>화면은 차트 열두 개(선 8개, 막대 4개)가 2열로 놓인 한 페이지이며, 위쪽의 제목·Ping 버튼·지표 카드·서비스 표가 먼저 보이고 차트는 첫 화면 아래에서 시작합니다. 차트는 <code>chart.js/auto</code>로 그립니다.</p>
+      <ExperimentOptions items={strategies.map((id) => ({ label: strategyLabels[id], description: strategyDescription[id] }))} />
+      <p className={styles.note}>네 전략은 같은 화면을 씁니다. 제목, Ping 버튼, 지표 카드, 서비스 표가 먼저 보이고 차트 열두 개는 그 아래에 2열로 놓입니다. 차트는 <code>chart.js/auto</code>로 그립니다.</p>
     </>
   )
 }
-
-const number = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 })
-const cell = (range: Range | undefined, unit = '') => range ? `${number.format(range.median)}${unit} (${number.format(range.min)}–${number.format(range.max)})` : '—'
-const kb = (bytes: number) => `${number.format(Math.round(bytes / 10) / 100)} kB`
 
 export function ChartResults({ selected }: { selected: Strategy }) {
-  const conditions = [['throttled', 'CPU 4배 감속 · 10 Mbps · 왕복 60 ms'], ['plain', '감속 없음 · 로컬']] as const
-  return (
-    <section id="chart-results" className={styles.results} aria-labelledby="chart-results-title">
-      <h3 id="chart-results-title">전략별 측정 결과</h3>
-      <p>{environment.platform ? `${environment.platform} · ${environment.cpu} · Node ${environment.node} · Chrome ${environment.chrome} · Chart.js ${environment.chartjs} · React ${environment.react}` : '측정 원본 없음'} · 값은 중앙값(최소–최대)입니다.</p>
-      <div className={styles.resultsCard}>
-        <h4>번들 크기 · gzip</h4>
-        <div className={styles.resultTable}>
-          <ExperimentTable label="번들 크기">
-            <thead><tr><th scope="col">전략</th><th scope="col">첫 화면 JS</th><th scope="col">나중에 받는 JS</th></tr></thead>
-            <tbody>
-              {(Object.keys(strategyLabels) as Strategy[]).map((id) => (
-                <tr key={id} className={id === selected ? styles.selectedResult : undefined}>
-                  <th scope="row"><span lang="en">{strategyLabels[id]}</span></th>
-                  <td>{bundleBytes[id] ? kb(bundleBytes[id].initialJs.reduce((sum, file) => sum + file.gzipBytes, 0)) : '—'}</td>
-                  <td>{bundleBytes[id]?.deferredJs.length ? kb(bundleBytes[id].deferredJs.reduce((sum, file) => sum + file.gzipBytes, 0)) : '—'}</td>
-                </tr>
-              ))}
-            </tbody>
-          </ExperimentTable>
-        </div>
-      </div>
-      {conditions.map(([condition, title]) => {
-        const list = rows.filter((row) => row.condition === condition)
-        return (
-          <div className={styles.resultsCard} key={condition}>
-            <h4>{title}</h4>
-            <p>로드 {list[0]?.paintLoads ?? 0}회(LCP·롱태스크·힙), 입력·스크롤 로드 {list[0]?.inputLoads ?? 0}회.</p>
-            <div className={styles.resultTable}>
-              <ExperimentTable label={`로딩 전략 측정 ${condition}`}>
-                <thead>
-                  <tr>
-                    <th scope="col">전략</th>
-                    <th scope="col">LCP</th>
-                    <th scope="col">차단 시간(TBT 방식)</th>
-                    <th scope="col">첫 입력 처리 시작</th>
-                    <th scope="col">스크롤 중 INP</th>
-                    <th scope="col">첫 차트 빈 카드 시간</th>
-                    <th scope="col">빈 카드 최대</th>
-                    <th scope="col">로드 시점 차트</th>
-                    <th scope="col">JS 힙 로드 후</th>
-                    <th scope="col">JS 힙 스크롤 후</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {list.map((row) => (
-                    <tr key={row.strategy} className={row.strategy === selected ? styles.selectedResult : undefined}>
-                      <th scope="row"><span lang="en">{strategyLabels[row.strategy]}</span></th>
-                      <td>{cell(row.lcpMs, ' ms')}</td>
-                      <td>{cell(row.blockingMs, ' ms')}</td>
-                      <td>{cell(row.firstInputProcessingStartMs, ' ms')}</td>
-                      <td>{cell(row.scrollInpMs, ' ms')}</td>
-                      <td>{cell(row.firstBlankMs, ' ms')}</td>
-                      <td>{cell(row.maxBlankMs, ' ms')}</td>
-                      <td>{cell(row.drawnAtLoad)}</td>
-                      <td>{cell(row.heapAfterLoadMb, ' MB')}</td>
-                      <td>{cell(row.heapAfterScrollMb, ' MB')}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </ExperimentTable>
-            </div>
-          </div>
-        )
-      })}
-      <p className={styles.dataNote}>LCP는 입력 없이 로드한 페이지에서, 첫 입력·스크롤 INP·빈 카드 시간은 Ping 버튼이 생기자마자 누르고 8번 스크롤하며 누른 별도 로드에서 잰 값입니다. 빈 카드 시간은 카드가 화면에 들어온 뒤 차트가 그려지기까지이며 미리 그려 둔 차트는 0입니다.</p>
-    </section>
-  )
-}
-
-export function ChartConclusion() {
+  const bars = (metric: Parameters<typeof median>[1]) => strategies.map((id) => ({ label: strategyLabels[id], value: median(id, metric), current: id === selected }))
   return (
     <>
-      <p className={styles.finding}>결론은 <a href="https://github.com/callu9/personal-playground-react-ts/blob/main/docs/experiments/chart-loading/results.md#무엇을-고르나">결과 보고서</a>에 조건별로 정리했습니다. 아래는 전략별 장단점입니다.</p>
-      <h3 className={styles.groupTitle}>전략별 장단점</h3>
-      <dl className={styles.tradeoffs}>
-        <div><dt lang="en">{strategyLabels.eager}</dt><dd>가장 단순하고 스크롤 중 지연이 없습니다. 첫 화면 JS가 크고 모든 차트의 그리기가 첫 입력 앞에 몰립니다.</dd></div>
-        <div><dt lang="en">{strategyLabels.split}</dt><dd>첫 번들은 작아지지만 열두 개를 한꺼번에 그리는 비용은 그대로입니다.</dd></div>
-        <div><dt lang="en">{strategyLabels.observer}</dt><dd>첫 화면에서 그릴 차트와 JS 힙이 줄지만 스크롤 중 청크 요청과 첫 그리기가 입력과 겹칠 수 있습니다.</dd></div>
-        <div><dt lang="en">{strategyLabels.idle}</dt><dd>스크롤 전에 청크가 도착해 첫 스크롤의 대기를 줄이는 대신 한가한 시간에 네트워크와 파싱을 씁니다.</dd></div>
-      </dl>
+      <ExperimentBars title="LCP: 가장 큰 요소가 그려진 시각" unit="ms" items={bars('lcpMs')} note="청크를 나누기만 해도(Split) Viewport와 같은 수준으로 줄었습니다." />
+      <ExperimentBars title="TBT 방식 차단 시간: 로드 뒤 5초 동안 롱태스크가 50 ms를 넘긴 시간의 합" unit="ms" items={bars('blockingMs')} note="Split은 열두 개를 한꺼번에 그리는 롱태스크가 남습니다." />
+      <ExperimentBars title="첫 차트의 빈 카드 시간: 카드가 화면에 들어온 뒤 차트가 그려지기까지" unit="ms" items={bars('firstBlankMs')} note="미리 그려 둔 Eager와 Split은 0입니다. Viewport의 첫 화면 이득은 이 시간과 맞바꾼 것입니다." />
+      <p className={styles.note}>CPU 4배 감속 · 10 Mbps · 왕복 60 ms에서 전략마다 {rows[0]?.paintLoads ?? 0}회 로드한 중앙값입니다. 번들 크기, 감속 없는 조건, 스크롤 중 INP와 JS 힙은 <a href={reportSection('chart-loading', '측정-결과')}>결과 보고서의 측정 결과</a>에 있습니다.</p>
     </>
   )
 }
+
+export function ChartCriteria() {
+  return (
+    <ExperimentCriteria rows={[
+      {
+        when: '차트가 모두 첫 화면 아래에 있다',
+        choose: strategyLabels.observer,
+        cost: `스크롤해서 처음 만나는 차트가 ${number.format(median('observer', 'firstBlankMs'))} ms 동안 빈 카드입니다.`,
+      },
+      {
+        when: '위 조건에서 빈 카드가 거슬린다',
+        choose: strategyLabels.idle,
+        cost: `idle 시점에 청크 70.25 kB(gzip)를 미리 받습니다. 빈 카드는 ${number.format(median('idle', 'firstBlankMs'))} ms로 줄 뿐 없어지지 않습니다.`,
+      },
+      {
+        when: '구현을 단순하게 두고 첫 화면만 빠르게 하고 싶다',
+        choose: strategyLabels.split,
+        cost: `열두 개를 한꺼번에 그리는 롱태스크와 JS 힙 ${number.format(median('split', 'heapAfterLoadMb'))} MB가 남습니다. Viewport는 ${number.format(median('observer', 'heapAfterLoadMb'))} MB입니다.`,
+      },
+    ]} />
+  )
+}
+
+export const chartLimits = [
+  '차트가 모두 첫 화면 아래인 구성만 쟀습니다. 첫 화면 안에 차트가 있는 화면은 이 결과로 판단할 수 없습니다.',
+  <><code>chart.js/auto</code>로 전체를 등록한 차트 열두 개가 기준입니다. 청크가 작아지면 전략 사이의 차이도 줄어듭니다.</>,
+  'Mac 한 대의 헤드리스 Chrome에서 CPU 4배 감속으로 잰 값입니다. 실제 기기와 네트워크에서는 달라질 수 있습니다.',
+  '스크롤 중 INP는 전략 사이에 차이가 없었습니다. 차트가 더 많거나 무거우면 다시 재야 합니다.',
+]
