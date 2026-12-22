@@ -4,6 +4,7 @@ const experiments = [
   { id: 'brand-theme', title: 'Brand style runtime', issue: '공통값', evidence: '73개' },
   { id: 'chart-loading', title: 'Chart loading', issue: '차트', evidence: '404' },
   { id: 'dashboard-refresh', title: 'Dashboard auto refresh', issue: '최신 상태', evidence: '분/탭' },
+  { id: 'framework-tickets', title: 'React habits in Vue and Angular', issue: '습관', evidence: '53.3' },
   { id: 'job-status', title: 'Job status polling', issue: '요청 제한', evidence: '862' },
   { id: 'jonbeo-msw', title: 'Jonbeo MSW performance', issue: '워커', evidence: '6.44초' },
   { id: 'state-subscription', title: 'State subscription and INP', issue: '통화', evidence: '192' },

@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "experiments",
+  "cli": { "analytics": false, "packageManager": "npm" },
+  "projects": {
+    "framework-tickets": {
+      "projectType": "application",
+      "root": "experiments/framework-tickets",
+      "sourceRoot": "experiments/framework-tickets",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "experiments/framework-tickets/main.ts",
+            "index": "experiments/framework-tickets/index.html",
+            "tsConfig": "tsconfig.json",
+            "outputPath": "dist/framework-tickets",
+            "baseHref": "/experiments/framework-tickets/angular/",
+            "styles": ["../../experiments/framework-tickets/shared/tickets.css"]
+          },
+          "configurations": {
+            "production": { "outputHashing": "all" },
+            "development": { "optimization": false, "extractLicenses": false, "sourceMap": true }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    }
+  }
+}
