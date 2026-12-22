@@ -12,7 +12,7 @@ function Lab() {
       experiment="chart-loading"
       summary={{
         problem: '차트가 열두 개인 화면에서 차트 라이브러리를 언제 받고 언제 그려야 첫 화면이 빨라질까?',
-        finding: <>CPU 4배 감속에서 차트를 보일 때 그리면 LCP가 <strong>404 → 304 ms</strong>로 줄었습니다. 대신 스크롤해서 처음 만나는 차트는 <strong>202 ms</strong> 동안 빈 카드였습니다.</>,
+        finding: <>CPU 4배 감속에서 차트를 보일 때 그리면 LCP(가장 큰 요소가 그려진 시각)가 <strong>404 → 304 ms</strong>로 줄었습니다. 대신 스크롤해서 처음 만나는 차트는 <strong>202 ms</strong> 동안 빈 카드였습니다.</>,
         decision: '차트가 모두 첫 화면 아래에 있으면 보일 때 그리는 Viewport를 고릅니다. 빈 카드가 거슬리면 Viewport + idle preload를 고릅니다.',
       }}
       situation="운영 대시보드에 차트가 열두 개 있고 모두 첫 화면 아래에 있습니다. 차트 라이브러리는 gzip 70 kB쯤이라, 첫 번들에 넣을지 나눠 두었다가 필요할 때 받을지 정해야 합니다."

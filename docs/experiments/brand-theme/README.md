@@ -12,7 +12,7 @@
 
 ## 화면에서 확인하기
 
-[공통 실행 절차](../../../README.md#로컬-실행)로 서버를 켜고 [Brand style runtime](http://127.0.0.1:5173/experiments/brand-theme/#playground)을 엽니다. **Demo account**에서 Grove, Signal, Ember와 **Signed out**을 차례로 선택합니다. **Page background**의 적용 출처, 글꼴, 상세 버튼 색과 모달을 확인합니다. 네 후보의 개별 화면은 [코드 예제 구간](http://127.0.0.1:5173/experiments/brand-theme/#options)과 [후보별 진입점](../../../experiments/brand-theme/)에서 확인할 수 있습니다.
+[공통 실행 절차](../../../README.md#로컬-실행)로 서버를 켜고 [브랜드 테마 스타일링](http://127.0.0.1:5173/experiments/brand-theme/#playground)을 엽니다. **Demo account**에서 Grove, Signal, Ember와 **Signed out**을 차례로 선택합니다. **Page background**의 적용 출처, 글꼴, 상세 버튼 색과 모달을 확인합니다. 네 후보의 개별 화면은 [코드 예제 구간](http://127.0.0.1:5173/experiments/brand-theme/#options)과 [후보별 진입점](../../../experiments/brand-theme/)에서 확인할 수 있습니다.
 
 Grove는 공통 배경, Signal과 Ember는 각 브랜드 지정 배경을 사용합니다. 로그아웃 시 기본 브랜드를 바꾸려면 [환경 변수 예시](../../../.env.example)를 참고해 `.env.local`을 설정합니다. 프로덕션 화면에는 다시 빌드한 뒤 반영됩니다.
 

@@ -15,7 +15,7 @@ Chrome의 첫 방문·재방문, 워커 시작·모듈 준비·등록, 응답 �
 
 ## 화면에서 확인하기
 
-[공통 실행 절차](../../../README.md#로컬-실행)로 서버를 켜고 [Jonbeo MSW Playground](http://127.0.0.1:5173/experiments/jonbeo-msw/#playground)를 엽니다. **Request path**와 **Initial rendering**을 선택해 **Apply**를 누릅니다. 정렬 버튼과 보유 종목 표·차트가 표시되는 시점을 확인합니다. [원본 코드 분석 화면](http://127.0.0.1:5173/experiments/jonbeo-msw/#source-analysis)에서는 렌더링 조건, 데이터 경로와 통화 전환 코드의 근거를 볼 수 있습니다.
+[공통 실행 절차](../../../README.md#로컬-실행)로 서버를 켜고 [MSW 준비와 첫 화면](http://127.0.0.1:5173/experiments/jonbeo-msw/#playground)을 엽니다. **요청 경로**와 **초기 렌더링**을 선택해 **적용**을 누릅니다. 정렬 버튼과 보유 종목 표·차트가 표시되는 시점을 확인합니다. [원본 코드 분석 화면](http://127.0.0.1:5173/experiments/jonbeo-msw/#source-analysis)에서는 렌더링 조건, 데이터 경로와 통화 전환 코드의 근거를 볼 수 있습니다.
 
 워커의 제어 범위는 이 실험의 `worker/` 아래이며, **MSW off**와 다른 실험 페이지는 이 워커의 제어를 받지 않습니다. [워커 설정](../../../experiments/jonbeo-msw/worker-client.ts)
 

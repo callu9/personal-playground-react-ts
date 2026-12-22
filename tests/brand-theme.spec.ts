@@ -115,15 +115,15 @@ for (const variant of variants) {
 test('the brand experiment compares five candidates and embeds the selected dashboard', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'React playground' })).toBeVisible()
-  const launcher = page.getByRole('navigation', { name: 'Playground experiments' })
-  await expect(launcher.getByRole('link', { name: /Dashboard auto refresh/ })).toHaveAttribute('href', '/experiments/dashboard-refresh/')
-  await expect(launcher.getByRole('link', { name: /Jonbeo MSW performance/ })).toHaveAttribute('href', '/experiments/jonbeo-msw/')
+  await expect(page.getByRole('heading', { name: '프론트엔드 트레이드오프 실험실' })).toBeVisible()
+  const launcher = page.getByRole('navigation', { name: '실험 목록' })
+  await expect(launcher.getByRole('link', { name: /대시보드 실시간 갱신/ })).toHaveAttribute('href', '/experiments/dashboard-refresh/')
+  await expect(launcher.getByRole('link', { name: /MSW 준비와 첫 화면/ })).toHaveAttribute('href', '/experiments/jonbeo-msw/')
   await expect(page.locator('[data-brand]')).toHaveCount(0)
 
-  await launcher.getByRole('link', { name: /Brand style runtime/ }).click()
-  await expect(page.getByRole('heading', { name: 'Brand style runtime' })).toBeVisible()
-  const playground = page.getByRole('region', { name: 'Playground' })
+  await launcher.getByRole('link', { name: /브랜드 테마 스타일링/ }).click()
+  await expect(page.getByRole('heading', { level: 1, name: '브랜드 테마 스타일링' })).toBeVisible()
+  const playground = page.getByRole('region', { name: '직접 해보기' })
   await expect(playground.locator('iframe')).toHaveCount(1)
   const dashboard = playground.locator('iframe[title="CSS Modules 브랜드 대시보드"]')
   await expect(dashboard).toHaveAttribute('src', './css-modules/')
@@ -138,23 +138,28 @@ test('the brand experiment compares five candidates and embeds the selected dash
 
   const options = page.getByRole('region', { name: '선택지' })
   const codeExamples = options.locator('details')
-  const showCode = codeExamples.getByText('공통 토큰 흐름과 후보별 주입 코드', { exact: true })
+  const showCode = codeExamples.getByText('후보별 주입 코드', { exact: true })
   await expect(codeExamples.locator('pre').first()).toBeHidden()
   await showCode.click()
   for (const [candidate, code] of [
     ['CSS Modules + React Context', 'useContext(ThemeContext)'],
     ['styled-components', 'ThemeProvider theme={theme.tokens}'],
-    ['styled-components + CSS variables', 'themeVariables(theme)'],
+    ['styled-components + CSS 변수', 'themeVariables(theme)'],
     ['Tailwind CSS', 'bg-brand'],
     ['shadcn/ui + Tailwind', 'bg-primary'],
   ]) {
     await expect(codeExamples.getByRole('article', { name: candidate }).locator('pre').filter({ hasText: code })).toBeVisible()
   }
-  const verification = page.getByRole('region', { name: '검증 결과' })
-  const performance = verification.getByRole('table', { name: '성능과 빌드 크기' })
-  await expect(performance.getByRole('rowheader')).toHaveCount(5)
-  await expect(performance.getByRole('cell', { name: '77,558 B' })).toBeVisible()
-  await expect(page.getByRole('table', { name: '후보별 장단점' }).getByRole('rowheader')).toHaveCount(5)
+  const verification = page.getByRole('region', { name: '결과' })
+  for (const [chart, values] of [
+    ['새 브랜드를 처음 적용할 때 늘어난 CSS 규칙', ['0 개', '73 개', '0 개', '0 개', '0 개']],
+    ['모달 테두리 토큰을 추가할 때 후보별로 고친 곳', ['1 곳', '1 곳', '1 곳', '2 곳', '2 곳']],
+    ['초기 JS+CSS gzip 크기', ['77,558 B', '87,713 B', '87,723 B', '81,219 B', '95,462 B']],
+  ] as const) {
+    const items = verification.getByRole('figure', { name: chart }).getByRole('listitem')
+    await expect(items).toContainText([...values])
+  }
+  await expect(page.getByRole('table', { name: '선택 기준' }).getByRole('rowheader')).toHaveCount(5)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
   await expect(page.locator('[data-brand]')).toHaveCount(0)
 

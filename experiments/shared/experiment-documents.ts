@@ -39,5 +39,3 @@ export function documentsFor(experiment: Experiment) {
 export function reportSection(experiment: Experiment, anchor: string) {
   return `${documentsFor(experiment).report}#${anchor}`
 }
-
-export const brandBuildReport = repositoryPath('docs/experiments/brand-theme/build-runtime.md')

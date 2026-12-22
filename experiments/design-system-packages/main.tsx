@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Badge, Button, Card } from '@playground/ds-ui'
 import '@playground/ds-ui/styles.css'
-import { ExperimentPage, ExperimentSection, ExperimentWorkbench } from '../shared/ExperimentPage'
+import { ExperimentPage, ExperimentWorkbench } from '../shared/ExperimentPage'
 import { modeLabels, modes, type Mode } from './contract'
-import { DsConclusion, DsOptions, DsResults, DsSteps } from './Results'
+import { DsCriteria, DsOptions, DsResults, DsSteps, dsLimits } from './Results'
 import styles from './design-system-packages.module.css'
 
 function Lab() {
@@ -13,41 +13,44 @@ function Lab() {
     <ExperimentPage
       experiment="design-system-packages"
       summary={{
-        problem: 'UI 패키지를 같은 저장소에서 링크로 받을 때(모노레포)와 설치한 패키지 파일로 받을 때(멀티레포)의 차이는 무엇이고 왜 생길까?',
-        finding: <>UI를 고친 뒤 소비 앱에 반영되기까지 모노레포는 <strong>1단계 약 160 ms</strong>(dist로 읽으면 2단계 약 450 ms), 멀티레포는 <strong>5단계 약 1.0초</strong>였습니다. 소비 앱이 링크된 폴더를 읽는지 설치한 복사본을 읽는지가 원인이고, 같은 이유로 배포 파일의 CSS 누락은 멀티레포에서만 빌드가 실패했습니다.</>,
-        decision: '함께 바꾸는 동안은 링크로 받고, 배포할 패키지는 릴리스 전에 설치한 복사본으로 확인합니다.',
+        problem: 'UI 패키지를 같은 저장소에서 링크로 받을 때(모노레포)와 설치한 파일로 받을 때(멀티레포), 변경이 앱에 닿는 과정은 어떻게 다를까?',
+        finding: <>UI를 고친 뒤 앱에 반영되기까지 패키지의 <code>src</code>를 바로 읽는 모노레포는 <strong>1단계</strong>, 멀티레포 모의는 <strong>5단계</strong>였습니다. 배포 파일에서 CSS가 빠진 실수는 멀티레포에서만 빌드가 실패했습니다.</>,
+        decision: 'UI를 같은 저장소의 앱만 쓰면 src를 바로 읽는 모노레포를 고릅니다. 다른 저장소의 앱이 업데이트 시점을 정해야 하면 설치한 패키지 파일을 고릅니다.',
       }}
-    >
-      <ExperimentSection id="options">
-        <DsOptions />
-      </ExperimentSection>
-      <ExperimentSection id="playground" description="이 화면의 컴포넌트는 모노레포 환경에서 소스 읽기로 받은 @playground/ds-ui입니다. 읽는 방식을 고르면 그 방식에서 UI 패키지가 소비 앱에 닿는 경로와 UI를 고친 뒤 거치는 단계의 측정값이 바뀝니다.">
-        <ExperimentWorkbench>
-          <section className={styles.controls} aria-label="Delivery" lang="en">
-            <fieldset>
-              <legend>Delivery</legend>
-              {modes.map((id) => (
-                <label key={id}>
-                  <input type="radio" name="delivery" value={id} checked={mode === id} onChange={() => setMode(id)} />
-                  <span lang="ko">{modeLabels[id]}</span>
-                </label>
-              ))}
-            </fieldset>
-          </section>
-          <DsSteps mode={mode} />
-          <div className={styles.gallery}>
-            <div><Button kind="primary">Save</Button> <Button kind="quiet">Cancel</Button> <Badge tone="ok">Paid</Badge> <Badge tone="warn">Pending</Badge></div>
-            <Card title="Summary">Three orders are waiting for approval.</Card>
-          </div>
-        </ExperimentWorkbench>
-      </ExperimentSection>
-      <ExperimentSection id="conclusion">
-        <DsConclusion />
-      </ExperimentSection>
-      <ExperimentSection id="verification">
-        <DsResults selected={mode} />
-      </ExperimentSection>
-    </ExperimentPage>
+      situation="공용 UI의 Button을 고치고 나면 그 Button을 쓰는 앱에 언제 어떻게 닿는지가 문제가 됩니다. UI 패키지를 앱과 같은 저장소에 둘지, 다른 저장소에서 버전을 올려 설치하게 할지 정하는 장면입니다."
+      options={<DsOptions />}
+      playground={{
+        steps: [
+          <><strong>{modeLabels.source}</strong>를 고릅니다. 앱이 읽는 경로가 <code>src</code>이고, UI를 고친 뒤 거치는 단계는 앱 빌드 하나입니다.</>,
+          <><strong>{modeLabels.dist}</strong>로 바꿉니다. 경로가 <code>dist</code>로 바뀌고 <code>ui build</code> 단계가 앞에 붙습니다.</>,
+          <><strong>{modeLabels.packed}</strong>로 바꿉니다. 경로가 링크에서 복사본으로 바뀌고 단계 수와 합계 시간이 늘어납니다.</>,
+        ],
+        children: (
+          <ExperimentWorkbench>
+            <div className={styles.controls}>
+              <fieldset>
+                <legend>읽는 방식</legend>
+                {modes.map((id) => (
+                  <label key={id}>
+                    <input type="radio" name="delivery" value={id} checked={mode === id} onChange={() => setMode(id)} />
+                    {modeLabels[id]}
+                  </label>
+                ))}
+              </fieldset>
+            </div>
+            <DsSteps mode={mode} />
+            <div className={styles.gallery}>
+              <div><Button kind="primary">Save</Button> <Button kind="quiet">Cancel</Button> <Badge tone="ok">Paid</Badge> <Badge tone="warn">Pending</Badge></div>
+              <Card title="Summary">Three orders are waiting for approval.</Card>
+            </div>
+            <p className={styles.note}>위 버튼과 카드는 늘 {modeLabels.source}로 받은 <code>@playground/ds-ui</code>입니다. 방식을 바꾸면 경로와 단계만 바뀝니다.</p>
+          </ExperimentWorkbench>
+        ),
+      }}
+      results={<DsResults selected={mode} />}
+      criteria={<DsCriteria />}
+      limits={dsLimits}
+    />
   )
 }
 

@@ -40,7 +40,7 @@
 
 ## 화면에서 확인하기
 
-[공통 실행 절차](../../../README.md#로컬-실행)로 서버를 켜고 [Chart loading](http://127.0.0.1:5173/experiments/chart-loading/#playground)을 엽니다. **Strategy**를 바꾸면 해당 화면이 아래에 열립니다. 개발자 도구 Network에서 `chart-runtime` 청크가 언제 요청되는지, 스크롤하면 빈 카드가 어느 순간 차트로 바뀌는지 볼 수 있습니다.
+[공통 실행 절차](../../../README.md#로컬-실행)로 서버를 켜고 [차트 지연 로딩](http://127.0.0.1:5173/experiments/chart-loading/#playground)을 엽니다. **로딩 전략**을 바꾸면 해당 화면이 아래에 열립니다. 개발자 도구 Network에서 `chart-runtime` 청크가 언제 요청되는지, 스크롤하면 빈 카드가 어느 순간 차트로 바뀌는지 볼 수 있습니다.
 
 ## 재실행과 원본
 

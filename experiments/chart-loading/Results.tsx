@@ -37,8 +37,8 @@ export function ChartResults({ selected }: { selected: Strategy }) {
   return (
     <>
       <ExperimentBars title="LCP: 가장 큰 요소가 그려진 시각" unit="ms" items={bars('lcpMs')} note="청크를 나누기만 해도(Split) Viewport와 같은 수준으로 줄었습니다." />
-      <ExperimentBars title="TBT 방식 차단 시간: 로드 뒤 5초 동안 롱태스크가 50 ms를 넘긴 시간의 합" unit="ms" items={bars('blockingMs')} note="Split은 열두 개를 한꺼번에 그리는 롱태스크가 남습니다." />
-      <ExperimentBars title="첫 차트의 빈 카드 시간: 카드가 화면에 들어온 뒤 차트가 그려지기까지" unit="ms" items={bars('firstBlankMs')} note="미리 그려 둔 Eager와 Split은 0입니다. Viewport의 첫 화면 이득은 이 시간과 맞바꾼 것입니다." />
+      <ExperimentBars title="TBT 방식 차단 시간: 로드 뒤 5초 동안 롱태스크(50 ms 넘게 걸린 작업)가 50 ms를 넘긴 시간의 합" unit="ms" items={bars('blockingMs')} note="Split은 열두 개를 한꺼번에 그리는 롱태스크가 남습니다." />
+      <ExperimentBars title="첫 차트의 빈 카드 시간: 카드가 화면에 들어온 뒤 차트가 그려지기까지" unit="ms" items={bars('firstBlankMs')} note="미리 그려 둔 Eager와 Split은 0입니다. Viewport는 첫 화면이 빨라진 대신 빈 카드가 보입니다." />
       <p className={styles.note}>CPU 4배 감속 · 10 Mbps · 왕복 60 ms에서 전략마다 {rows[0]?.paintLoads ?? 0}회 로드한 중앙값입니다. 번들 크기, 감속 없는 조건, 스크롤 중 INP와 JS 힙은 <a href={reportSection('chart-loading', '측정-결과')}>결과 보고서의 측정 결과</a>에 있습니다.</p>
     </>
   )

@@ -1,6 +1,6 @@
 # 브랜드 테마의 빌드와 런타임 비용
 
-[실험 지침](README.md) · [브랜드 테마 후보 선택과 전체 결과](results.md) · [Playground의 검증 결과](http://127.0.0.1:5173/experiments/brand-theme/#verification) · [측정 원본](evidence/)
+[실험 지침](README.md) · [브랜드 테마 후보 선택과 전체 결과](results.md) · [화면의 결과](http://127.0.0.1:5173/experiments/brand-theme/#verification) · [측정 원본](evidence/)
 
 2026-11-25
 

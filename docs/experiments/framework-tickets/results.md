@@ -129,7 +129,7 @@ macOS(Darwin 27.2.0) arm64 · Apple M2 · 8코어 · 24 GiB · Node v24.18.0 · 
 | Vue · href 문자열 | 56 | 40 | 24 | 32 | 40 |
 | Angular | 24 | 56 | 24 | 40 | 32 |
 
-모든 후보·상호작용이 64 ms 이하였고 최소–최대는 [측정 원본](evidence/framework-tickets-benchmark.json)과 [Playground 검증 결과](http://127.0.0.1:5173/experiments/framework-tickets/#verification)에 있습니다. 다음 페이지로 넘길 때 DOM 변경은 React 44건, Vue 42건, Angular 281건이었습니다. Angular는 새 행을 문서에 넣은 뒤 텍스트와 속성을 채우는 것으로 보이며(가설) 변경 기록이 많았지만, 시간 차이는 16 ms 이하였습니다.
+모든 후보·상호작용이 64 ms 이하였고 최소–최대는 [측정 원본](evidence/framework-tickets-benchmark.json)에 있습니다. 다음 페이지로 넘길 때 DOM 변경은 React 44건, Vue 42건, Angular 281건이었습니다. Angular는 새 행을 문서에 넣은 뒤 텍스트와 속성을 채우는 것으로 보이며(가설) 변경 기록이 많았지만, 시간 차이는 16 ms 이하였습니다.
 
 ### 읽는 법
 
