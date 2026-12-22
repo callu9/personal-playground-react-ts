@@ -1,0 +1,15 @@
+{
+  "name": "@playground/ds-consumer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@playground/ds-ui": "*"
+  },
+  "scripts": {
+    "build:source": "DS_RESOLVE=source vite build",
+    "build:dist": "vite build",
+    "typecheck:source": "tsc -p tsconfig.json",
+    "typecheck:dist": "tsc -p tsconfig.dist.json"
+  }
+}

@@ -47,6 +47,11 @@
   font-weight: 620;
 }
 .experiments li a { text-decoration: none; }
+/* One scrollable row keeps the header height fixed however many experiments are listed. */
+@media (max-width: 560px) {
+  .experiments ul { flex-wrap: nowrap; width: 100%; overflow-x: auto; }
+  .experiments li { flex: none; }
+}
 .experiments li a:hover, .sections a:hover, .experiments a[aria-current] { background: var(--experiment-tint); }
 .experiments a[aria-current] { text-decoration: underline; }
 .content { padding-bottom: 4rem; }
