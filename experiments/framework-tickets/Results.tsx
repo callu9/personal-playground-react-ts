@@ -55,7 +55,7 @@ export function FrameworkResults({ selected }: { selected: Framework }) {
           </tbody>
         </ExperimentTable>
       </div>
-      <p className={styles.note}>입력 반응은 CPU {protocol.cpuRate}배 감속, 행 {protocol.rows.toLocaleString('ko-KR')}건에서 {protocol.loads}회 로드한 중앙값입니다. <a href={reportSection('framework-tickets', '이식-비용')}>코드 줄 수</a>, <a href={reportSection('framework-tickets', '런타임')}>상호작용별 시간</a>, <a href={reportSection('framework-tickets', '조용히-틀어지는-것')}>한글 입력 같은 나머지 함정</a>은 결과 보고서에 있습니다.</p>
+      <p className={styles.note}>입력 반응은 CPU {protocol.cpuRate}배 감속, 행 {protocol.rows.toLocaleString('ko-KR')}건에서 {protocol.loads}회 로드한 중앙값입니다. <a href={reportSection('framework-tickets', '이식-비용')}>코드 줄 수</a>, <a href={reportSection('framework-tickets', '런타임')}>상호작용별 시간</a>, <a href={reportSection('framework-tickets', '에러-없이-잘못-동작하는-것')}>한글 입력 같은 나머지 함정</a>은 결과 보고서에 있습니다.</p>
     </>
   )
 }
@@ -76,7 +76,7 @@ export function FrameworkCriteria() {
       {
         when: '위 두 가지가 필요 없다',
         choose: 'React 유지',
-        cost: '큰 목록은 memo로 다시 그리는 범위를 직접 좁힙니다. 라우터 없이 만든 부분의 Cmd/Ctrl/Shift+클릭과 중복 기록도 직접 막습니다.',
+        cost: '큰 목록은 memo로 다시 그리는 범위를 직접 좁힙니다. 라우터 없이 만든 부분의 Cmd/Ctrl/Shift/Alt+클릭과 중복 기록도 직접 막습니다.',
       },
     ]} />
   )
