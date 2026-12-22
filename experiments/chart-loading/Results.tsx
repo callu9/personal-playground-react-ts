@@ -20,7 +20,7 @@ const strategyDescription: Record<Strategy, string> = {
   eager: '차트 라이브러리를 첫 번들에 넣고, 화면이 뜨자마자 열두 개를 모두 그립니다.',
   split: '차트 라이브러리를 별도 청크로 나눕니다. 화면이 뜨자마자 청크를 받아 열두 개를 모두 그립니다.',
   observer: '별도 청크로 나누고, 카드가 뷰포트 200px 안에 들어올 때 청크를 받아 그 차트만 그립니다.',
-  idle: 'Viewport와 같되 idle(브라우저가 처리할 일이 없는 시점)에 청크를 미리 받아 둡니다. 그리는 시점은 그대로입니다.',
+  idle: 'Viewport와 같되 idle에 청크를 미리 받아 둡니다. 그리는 시점은 그대로입니다.',
 }
 
 export function ChartOptions() {
