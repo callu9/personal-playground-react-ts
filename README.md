@@ -1,4 +1,4 @@
-# Personal React + TypeScript Playground
+# 프론트엔드 트레이드오프 실험실
 
 ## 프로젝트 개요
 
@@ -43,21 +43,21 @@ npm ci
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-[React playground](http://127.0.0.1:5173/)에서 실험을 선택합니다. 다른 포트를 사용하면 문서의 화면 링크에 적힌 경로를 해당 서버 주소에 붙입니다.
+[시작 화면](http://127.0.0.1:5173/)에서 실험을 선택합니다. 다른 포트를 사용하면 문서의 화면 링크에 적힌 경로를 해당 서버 주소에 붙입니다.
 
 Vue·Angular 후보 화면은 빌드 결과를 서비스하므로 개발 서버를 켜기 전에 `npm run build:frameworks`를 한 번 실행합니다. 전체 Chrome 검증은 `npm test`, 프로덕션 빌드는 `npm run build`로 실행합니다. 실험별 계측 명령은 아래 지침에 있습니다.
 
 ## 실험
 
-| 실험 | 로컬 Playground | 실험 지침 | 결과 보고서 |
+| 실험 | 로컬 화면 | 실험 지침 | 결과 보고서 |
 |---|---|---|---|
-| 브랜드 테마 | [Brand style runtime](http://127.0.0.1:5173/experiments/brand-theme/#playground) | [설계·실행·화면 캡처](docs/experiments/brand-theme/README.md) | [후보 비교와 추천](docs/experiments/brand-theme/results.md) |
-| 차트 지연 로딩 | [Chart loading](http://127.0.0.1:5173/experiments/chart-loading/#playground) | [로딩 전략과 측정 방법](docs/experiments/chart-loading/README.md) | [전략별 LCP·입력·힙과 선택 기준](docs/experiments/chart-loading/results.md) |
-| 대시보드 실시간 갱신 | [Dashboard auto refresh](http://127.0.0.1:5173/experiments/dashboard-refresh/#playground) | [조건과 계측 방법](docs/experiments/dashboard-refresh/README.md) | [폴링·SSE 비교와 사용 목적별 선택](docs/experiments/dashboard-refresh/results.md) |
-| 디자인시스템 UI 패키지: 모노레포와 멀티레포 | [Design system packages](http://127.0.0.1:5173/experiments/design-system-packages/#playground) | [두 환경의 전제·비교 설계와 재현 방법](docs/experiments/design-system-packages/README.md) | [환경 차이와 원인, 선택 기준](docs/experiments/design-system-packages/results.md) |
-| React 습관과 Vue·Angular | [React habits in Vue and Angular](http://127.0.0.1:5173/experiments/framework-tickets/#playground) | [비교 설계와 재현 방법](docs/experiments/framework-tickets/README.md) | [장점과 주의점, 이식 비용과 런타임](docs/experiments/framework-tickets/results.md) |
-| 작업 상태 조회 | [Job status polling](http://127.0.0.1:5173/experiments/job-status/#playground) | [조건과 재현 방법](docs/experiments/job-status/README.md) | [폴링 충분 조건과 SSE 전환 기준](docs/experiments/job-status/results.md) |
-| Jonbeo MSW | [Jonbeo MSW performance](http://127.0.0.1:5173/experiments/jonbeo-msw/#playground) | [Playground·원본 재현 방법](docs/experiments/jonbeo-msw/README.md) | [코드 분석과 Chrome 측정](docs/experiments/jonbeo-msw/results.md) |
-| 전역 상태 구독과 입력 반응 | [State subscription and INP](http://127.0.0.1:5173/experiments/state-subscription/#playground) | [비교 설계와 재현 방법](docs/experiments/state-subscription/README.md) | [구독 방식·위치별 INP와 선택 기준](docs/experiments/state-subscription/results.md) |
+| 브랜드 테마 스타일링 | [직접 해보기](http://127.0.0.1:5173/experiments/brand-theme/#playground) | [설계·실행·화면 캡처](docs/experiments/brand-theme/README.md) | [후보 비교와 추천](docs/experiments/brand-theme/results.md) |
+| 차트 지연 로딩 | [직접 해보기](http://127.0.0.1:5173/experiments/chart-loading/#playground) | [로딩 전략과 측정 방법](docs/experiments/chart-loading/README.md) | [전략별 LCP·입력·힙과 선택 기준](docs/experiments/chart-loading/results.md) |
+| 대시보드 실시간 갱신 | [직접 해보기](http://127.0.0.1:5173/experiments/dashboard-refresh/#playground) | [조건과 계측 방법](docs/experiments/dashboard-refresh/README.md) | [폴링·SSE 비교와 사용 목적별 선택](docs/experiments/dashboard-refresh/results.md) |
+| 모노레포와 멀티레포의 UI 패키지 | [직접 해보기](http://127.0.0.1:5173/experiments/design-system-packages/#playground) | [두 환경의 전제·비교 설계와 재현 방법](docs/experiments/design-system-packages/README.md) | [환경 차이와 원인, 선택 기준](docs/experiments/design-system-packages/results.md) |
+| React 습관과 Vue·Angular | [직접 해보기](http://127.0.0.1:5173/experiments/framework-tickets/#playground) | [비교 설계와 재현 방법](docs/experiments/framework-tickets/README.md) | [장점과 주의점, 이식 비용과 런타임](docs/experiments/framework-tickets/results.md) |
+| 작업 상태 조회 | [직접 해보기](http://127.0.0.1:5173/experiments/job-status/#playground) | [조건과 재현 방법](docs/experiments/job-status/README.md) | [폴링 충분 조건과 SSE 전환 기준](docs/experiments/job-status/results.md) |
+| MSW 준비와 첫 화면 | [직접 해보기](http://127.0.0.1:5173/experiments/jonbeo-msw/#playground) | [Playground·원본 재현 방법](docs/experiments/jonbeo-msw/README.md) | [코드 분석과 Chrome 측정](docs/experiments/jonbeo-msw/results.md) |
+| 전역 상태 구독과 INP | [직접 해보기](http://127.0.0.1:5173/experiments/state-subscription/#playground) | [비교 설계와 재현 방법](docs/experiments/state-subscription/README.md) | [구독 방식·위치별 INP와 선택 기준](docs/experiments/state-subscription/results.md) |
 
 [실험 문서 목차](docs/experiments/README.md)에는 실험의 핵심 화면과 측정 원본이 연결돼 있습니다.

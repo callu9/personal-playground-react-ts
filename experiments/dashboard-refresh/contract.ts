@@ -10,9 +10,9 @@ export const methodLabels = {
 } as const
 
 export const scenarioLabels = {
-  normal: 'Normal delivery',
-  slow: 'Slow delivery',
-  outage: 'Temporary outage',
+  normal: '정상 전달',
+  slow: '느린 전달',
+  outage: '일시 단절',
 } as const
 
 export const pollingIntervals = [1_000, 3_000, 5_000] as const

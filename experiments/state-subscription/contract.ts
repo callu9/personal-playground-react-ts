@@ -8,8 +8,8 @@ export const approachLabels = {
 } as const
 
 export const placementLabels = {
-  row: 'Subscribe in the row',
-  leaf: 'Subscribe in the leaves',
+  row: '행 전체',
+  leaf: '금액 셀과 버튼',
 } as const
 
 export const rowCounts = [7, 100, 1_000] as const
@@ -33,7 +33,7 @@ export function readSettings(search: string): Settings {
   return {
     approach: approach && Object.hasOwn(approachLabels, approach) ? approach as Approach : 'zustand-full',
     placement: placement && Object.hasOwn(placementLabels, placement) ? placement as Placement : 'row',
-    rows: rowCounts.find((value) => value === Number(query.get('rows'))) ?? 100,
+    rows: rowCounts.find((value) => value === Number(query.get('rows'))) ?? 7, // the overview opens short; measurements always pass rows
   }
 }
 

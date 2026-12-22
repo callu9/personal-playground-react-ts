@@ -12,11 +12,11 @@
 
 ## 화면에서 확인하기
 
-[공통 실행 절차](../../../README.md#로컬-실행)로 서버를 켜고 [Dashboard auto refresh](http://127.0.0.1:5173/experiments/dashboard-refresh/#playground)를 엽니다.
+[공통 실행 절차](../../../README.md#로컬-실행)로 서버를 켜고 [대시보드 실시간 갱신](http://127.0.0.1:5173/experiments/dashboard-refresh/#playground)을 엽니다.
 
 1. 기본 고정 3초에서 **Live snapshot** 번호와 Operations overview의 카드·차트·표가 계속 갱신되는 것을 확인합니다.
-2. **Update method**에서 적응형 또는 SSE로 전환합니다. 피드와 브랜드·검색 상태가 유지됩니다.
-3. **Delivery scenario**를 바꿉니다. 서버 조건이 적용된 새 피드가 열리고 **검증 결과**가 해당 시나리오로 바뀝니다. 공유 링크를 열면 새 탭에서 같은 피드를 구독합니다. [사용 목적별 선택 화면](http://127.0.0.1:5173/experiments/dashboard-refresh/#refresh-choice)
+2. **조회 방식**에서 적응형 또는 SSE로 전환합니다. 피드와 브랜드·검색 상태가 유지됩니다.
+3. **서버 조건**을 바꿉니다. 서버 조건이 적용된 새 피드가 열리고 **결과**의 차트가 해당 조건으로 바뀝니다. **같은 피드를 새 탭에서 열기**를 누르면 새 탭에서 같은 피드를 구독합니다. [선택 기준 화면](http://127.0.0.1:5173/experiments/dashboard-refresh/#refresh-choice)
 
 ## 재실행과 원본
 

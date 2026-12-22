@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ExperimentPage, ExperimentSection, ExperimentWorkbench } from '../shared/ExperimentPage'
+import { ExperimentPage, ExperimentWorkbench } from '../shared/ExperimentPage'
 import {
   apiPath, experimentPath, isTerminal, methodLabels, pollingIntervals, retryPolicyLabels, runPath, scenarioLabels,
   type Connection, type Method, type PollInterval, type RetryPolicy, type Run, type Scenario, type Snapshot,
 } from './contract'
 import { transports } from './transports'
-import { JobStatusConclusion, JobStatusOptions, Results, RunSettingsHelp } from './Results'
+import {
+  connectionNames, JobStatusCriteria, JobStatusFinding, JobStatusOptions, jobStatusLimits, methodNames, Results, retryPolicyNames, RunSettingsHelp, scenarioNames,
+} from './Results'
 import styles from './job-status.module.css'
 
 function initialSettings() {
@@ -96,26 +98,26 @@ function RunMonitor({ run, method, interval, retryPolicy }: { run: string; metho
 
   return (
     <>
-      <div className={styles.summary} aria-label="Current result">
-        <div><span>Job status</span><strong data-testid="job-status" aria-live="polite">{latest?.status ?? 'Waiting'}</strong></div>
-        <div><span>Progress</span><strong data-testid="job-progress">{latest ? `${latest.progress}%` : '—'}</strong></div>
-        <div><span>Connection</span><strong data-testid="connection" aria-live="polite">{connection}</strong></div>
-        <div><span>Updates observed</span><strong>{history.filter(({ version }) => version > 0).length}</strong></div>
-        <div><span>429 responses</span><strong data-testid="rate-limited">{rateLimited}</strong></div>
+      <div className={styles.summary} aria-label="현재 상태">
+        <div><span>작업 상태</span><strong data-testid="job-status" aria-live="polite">{latest?.status ?? '응답 대기'}</strong></div>
+        <div><span>진행률</span><strong data-testid="job-progress">{latest ? `${latest.progress}%` : '—'}</strong></div>
+        <div><span>연결</span><strong data-testid="connection" aria-live="polite">{connectionNames[connection]}</strong></div>
+        <div><span>받은 버전 수</span><strong>{history.filter(({ version }) => version > 0).length}</strong></div>
+        <div><span>429 응답</span><strong data-testid="rate-limited">{rateLimited}</strong></div>
       </div>
       <div className={styles.cancel}>
-        <button type="button" data-testid="cancel" disabled={!canCancel} onClick={cancel}>Cancel job</button>
-        {cancelState === 'sending' && <span role="status">Sending the cancel request…</span>}
-        {cancelState === 'requested' && !isTerminal(latest?.status) && <span role="status">Cancel requested. Waiting for the server to report it.</span>}
-        {cancelState === 'failed' && <span role="alert">The cancel request failed.</span>}
+        <button type="button" data-testid="cancel" disabled={!canCancel} onClick={cancel}>작업 취소</button>
+        {cancelState === 'sending' && <span role="status">취소 요청을 보내는 중입니다…</span>}
+        {cancelState === 'requested' && !isTerminal(latest?.status) && <span role="status">취소를 요청했습니다. 서버가 Cancelled를 보낼 때까지 기다립니다.</span>}
+        {cancelState === 'failed' && <span role="alert">취소 요청이 실패했습니다.</span>}
       </div>
       <section className={styles.history}>
-        <h3>Observed updates</h3>
-        {history.length === 0 && <p>Waiting for the first result.</p>}
-        <ol aria-label="Observed updates">
+        <h3>받은 버전</h3>
+        {history.length === 0 && <p>첫 응답을 기다립니다.</p>}
+        <ol aria-label="받은 버전">
           {history.slice().reverse().map(({ version, status, progress, recordedAt }) => (
             <li key={version} data-version={version} data-status={status} data-recorded-at={recordedAt}>
-              <span>Version {version}</span>
+              <span>버전 {version}</span>
               <strong>{status}</strong>
               <span>{progress}%</span>
               <time dateTime={new Date(recordedAt).toISOString()}>{new Date(recordedAt).toLocaleTimeString()}</time>
@@ -162,56 +164,58 @@ function JobStatusLab() {
     <ExperimentPage
       experiment="job-status"
       summary={{
-        problem: '오래 걸리는 작업의 상태를 폴링으로 보여 줄 때, 서버가 요청 수를 제한하거나 사용자가 작업을 취소하면 화면이 얼마나 늦게 따라오고, 같은 작업을 여러 탭에서 열면 요청이 얼마나 늘어날까?',
-        finding: <>취소 후 <span lang="en">Cancelled</span> 표시까지 중앙값은 SSE <strong>862 ms</strong>, 고정 3초 <strong>2,522 ms</strong>였습니다. 같은 작업을 5개 탭에서 3초 폴링하면 요청 31건 중 <strong>10건이 429</strong>였고 완료 반영 p95가 <strong>6,297 ms</strong>로 늘었습니다.</>,
-        decision: '완료·취소 표시가 3초 안팎 늦어도 되고 탭 수 ÷ 조회 간격이 요청 한도 안이면 폴링으로 충분합니다. 취소를 1초 안에 보여 주거나 탭이 한도를 넘거나 중간 상태를 놓치면 안 되면 SSE를 검토합니다.',
+        problem: '오래 걸리는 작업의 상태를 폴링으로 보여 줘도 요청 제한과 취소 반영을 감당할 수 있을까?',
+        finding: <JobStatusFinding />,
+        decision: '완료·취소 표시가 3초 안팎 늦어도 되고 탭 수가 요청 한도 안이면 폴링을 고릅니다. 취소를 1초 안에 보여야 하면 SSE를 고릅니다.',
       }}
-    >
-      <ExperimentSection id="options">
-        <JobStatusOptions />
-      </ExperimentSection>
-      <ExperimentSection id="playground" description="방식과 서버 조건을 선택해 실제 가상 작업을 시작합니다. 진행 중인 작업은 다른 탭에서 같은 주소로 열 수 있고, Cancel job으로 취소할 수 있습니다.">
-        <ExperimentWorkbench>
-          <section className={styles.controls} aria-label="Run settings" lang="en">
-            <label>Update method
-              <select aria-describedby="update-method-help" value={method} onChange={(event) => setMethod(event.target.value as Method)}>
-                {Object.entries(methodLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-              </select>
-            </label>
-            {method === 'fixed' && <label>Polling interval
-              <select value={interval} onChange={(event) => setInterval(Number(event.target.value) as PollInterval)}>
-                {pollingIntervals.map((value) => <option key={value} value={value}>{value / 1_000} s</option>)}
-              </select>
-            </label>}
-            {method !== 'sse' && <label>429 handling
-              <select value={retryPolicy} onChange={(event) => setRetryPolicy(event.target.value as RetryPolicy)}>
-                {Object.entries(retryPolicyLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-              </select>
-            </label>}
-            <label>Next run scenario
-              <select aria-describedby="run-scenario-help" value={scenario} onChange={(event) => setScenario(event.target.value as Scenario)}>
-                {Object.entries(scenarioLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-              </select>
-            </label>
-            <button type="button" disabled={starting} onClick={start}>{starting ? 'Starting…' : 'Start run'}</button>
-          </section>
-          <RunSettingsHelp />
-          {error && <p role="alert" lang="en">The run could not start. Try again.</p>}
-          {run && joinUrl ? (
-            <div lang="en">
-              <div className={styles.runInfo}><span>Run {run.id.slice(0, 8)} · {scenarioLabels[run.scenario]}</span><a href={joinUrl} target="_blank" rel="noreferrer">Open this run in another tab</a></div>
-              <RunMonitor key={monitorKey} run={run.id} method={method} interval={interval} retryPolicy={retryPolicy} />
-            </div>
-          ) : <p className={styles.empty} lang="en">Choose a method and start a run to see the job status, cancel it and read the update history.</p>}
-        </ExperimentWorkbench>
-      </ExperimentSection>
-      <ExperimentSection id="conclusion">
-        <JobStatusConclusion />
-      </ExperimentSection>
-      <ExperimentSection id="verification">
-        <Results scenario={scenario} method={method} interval={interval} />
-      </ExperimentSection>
-    </ExperimentPage>
+      situation="분석 작업처럼 끝날 때까지 수 초에서 수 분 걸리는 작업을 시작하면, 화면은 대기·진행·완료를 따라 보여 줘야 합니다. 사용자는 도중에 취소하거나 같은 작업을 여러 탭에서 열기도 합니다."
+      options={<JobStatusOptions />}
+      playground={{
+        steps: [
+          <><strong>조회 방식</strong>을 고정 폴링 3초로 두고 <strong>작업 시작</strong> 뒤 진행 중에 <strong>작업 취소</strong>를 누릅니다. SSE로도 반복해 Cancelled가 뜨기까지의 시간을 비교합니다.</>,
+          <><strong>서버 조건</strong>을 요청 제한으로, 간격을 1초로 두고 새 작업을 시작해 <strong>429 응답</strong> 수를 봅니다. <strong>429 처리</strong>를 backoff만으로 바꾼 새 작업과 비교합니다.</>,
+          <><strong>같은 작업을 새 탭에서 열기</strong> 링크를 Shift+클릭해 새 창으로 열고 두 창을 나란히 둡니다. 한도를 함께 쓰는 두 창의 <strong>429 응답</strong> 수를 봅니다.</>,
+        ],
+        children: (
+          <ExperimentWorkbench>
+            <section className={styles.controls} aria-label="실행 설정">
+              <label>조회 방식
+                <select aria-describedby="update-method-help" value={method} onChange={(event) => setMethod(event.target.value as Method)}>
+                  {Object.entries(methodNames).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </select>
+              </label>
+              {method === 'fixed' && <label>조회 간격
+                <select value={interval} onChange={(event) => setInterval(Number(event.target.value) as PollInterval)}>
+                  {pollingIntervals.map((value) => <option key={value} value={value}>{value / 1_000}초</option>)}
+                </select>
+              </label>}
+              {method !== 'sse' && <label>429 처리
+                <select value={retryPolicy} onChange={(event) => setRetryPolicy(event.target.value as RetryPolicy)}>
+                  {Object.entries(retryPolicyNames).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </select>
+              </label>}
+              <label>서버 조건
+                <select aria-describedby="run-scenario-help" value={scenario} onChange={(event) => setScenario(event.target.value as Scenario)}>
+                  {Object.entries(scenarioNames).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </select>
+              </label>
+              <button type="button" disabled={starting} onClick={start}>{starting ? '시작하는 중…' : '작업 시작'}</button>
+            </section>
+            <RunSettingsHelp />
+            {error && <p role="alert">작업을 시작하지 못했습니다. 다시 시도해 주세요.</p>}
+            {run && joinUrl ? (
+              <div>
+                <div className={styles.runInfo}><span>작업 {run.id.slice(0, 8)} · {scenarioNames[run.scenario]}</span><a href={joinUrl} target="_blank" rel="noreferrer">같은 작업을 새 탭에서 열기</a></div>
+                <RunMonitor key={monitorKey} run={run.id} method={method} interval={interval} retryPolicy={retryPolicy} />
+              </div>
+            ) : <p className={styles.empty}>조회 방식을 고르고 작업 시작을 누르면 상태, 진행률, 받은 버전이 여기에 나타납니다.</p>}
+          </ExperimentWorkbench>
+        ),
+      }}
+      results={<Results method={method} interval={interval} retryPolicy={retryPolicy} />}
+      criteria={<JobStatusCriteria />}
+      limits={jobStatusLimits}
+    />
   )
 }
 

@@ -29,12 +29,12 @@
 
 ## 화면에서 확인하기
 
-[공통 실행 절차](../../../README.md#로컬-실행)로 서버를 켜고 [Job status polling](http://127.0.0.1:5173/experiments/job-status/#playground)을 엽니다.
+[공통 실행 절차](../../../README.md#로컬-실행)로 서버를 켜고 [작업 상태 조회](http://127.0.0.1:5173/experiments/job-status/#playground)를 엽니다.
 
-1. **Update method**와 **Next run scenario**를 고르고 **Start run**을 누릅니다. 상태, 진행률, 연결 상태, 관측한 버전 목록이 갱신됩니다.
-2. **Next run scenario**를 **Request limit**으로 두고 고정 1초를 고르면 **429 responses** 카운터가 오릅니다. **429 handling**을 바꿔 같은 조건에서 두 정책을 비교합니다.
-3. 진행 중 **Cancel job**을 누르면 `Cancelling`, `Cancelled`가 목록에 붙습니다. 폴링은 `Cancelling`을 건너뛸 수 있습니다.
-4. **Open this run in another tab**으로 같은 작업을 다른 탭에서 열어 요청과 연결이 탭 수만큼 늘어나는지 확인합니다.
+1. **조회 방식**과 **서버 조건**을 고르고 **작업 시작**을 누릅니다. 상태, 진행률, 연결 상태, 받은 버전 목록이 갱신됩니다.
+2. **서버 조건**을 **요청 제한**으로 두고 고정 1초를 고르면 **429 응답** 수가 오릅니다. **429 처리**를 바꿔 같은 조건에서 두 정책을 비교합니다.
+3. 진행 중 **작업 취소**를 누르면 `Cancelling`, `Cancelled`가 목록에 붙습니다. 폴링은 `Cancelling`을 건너뛸 수 있습니다.
+4. **같은 작업을 새 탭에서 열기**로 같은 작업을 다른 탭에서 열어 요청과 연결이 탭 수만큼 늘어나는지 확인합니다.
 
 ## 재실행과 원본
 

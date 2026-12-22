@@ -3,62 +3,66 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>React playground</title>
+    <title>프론트엔드 트레이드오프 실험실</title>
     <link rel="stylesheet" href="/experiments/launcher.css">
   </head>
   <body>
     <main>
-      <h1 lang="en">React playground</h1>
-      <p class="intro">여러 실험에서 해결하려던 문제와 측정 결과입니다. 항목을 열면 판단 근거와 직접 실행할 수 있는 화면을 볼 수 있습니다.</p>
-      <nav aria-label="Playground experiments">
-        <a href="/experiments/brand-theme/">
-          <span class="card-title" lang="en">Brand style runtime</span>
-          <span class="problem">공통값을 유지하며 브랜드 색상·글꼴만 바꿀 때 어떤 방식이 수정 비용을 줄일까?</span>
-          <span class="finding">CSS Modules는 모달 토큰 연결에 1곳을 수정했습니다. styled-components도 1곳이었으며 새 브랜드에 CSS 규칙 73개를 추가했지만, 값을 CSS 변수로 넘기면 0개였습니다.</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a href="/experiments/chart-loading/">
-          <span class="card-title" lang="en">Chart loading</span>
-          <span class="problem">차트가 여러 개인 화면에서 차트를 보일 때 불러오면 첫 화면과 입력이 얼마나 빨라질까?</span>
-          <span class="finding">Eager 대비 보일 때 그리기는 LCP가 404 → 304 ms, 로드 직후 차단이 260 → 0 ms였습니다. 청크를 미리 받으면 첫 차트의 빈 카드가 202 → 99.5 ms로 줄었습니다.</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a href="/experiments/dashboard-refresh/">
-          <span class="card-title" lang="en">Dashboard auto refresh</span>
-          <span class="problem">지표가 계속 변할 때 요청을 줄이면 화면이 최신 상태보다 얼마나 뒤처질까?</span>
-          <span class="finding">일상 운영 화면의 기본값은 고정 3초입니다. 정상 전달에서 20.6건/분/탭이었고, 낮은 지연이 필요한 관제에는 집중 갱신 p95 70 ms의 SSE가 유리했습니다.</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a href="/experiments/design-system-packages/">
-          <span class="card-title" lang="en">Design system packages: monorepo and multirepo</span>
-          <span class="problem">디자인시스템 UI 패키지를 같은 저장소에서 링크로 받을 때와 설치한 파일로 받을 때, 변경이 소비 앱에 닿는 과정은 어떻게 다르고 왜 그럴까?</span>
-          <span class="finding">모노레포는 UI를 고친 뒤 소비 앱에 1단계 약 160 ms로 반영됐고, 설치한 패키지 파일로 받는 멀티레포 모의는 5단계 약 1.0초였습니다. 배포 파일에서 CSS가 빠진 결함은 멀티레포에서만 빌드가 실패했습니다.</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a href="/experiments/framework-tickets/">
-          <span class="card-title" lang="en">React habits in Vue and Angular</span>
-          <span class="problem">React로 익힌 습관을 Vue와 Angular로 옮기면 무엇이 그대로 되고 무엇이 조용히 틀어질까?</span>
-          <span class="finding">Vue는 React 295줄 대비 289줄, JS gzip 53.3 kB로 가장 적게 바뀌었습니다. 페이지를 나누면 세 후보 모두 입력 반응이 64 ms 이하였고, 습관 여섯 개는 오류 없이 화면만 틀렸습니다.</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a href="/experiments/job-status/">
-          <span class="card-title" lang="en">Job status polling</span>
-          <span class="problem">장시간 작업의 상태를 폴링으로 보여 줄 때 요청 제한과 취소 응답 시간까지 감당할 수 있을까?</span>
-          <span class="finding">취소 후 Cancelled 표시까지 중앙값은 SSE 862 ms, 고정 3초 2,522 ms였습니다. 5개 탭의 3초 폴링은 요청 31건 중 10건이 429를 받았습니다.</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a href="/experiments/jonbeo-msw/">
-          <span class="card-title" lang="en">Jonbeo MSW performance</span>
-          <span class="problem">MSW가 첫 화면과 화면이 뜬 뒤의 클릭 반응을 각각 늦췄을까?</span>
-          <span class="finding">워커 대기가 화면을 가렸습니다. 대기 제거 후 개발 서버에서 제목이 6.44초 → 0.34초에 나타났고, 로딩 후 INP 개선은 확인되지 않았습니다.</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a href="/experiments/state-subscription/">
-          <span class="card-title" lang="en">State subscription and INP</span>
-          <span class="problem">통화 단위를 바꿀 때 상태 구독 방식을 바꾸면 입력 반응이 얼마나 달라질까?</span>
-          <span class="finding">행 1,000개에서 단위 전환 INP는 네 구독 방식 모두 192~208 ms였고, 금액 셀만 구독하면 144~160 ms였습니다. 행 선택은 Zustand selector만 64 ms로 줄었습니다.</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
+      <h1>프론트엔드 트레이드오프 실험실</h1>
+      <p class="intro">프론트엔드에서 자주 갈리는 선택을 같은 화면으로 비교한 실험입니다. 실험을 열면 직접 조작해 보고, 어떤 조건에서 무엇을 고르고 대신 무엇을 감수하는지 확인할 수 있습니다.</p>
+      <nav aria-label="실험 목록">
+        <section>
+          <h2>스타일과 디자인시스템</h2>
+          <a href="/experiments/brand-theme/">
+            <span class="card-title">브랜드 테마 스타일링</span>
+            <span class="problem">공통값은 그대로 두고 브랜드 색상·글꼴만 바꿀 때, 어떤 스타일링 방식이 수정 범위와 런타임 비용을 줄일까?</span>
+            <span class="finding">새 토큰 하나를 연결하는 수정은 CSS Modules와 styled-components가 1곳, Tailwind 계열이 2곳이었습니다. 테마 값을 스타일에 직접 넣는 styled-components는 새 브랜드를 처음 적용할 때마다 CSS 규칙이 73개씩 늘었습니다.</span>
+          </a>
+          <a href="/experiments/design-system-packages/">
+            <span class="card-title">모노레포와 멀티레포의 UI 패키지</span>
+            <span class="problem">UI 패키지를 같은 저장소에서 링크로 받을 때(모노레포)와 설치한 파일로 받을 때(멀티레포), 변경이 앱에 닿는 과정은 어떻게 다를까?</span>
+            <span class="finding">UI를 고친 뒤 앱에 반영되기까지 소스를 바로 읽는 모노레포는 1단계, 멀티레포 모의는 5단계였습니다. 배포 파일에서 CSS가 빠진 실수는 멀티레포에서만 빌드가 실패했습니다.</span>
+          </a>
+        </section>
+        <section>
+          <h2>로딩과 렌더링 성능</h2>
+          <a href="/experiments/chart-loading/">
+            <span class="card-title">차트 지연 로딩</span>
+            <span class="problem">차트가 열두 개인 화면에서 차트 라이브러리를 언제 받고 언제 그려야 첫 화면이 빨라질까?</span>
+            <span class="finding">차트를 보일 때 그리면 LCP(가장 큰 요소가 그려진 시각)가 404 → 304 ms로 줄었습니다. 대신 스크롤해서 처음 만나는 차트는 202 ms 동안 빈 카드였습니다.</span>
+          </a>
+          <a href="/experiments/jonbeo-msw/">
+            <span class="card-title">MSW 준비와 첫 화면</span>
+            <span class="problem">개발 서버에서 MSW(요청을 가로채 모의 응답을 주는 라이브러리) 워커가 준비될 때까지 화면 렌더링을 기다리게 해도 될까?</span>
+            <span class="finding">원본 프로젝트의 개발 서버에서 워커 대기를 없애자 제목이 6.44초 → 0.34초에 나타났습니다. 화면이 뜬 뒤의 클릭 반응은 나아지지 않았습니다.</span>
+          </a>
+          <a href="/experiments/state-subscription/">
+            <span class="card-title">전역 상태 구독과 INP</span>
+            <span class="problem">행 1,000개가 같은 전역 상태를 읽을 때, 구독 방식을 바꾸면 INP(입력부터 다음 화면이 그려지기까지의 시간)가 얼마나 달라질까?</span>
+            <span class="finding">행 전체가 구독하면, 모든 행이 바뀌는 단위 전환은 네 방식 모두 192~208 ms였습니다. 행 하나만 바뀌는 선택은 Zustand selector만 64 ms로 줄었습니다.</span>
+          </a>
+        </section>
+        <section>
+          <h2>서버 데이터 갱신</h2>
+          <a href="/experiments/dashboard-refresh/">
+            <span class="card-title">대시보드 실시간 갱신</span>
+            <span class="problem">지표가 계속 변하는 화면에서 요청을 줄이면 화면이 최신 상태보다 얼마나 뒤처질까?</span>
+            <span class="finding">고정 3초 폴링은 탭 하나가 분당 20.6건을 요청했습니다. 값이 몰려 바뀔 때 새 값이 화면에 나타나기까지, 연결을 열어 두는 SSE가 p95(느린 5%를 뺀 최댓값) 70 ms로 가장 짧았습니다.</span>
+          </a>
+          <a href="/experiments/job-status/">
+            <span class="card-title">작업 상태 조회</span>
+            <span class="problem">오래 걸리는 작업의 상태를 폴링으로 보여 줘도 요청 제한과 취소 반영을 감당할 수 있을까?</span>
+            <span class="finding">취소가 화면에 보이기까지 연결을 열어 두는 SSE는 862 ms, 3초 폴링은 2,522 ms였습니다. 요청 한도를 건 서버에서 탭 5개가 3초마다 폴링하자 일부 요청이 429(요청이 너무 많다는 응답)를 받았습니다. 31건 중 10건이었습니다.</span>
+          </a>
+        </section>
+        <section>
+          <h2>프레임워크</h2>
+          <a href="/experiments/framework-tickets/">
+            <span class="card-title">React 습관과 Vue·Angular</span>
+            <span class="problem">React로 익힌 습관을 Vue와 Angular로 옮기면 무엇이 그대로 되고 무엇이 에러 없이 잘못 동작할까?</span>
+            <span class="finding">페이지를 나눈 화면에서는 세 프레임워크 모두 입력 반응이 64 ms 이하였습니다. 그대로 옮긴 습관 여섯 가지는 에러 없이 잘못 동작했습니다.</span>
+          </a>
+        </section>
       </nav>
       <p class="documents"><a id="project-contents-link">프로젝트 문서 목차</a></p>
     </main>

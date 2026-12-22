@@ -1,6 +1,7 @@
 import { memo, useEffect, useLayoutEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ExperimentOptions, ExperimentPage, ExperimentSection, ExperimentTable, ExperimentWorkbench } from '../shared/ExperimentPage'
+import { ExperimentBars, ExperimentCriteria, ExperimentOptions, ExperimentPage, ExperimentWorkbench } from '../shared/ExperimentPage'
+import { reportSection } from '../shared/experiment-documents'
 import { labPath, portfolioPath, responseDelayMs, workerScope, type Holding, type Portfolio, type RequestPath, type Variant } from './contract'
 import { mark, metrics } from './metrics'
 import { OriginalAnalysis } from './OriginalAnalysis'
@@ -15,165 +16,27 @@ const labels = { off: 'MSW off', passthrough: 'MSW passthrough', mock: 'MSW mock
 const renderingLabels = { gated: 'Wait for worker', shell: 'Render shell first' }
 const paths = ['off', 'passthrough', 'mock'] as const
 const number = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
-const metricNumber = new Intl.NumberFormat('en-US')
 
 function Controls() {
   const [path, setPath] = useState(mode)
   const action = (path === 'off' ? labPath : workerScope) + '#playground'
   return (
     <form className={styles.controls} action={action}>
-      <label>Request path
-        <select name="mode" value={path} aria-describedby="request-path-description" onChange={(event) => setPath(event.target.value as RequestPath)}>
+      <label>요청 경로
+        <select name="mode" value={path} onChange={(event) => setPath(event.target.value as RequestPath)}>
           {paths.map((key) => <option value={key} key={key}>{labels[key]}</option>)}
         </select>
       </label>
-      <label>Initial rendering
-        <select name="variant" defaultValue={variant} aria-describedby="rendering-description">
+      <label>초기 렌더링
+        <select name="variant" defaultValue={variant}>
           <option value="gated">{renderingLabels.gated}</option>
           <option value="shell">{renderingLabels.shell}</option>
         </select>
       </label>
-      <button type="submit">Apply</button>
+      <button type="submit">적용</button>
     </form>
   )
 }
-
-const ComparisonAxes = memo(function ComparisonAxes() {
-  return (
-    <div className={styles.axes}>
-      <div>
-        <h3 lang="en">Request path</h3>
-        <p id="request-path-description">세 경로의 응답 본문은 동일한 7종목이며 지연 설정은 {responseDelayMs} ms입니다.</p>
-        <ExperimentOptions items={[
-          { label: <span lang="en">{labels.off}</span>, description: '로컬 API로 직접 요청합니다.' },
-          { label: <span lang="en">{labels.passthrough}</span>, description: '워커를 거쳐 같은 로컬 API로 요청합니다.' },
-          { label: <span lang="en">{labels.mock}</span>, description: 'MSW 핸들러가 동일한 응답 본문을 반환합니다.' },
-        ]} />
-      </div>
-      <div>
-        <h3 lang="en">Initial rendering</h3>
-        <p id="rendering-description">MSW를 켠 두 구현 모두 데이터 요청은 워커가 준비된 뒤 시작합니다. <span lang="en">MSW off</span>에서는 두 구현 모두 워커 대기 없이 시작합니다.</p>
-        <ExperimentOptions items={[
-          { label: <span lang="en">{renderingLabels.gated}</span>, description: '워커가 준비되면 보유 종목 영역과 정렬 버튼을 그립니다.' },
-          { label: <span lang="en">{renderingLabels.shell}</span>, description: '빈 보유 종목 영역과 정렬 버튼을 먼저 그립니다.' },
-        ]} />
-      </div>
-    </div>
-  )
-})
-
-function VisitChange({ values }: { values: readonly [number, number] }) {
-  return (
-    <td>
-      <span className={styles.measurement}>
-        <span className={styles.srOnly}>변경 전 </span>{metricNumber.format(values[0])}
-        <span aria-hidden="true"> → </span><span className={styles.srOnly}> 변경 후 </span>{metricNumber.format(values[1])}
-      </span>
-    </td>
-  )
-}
-
-const Findings = memo(function Findings() {
-  return (
-    <div className={styles.findings}>
-      <div>
-        <h3>플레이그라운드의 요청 경로와 초기 렌더링</h3>
-        <p>
-          <span lang="en">Render shell first</span>로 렌더링을 고정했을 때 요청부터 응답 헤더까지 직접 API는 {coldResults.off.headers[1]} ms,
-          요청 통과는 {coldResults.passthrough.headers[1]} ms, 모의 응답은 {coldResults.mock.headers[1]} ms가 걸렸습니다.
-          각 수치에는 해당 경로의 응답 타이머, 워커 메시지 전달, 브라우저 스케줄링, 로컬 API까지의 네트워크 시간이 포함됩니다.
-        </p>
-        <p>
-          보유 종목 UI를 먼저 그리자 정렬 버튼은 요청 통과에서 <strong>201.5 ms</strong>, 모의 응답에서 <strong>171.2 ms</strong> 빨리 준비됐습니다.
-          두 경로의 로딩 후 INP 중앙값은 모두 40 ms였습니다.
-        </p>
-        <p>
-          초회에 두 워커 경로의 데이터 표시가 늦어진 방향은 같은 조건의 재측정에서 반복되지 않았습니다. Chrome trace에서는 요청 전 스크립트 작업과 MSW 모듈 로드 시간이 실행마다 달랐습니다.
-          재측정에서 응답 본문 수신 후 DOM 반영까지는 두 구현 모두 약 11~12 ms였습니다.
-        </p>
-      </div>
-    </div>
-  )
-})
-
-const RecordedResults = memo(function RecordedResults() {
-  return (
-    <div className={styles.recorded}>
-      <div>
-        <h3 id="cold-results-title">플레이그라운드 첫 방문 결과</h3>
-        <p>
-          차트를 추가하기 전에 측정한 조건별 7회 중앙값입니다. 단위는 ms이며, 각 셀은 변경 전 <span lang="en">{renderingLabels.gated}</span> → 변경 후 <span lang="en">{renderingLabels.shell}</span> 순서입니다.
-          정렬 버튼 준비와 데이터 DOM 반영은 탐색 시작 기준이며, INP는 데이터가 표시된 뒤 정렬 버튼을 8회 눌러 측정했습니다.
-        </p>
-        <ExperimentTable label="플레이그라운드 첫 방문 결과">
-          <caption className={styles.srOnly}>조건별 중앙값, 단위 ms. Wait for worker에서 Render shell first로 변경한 결과입니다.</caption>
-          <thead>
-            <tr>
-              <th scope="col" lang="en">Request path</th>
-              <th scope="col">정렬 버튼 준비</th>
-              <th scope="col">요청 → 응답 헤더</th>
-              <th scope="col">데이터 DOM 반영</th>
-              <th scope="col">로딩 후 INP</th>
-              <th scope="col">재측정 데이터 DOM 반영</th>
-            </tr>
-          </thead>
-          <tbody>
-            {paths.map((path) => {
-              const { button, headers, data, inp, repeatedData } = coldResults[path]
-              return (
-                <tr key={path}>
-                  <th scope="row" lang="en">{labels[path]}</th>
-                  <VisitChange values={button} />
-                  <VisitChange values={headers} />
-                  <VisitChange values={data} />
-                  <VisitChange values={inp} />
-                  <VisitChange values={repeatedData} />
-                </tr>
-              )
-            })}
-          </tbody>
-        </ExperimentTable>
-      </div>
-      <div>
-        <h3 id="source-results-title">원본 Jonbeo 개발 서버 결과</h3>
-        <p>
-          원본 Next.js 개발 서버에서 커밋별 7회 측정한 중앙값입니다. INP는 포트폴리오가 표시된 뒤 통화 버튼을 8회 눌러 측정했습니다.
-        </p>
-        <ExperimentTable label="원본 Jonbeo 개발 서버 결과">
-          <thead>
-            <tr>
-              <th scope="col">측정 항목</th>
-              <th scope="col">변경 전 · <code>d68ac41</code> 게이트 적용</th>
-              <th scope="col">변경 후 · <code>76f9ac6</code> 게이트 제거</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">포트폴리오 제목 첫 DOM 등장</th>
-              <td>{originalResults.titleSeconds[0]}초</td>
-              <td>{originalResults.titleSeconds[1]}초</td>
-            </tr>
-            <tr>
-              <th scope="row">등록 호출 → 모의 응답 활성화</th>
-              <td>{originalResults.registerToEnabledMs} ms</td>
-              <td>해당 없음</td>
-            </tr>
-            <tr>
-              <th scope="row">통화 전환 INP</th>
-              <td>{originalResults.inpMs[0]} ms</td>
-              <td>{originalResults.inpMs[1]} ms</td>
-            </tr>
-            <tr>
-              <th scope="row">통화 전환 이벤트 처리</th>
-              <td>{originalResults.eventProcessingMs[0]} ms</td>
-              <td>{originalResults.eventProcessingMs[1]} ms</td>
-            </tr>
-          </tbody>
-        </ExperimentTable>
-      </div>
-    </div>
-  )
-})
 
 const PortfolioChart = memo(function PortfolioChart({ holdings }: { holdings: Holding[] }) {
   const positions = holdings.map(({ code, name, shares, price }) => ({ code, name, value: shares * price }))
@@ -244,6 +107,91 @@ function Holdings({ portfolio }: { portfolio: Portfolio | null }) {
   )
 }
 
+// Static page content stays outside App so data arriving does not re-render it inside the measured commit.
+const seconds = (ms: number) => (ms / 1_000).toFixed(2)
+const summary = {
+  problem: '개발 서버에서 MSW(요청을 가로채 모의 응답을 주는 라이브러리) 워커가 준비될 때까지 화면 렌더링을 기다리게 해도 될까?',
+  finding: <>원본 프로젝트(Jonbeo)의 개발 서버에서 워커 대기를 없애자 제목이 <strong>{seconds(originalResults.titleMs[0])}초 → {seconds(originalResults.titleMs[1])}초</strong>에 나타났습니다. 화면이 뜬 뒤의 클릭 반응은 나아지지 않았습니다.</>,
+  decision: '워커 없이 그릴 수 있는 UI가 있으면 Render shell first를 고릅니다. 워커가 필요한 요청만 기다리게 합니다.',
+}
+
+const situation = <>개발 서버에서 MSW를 켜면, 워커가 준비되기 전에 화면을 그릴지 정해야 합니다. 개인 프로젝트 Jonbeo는 워커가 준비될 때까지 첫 화면 전체를 비워 두었습니다.</>
+
+const options = (
+  <>
+    <ExperimentOptions items={[
+      { label: renderingLabels.gated, description: '워커가 준비된 뒤에 보유 종목 영역과 정렬 버튼을 그립니다.' },
+      { label: renderingLabels.shell, description: '빈 보유 종목 영역과 정렬 버튼을 먼저 그립니다. 데이터 요청은 똑같이 워커를 기다립니다.' },
+    ]} />
+    <p className={styles.note}>Playground의 요청 경로는 셋이며, 같은 7종목을 {responseDelayMs} ms 지연 설정으로 응답합니다.</p>
+    <ExperimentOptions items={[
+      { label: labels.off, description: '워커 없이 로컬 API를 호출합니다. 두 방식 모두 기다리지 않습니다.' },
+      { label: labels.passthrough, description: '워커가 요청을 가로챈 뒤 같은 로컬 API로 그대로 보냅니다.' },
+      { label: labels.mock, description: 'MSW 핸들러가 같은 본문으로 응답합니다.' },
+    ]} />
+  </>
+)
+
+const steps = [
+  <><strong>{labels.mock}</strong>와 <strong>{renderingLabels.gated}</strong>를 고르고 적용을 누릅니다. 대기 문구가 사라진 뒤에야 <strong>Sort by name</strong> 버튼이 나타납니다.</>,
+  <><strong>{renderingLabels.shell}</strong>로 바꾸고 적용합니다. 버튼과 빈 영역이 먼저 보이고 종목은 나중에 채워집니다.</>,
+  <><strong>{labels.off}</strong>로 바꾸고 두 방식을 다시 비교합니다. 워커를 기다리지 않아 버튼이 처음부터 그려집니다.</>,
+]
+
+const results = (
+  <>
+    <ExperimentBars
+      title="Playground: 첫 방문에 정렬 버튼이 준비된 시각"
+      unit="ms"
+      items={paths.flatMap((path) => (['gated', 'shell'] as const).map((rendering) => ({
+        label: `${labels[path]} · ${renderingLabels[rendering]}`,
+        value: coldResults[path].button[rendering === 'gated' ? 0 : 1],
+        current: path === mode && rendering === variant,
+      })))}
+      note={<>프로덕션 빌드, CPU 4배 감속에서 조건마다 7회 잰 중앙값입니다. <a href={reportSection('jonbeo-msw', 'chrome-측정')}>Playground 전체 측정표</a></>}
+    />
+    <ExperimentBars
+      title="원본 Jonbeo: 제목이 DOM에 처음 나타난 시각"
+      unit="ms"
+      items={[
+        { label: '변경 전 (워커 대기)', value: originalResults.titleMs[0] },
+        { label: '변경 후 (대기 제거)', value: originalResults.titleMs[1] },
+      ]}
+      note={<>Playground와 따로, 원본 Next.js 개발 서버에서 커밋마다 7회 잰 중앙값입니다. <a href={reportSection('jonbeo-msw', 'jonbeo-원본-클론-재측정')}>원본 전체 측정표</a></>}
+    />
+    <p className={styles.note}>
+      클릭 반응은 INP(클릭 뒤 화면이 반응하기까지의 시간)로 쟀습니다.
+      Playground의 {labels.mock} 첫 방문은 두 방식 모두 {coldResults.mock.inp[1]} ms였습니다.
+      원본의 통화 전환은 {originalResults.inpMs[0]} → {originalResults.inpMs[1]} ms였습니다.
+    </p>
+  </>
+)
+
+const criteria = (
+  <ExperimentCriteria rows={[
+    {
+      when: '개발·QA에 MSW가 필요하고, 워커 없이 그릴 수 있는 UI가 있다',
+      choose: renderingLabels.shell,
+      cost: '빈 상태가 먼저 보이고 요청은 여전히 워커를 기다립니다. 데이터가 더 빨리 표시된다는 보장은 없습니다. 워커 등록이 실패하면 오류를 표시해야 합니다.',
+    },
+    {
+      when: '서버 fixture나 Route Handler로 화면 데이터를 만들 수 있다',
+      choose: '워커 대기 제거',
+      cost: '브라우저에서 API 오류나 지연을 재현할 요청에만 MSW를 따로 켭니다.',
+    },
+  ]} />
+)
+
+const sourceAnalysis = <OriginalAnalysis />
+
+const limits = [
+  '원본은 개발 서버만 쟀습니다. 프로덕션 성능은 재지 않았습니다.',
+  '원본의 시각은 DOM에 처음 나타난 때입니다. 스켈레톤이 끝난 때나 실제 방문자의 FID(첫 입력이 처리되기 시작할 때까지의 대기)는 판단하지 못합니다.',
+  '원본 클릭 처리 안에서 컴포넌트별 비용은 나눠 재지 않았습니다.',
+  'Playground 첫 측정에서는 워커 경로의 데이터 표시가 화면을 먼저 그린 쪽에서 더 늦었습니다. 같은 조건의 재측정에서는 반복되지 않았습니다.',
+  'Playground는 PC 한 대의 헤드리스 Chrome에서 localhost로 잰 값입니다. 실제 기기와 네트워크에서는 달라질 수 있습니다.',
+]
+
 function App() {
   const [workerReady, setWorkerReady] = useState(mode === 'off')
   const [portfolio, setPortfolio] = useState<Portfolio | null>(null)
@@ -292,31 +240,25 @@ function App() {
   return (
     <ExperimentPage
       experiment="jonbeo-msw"
-      summary={{
-        problem: <>원본 Jonbeo 개발 모드의 <code>MSWComponent</code>는 워커가 준비될 때까지 <code>null</code>을 반환해 페이지 전체의 렌더링을 막았습니다.</>,
-        finding: <>워커 대기를 제거한 원본 개발 서버에서 제목이 DOM에 나타난 중앙값은 <strong>{originalResults.titleSeconds[0]}초 → {originalResults.titleSeconds[1]}초</strong>였습니다. 통화 전환 INP는 <strong>{originalResults.inpMs[0]} → {originalResults.inpMs[1]} ms</strong>였고, 가장 오래 걸린 구간은 클릭 이벤트 처리였습니다.</>,
-        decision: '변경 커밋은 홈의 서버 데이터 경로를 유지하면서 MSW 초기화 호출과 렌더링 대기 조건을 제거했습니다. 로딩 후 클릭 지연은 이벤트 처리에서 관측됐습니다.',
+      summary={summary}
+      situation={situation}
+      sourceAnalysis={sourceAnalysis}
+      options={options}
+      playground={{
+        steps,
+        children: (
+          <ExperimentWorkbench>
+            <Controls />
+            <p className={styles.condition}>현재 실행 조건 · <span lang="en">{labels[mode]} · {renderingLabels[variant]}</span></p>
+            {error && <p role="alert">{error}</p>}
+            {(variant === 'shell' || workerReady) ? <Holdings portfolio={portfolio} /> : <p role="status">워커를 시작하는 중입니다…</p>}
+          </ExperimentWorkbench>
+        ),
       }}
-      sourceAnalysis={<OriginalAnalysis />}
-    >
-      <ExperimentSection id="options">
-        <ComparisonAxes />
-      </ExperimentSection>
-      <ExperimentSection id="playground" description="두 설정을 고른 뒤 Apply를 누르면 선택한 조건으로 다시 로드합니다.">
-        <ExperimentWorkbench>
-          <Controls />
-          <p className={styles.condition}>현재 실행 조건 · <span lang="en">{labels[mode]} · {renderingLabels[variant]}</span></p>
-          {error && <p role="alert">{error}</p>}
-          {(variant === 'shell' || workerReady) ? <Holdings portfolio={portfolio} /> : <p role="status">Starting the worker…</p>}
-        </ExperimentWorkbench>
-      </ExperimentSection>
-      <ExperimentSection id="conclusion">
-        <Findings />
-      </ExperimentSection>
-      <ExperimentSection id="verification" description="플레이그라운드의 통제 실험과 원본 Jonbeo 개발 서버 재현은 별도로 측정했습니다.">
-        <RecordedResults />
-      </ExperimentSection>
-    </ExperimentPage>
+      results={results}
+      criteria={criteria}
+      limits={limits}
+    />
   )
 }
 

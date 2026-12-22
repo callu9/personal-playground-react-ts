@@ -1,144 +1,101 @@
 import { summary, targetWindowMs } from '../../docs/experiments/dashboard-refresh/evidence/dashboard-refresh-benchmark.json'
-import { ExperimentOptions, ExperimentTable } from '../shared/ExperimentPage'
-import { documentsFor } from '../shared/experiment-documents'
-import { methodLabels, scenarioLabels, type Method, type PollInterval, type Scenario } from './contract'
+import { ExperimentBars, ExperimentCriteria, ExperimentOptions } from '../shared/ExperimentPage'
+import { reportSection } from '../shared/experiment-documents'
+import { scenarioLabels, type Method, type PollInterval, type Scenario } from './contract'
 import { normalDelayMs, outageEndMs, outageStartMs, slowDelayMs } from './fixture'
 import styles from './dashboard.module.css'
 
-const methodDescription: Record<Method, string> = {
-  fixed: '1·3·5초 중 선택한 간격으로 최신 스냅샷을 요청합니다. 응답이 느리면 요청을 겹치지 않습니다.',
-  adaptive: '평소 4초마다 확인합니다. 새 버전을 관측하면 이후 3초 동안 1초마다 조회하고, 추가 갱신을 받으면 기간을 연장합니다.',
-  sse: '열린 연결로 최신 스냅샷을 받습니다. 재연결 시 최신 버전부터 갱신을 이어갑니다.',
-}
+// Screen names. `methodLabels` in contract.ts stays as recorded in the evidence.
+export const methodNames: Record<Method, string> = { fixed: '고정 폴링', adaptive: '적응형 폴링', sse: 'SSE' }
 
-const scenarioDescription: Record<Scenario, string> = {
-  normal: `모든 후보에 ${normalDelayMs} ms의 전달 지연을 적용합니다.`,
-  slow: `데이터 갱신은 같은 일정대로 진행되며, 전달 지연만 ${slowDelayMs.toLocaleString('en-US')} ms로 늘어납니다.`,
-  outage: `시작 후 ${outageStartMs / 1_000}~${outageEndMs / 1_000}초 사이에 연결을 끊습니다. 지표는 계속 갱신됩니다.`,
-}
+const candidateName = ({ method, interval }: { method: string; interval: number | null }) =>
+  method === 'fixed' && interval ? `고정 ${interval / 1_000}초` : methodNames[method as Method]
 
-const scenarioFinding: Record<Scenario, string> = {
-  normal: '고정 3초의 탭당 요청량과 본문 전송량은 고정 1초보다 적었습니다. SSE는 모든 버전을 관측했고 반영 p95가 가장 낮았습니다.',
-  slow: '1,350 ms의 전달 지연은 SSE에도 적용됩니다. 폴링은 앞선 응답을 기다린 뒤 다음 GET을 보내므로 짧게 설정한 조회 주기만큼 자주 받을 수 없습니다.',
-  outage: '폴링과 SSE는 모두 최신 스냅샷으로 복구했습니다. 아래 복구 수치는 후보별 2회이며 재시도 타이밍에 따라 달라질 수 있습니다.',
-}
-
-const normalResult = (id: string) => summary.normal.find(({ candidate }) => candidate.id === id)
-const fixed1 = normalResult('fixed-1s')
-const fixed3 = normalResult('fixed-3s')
-const fixed5 = normalResult('fixed-5s')
-const adaptive = normalResult('adaptive')
-const push = normalResult('sse')
 const number = new Intl.NumberFormat('ko-KR')
-const ms = (value: number | null) => value === null ? '—' : `${number.format(value)} ms`
+const normal = (id: string) => summary.normal.find(({ candidate }) => candidate.id === id)!
+const fixed1 = normal('fixed-1s')
+const fixed3 = normal('fixed-3s')
+const fixed5 = normal('fixed-5s')
+const adaptive = normal('adaptive')
+const push = normal('sse')
 
-export const RefreshSummary = {
-  problem: '대시보드를 열어 둔 동안 지표가 계속 바뀝니다. 조회 간격을 늘리면 요청은 줄지만, 갱신이 몰리는 동안 화면이 최신 상태보다 뒤처질 수 있습니다.',
-  finding: fixed3 && push
-    ? <>고정 3초 폴링은 <strong>{fixed3.requests.toFixed(1)}건/분/탭</strong>이었고 갱신 {fixed3.missed}/{fixed3.versions}개가 화면에 나타나지 않았습니다. 정상 시 SSE의 집중 갱신 반영 p95는 <strong>{ms(push.burstP95)}</strong>였습니다.</>
-    : '반영 지연, 지속 요청/분/탭, 화면이 최신 버전보다 뒤처진 시간, 단절 후 복구를 비교합니다.',
-  decision: <>일상 운영 현황 화면의 기본값은 <strong>고정 3초</strong>입니다. 몇 초 늦어도 최신 집계와 최근 결과를 확인할 수 있고, 일반 GET으로 운영할 수 있습니다. <a href="#refresh-choice">사용 목적별 선택</a></>,
+export const refreshSummary = {
+  problem: '지표가 계속 변하는 화면에서 요청을 줄이면 화면이 최신 상태보다 얼마나 뒤처질까?',
+  finding: <>고정 3초 폴링은 탭 하나가 분당 <strong>{fixed3.requests.toFixed(1)}건</strong>을 요청했습니다. 값이 몰려 바뀔 때 새 값이 화면에 나타나기까지, 연결을 열어 두는 SSE가 p95(느린 5%를 뺀 최댓값) <strong>{number.format(push.burstP95)} ms</strong>로 가장 짧았습니다.</>,
+  decision: '몇 초 늦어도 되는 운영 현황 화면이면 고정 3초 폴링을 고릅니다. 지연이 낮아야 하는 관제 화면이면 SSE를 고릅니다.',
 }
 
 export function RefreshOptions() {
   return (
     <>
-      <h3 className={styles.groupTitle}>조회 방식 <span lang="en">Update method</span></h3>
-      <ExperimentOptions items={Object.entries(methodLabels).map(([id, label]) => ({
-        label: <span lang="en">{label}</span>,
-        description: methodDescription[id as Method],
-      }))} />
-      <h3 className={styles.groupTitle}>서버 조건 <span lang="en">Delivery scenario</span></h3>
-      <ExperimentOptions items={Object.entries(scenarioLabels).map(([id, label]) => ({
-        label: <span lang="en">{label}</span>,
-        description: scenarioDescription[id as Scenario],
-      }))} />
+      <ExperimentOptions items={[
+        { label: methodNames.fixed, description: '정해 둔 간격마다 최신 스냅샷(그 시점의 전체 지표)을 GET합니다. 응답이 느려도 요청을 겹치지 않습니다.' },
+        { label: methodNames.adaptive, description: '평소에는 4초마다 GET합니다. 새 값을 본 뒤 3초 동안은 1초마다 GET합니다.' },
+        { label: methodNames.sse, description: '연결을 열어 두고 서버가 보내는 스냅샷을 받습니다. 끊기면 다시 연결해 최신 값부터 받습니다.' },
+      ]} />
+      <p className={styles.note}>서버 조건 가운데 {scenarioLabels.normal}은 {normalDelayMs} ms, {scenarioLabels.slow}은 {number.format(slowDelayMs)} ms 늦게 값을 보냅니다. {scenarioLabels.outage}은 시작 후 {outageStartMs / 1_000}~{outageEndMs / 1_000}초에 연결을 끊습니다.</p>
+      <p className={styles.note}>값은 평상시에 드문드문 바뀌고, 집중 갱신 구간에는 0.5초 간격으로 여덟 번 바뀝니다.</p>
     </>
   )
 }
 
-export function Results({ scenario, method, interval }: { scenario: Scenario; method: Method; interval: PollInterval }) {
+export function RefreshResults({ scenario, method, interval }: { scenario: Scenario; method: Method; interval: PollInterval }) {
   const rows = summary[scenario]
-  const showRecovery = scenario === 'outage'
-  const isSelected = (candidate: (typeof rows)[number]['candidate']) => candidate.method === method &&
-    (candidate.method !== 'fixed' || candidate.interval === interval)
+  const bars = (metric: 'burstP95' | 'requests' | 'behindPct') => rows.map((row) => ({
+    label: candidateName(row.candidate),
+    value: row[metric],
+    current: row.candidate.method === method && (method !== 'fixed' || row.candidate.interval === interval),
+  }))
 
   return (
-    <section className={styles.results} aria-labelledby="refresh-results-title">
-      <h3 id="refresh-results-title">시나리오별 측정 결과</h3>
-      <p>서버 조건을 바꾸면 해당 시나리오의 로컬 Chrome 측정 결과가 표시됩니다.</p>
-      <div className={styles.resultsCard}>
-        <h4 lang="en">{scenarioLabels[scenario]}</h4>
-        <p>{scenarioFinding[scenario]}</p>
-        {rows.length > 0 ? <>
-          <p>단일 탭 · 목표 창 {targetWindowMs / 1_000}초 · 후보별 {rows[0].repeats}회</p>
-          {!rows.some(({ candidate }) => isSelected(candidate)) && <p>현재 선택한 고정 주기는 이 조건에서 측정하지 않았습니다.</p>}
-          <div className={styles.resultTable}>
-            <ExperimentTable label={scenarioLabels[scenario]}>
-              <thead>
-                <tr>
-                  <th scope="col">방식</th>
-                  <th scope="col">평상시 반영 p95</th>
-                  <th scope="col">집중 갱신 반영 p95</th>
-                  <th scope="col">미관측 / 전체</th>
-                  <th scope="col">뒤처진 시간</th>
-                  <th scope="col">요청 / 분 / 탭</th>
-                  <th scope="col">응답 본문 / 분 / 탭</th>
-                  {showRecovery && <th scope="col">최신 상태 복구 p95</th>}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row.candidate.id} className={isSelected(row.candidate) ? styles.selectedResult : undefined}>
-                    <th scope="row"><span lang="en">{row.candidate.label}</span>{isSelected(row.candidate) && <small>현재 선택</small>}</th>
-                    <td>{ms(row.steadyP95)}</td>
-                    <td>{ms(row.burstP95)}</td>
-                    <td>{row.missed} / {row.versions}</td>
-                    <td>{row.behindPct.toFixed(1)}%</td>
-                    <td>{row.requests.toFixed(1)}</td>
-                    <td>{number.format(Math.round(row.bodyBytes))} B</td>
-                    {showRecovery && <td>{ms(row.recoveryP95)} ({row.recovered}/{row.repeats}회)</td>}
-                  </tr>
-                ))}
-              </tbody>
-            </ExperimentTable>
-          </div>
-          <p className={styles.dataNote}>반영 p95는 브라우저 DOM에서 관측한 버전에만 적용됩니다. 뒤처진 시간은 화면 버전이 서버 최신 버전보다 오래된 구간의 비율로, 중간 버전을 건너뛴 영향도 포함합니다. 요청에는 SSE 연결·재연결을 포함합니다. 전송량은 HTTP 헤더와 TLS를 제외한 응답 본문입니다.</p>
-          {showRecovery && <p className={styles.dataNote}>복구는 단절 종료 때 서버에 있던 버전 이상을 처음 화면에 보여 준 시점으로 계산합니다.</p>}
-        </> : <p>이 시나리오의 벤치마크 결과를 준비 중입니다.</p>}
-      </div>
-      <p className={styles.dataNote}><a href={`${documentsFor('dashboard-refresh').report}#측정-방법`}>보고서의 측정 조건</a></p>
-    </section>
+    <>
+      <h3 className={styles.scenario}>{scenarioLabels[scenario]}</h3>
+      <ExperimentBars title="집중 갱신 반영 p95: 서버의 새 값이 화면에 나타나기까지" unit="ms" items={bars('burstP95')} />
+      <ExperimentBars title="요청 수: 탭 하나가 1분에 보낸 요청" unit="건" items={bars('requests')} />
+      <ExperimentBars title="뒤처진 시간: 화면이 서버 최신 값보다 오래된 시간의 비율" unit="%" items={bars('behindPct')} />
+      <p className={styles.note}>로컬 Chrome에서 후보마다 {rows[0].repeats}회, {targetWindowMs / 1_000}초씩 잰 값이며 전체 표는 <a href={reportSection('dashboard-refresh', '측정-결과')}>결과 보고서의 측정 결과</a>에 있습니다.</p>
+    </>
   )
 }
 
-export function RefreshConclusion() {
+export function RefreshCriteria() {
   return (
-    <section id="refresh-choice" className={styles.choiceGuide} aria-labelledby="refresh-choice-title">
-      <h3 id="refresh-choice-title" className={styles.groupTitle}>사용 목적별 선택</h3>
-      <p>아래 지연·요청 기준은 방식 선택을 보여 주기 위한 예시입니다. 수치는 정상 전달을 후보별 3회 재서 얻었으며, 반영 p95는 화면에 나타난 버전의 지연입니다.</p>
-      {fixed1 && fixed3 && fixed5 && adaptive && push && <dl className={styles.tradeoffs}>
-        <div>
-          <dt>일상 운영 현황<strong>고정 3초 · 이 화면의 기본값</strong></dt>
-          <dd>관측 p95 약 3초와 탭당 25건/분을 허용하고 최신 집계와 최근 결과를 볼 때 고릅니다. 집중 갱신 p95 <strong>{ms(fixed3.burstP95)}</strong>, {fixed3.requests.toFixed(1)}건/분/탭이었고 {fixed3.missed}/{fixed3.versions}개 중간 버전을 건너뛰었습니다.</dd>
-        </div>
-        <div>
-          <dt>보고용 화면·요청 예산 우선<strong>고정 5초</strong></dt>
-          <dd>관측 p95 약 4.5초를 허용하고 탭당 15건/분 정도로 줄여야 할 때 고릅니다. {fixed5.requests.toFixed(1)}건/분/탭이었고 집중 갱신 p95는 <strong>{ms(fixed5.burstP95)}</strong>였습니다.</dd>
-        </div>
-        <div>
-          <dt>장기 연결 없이 고른 응답 속도<strong>고정 1초</strong></dt>
-          <dd>일반 GET으로 평상시와 집중 갱신 모두 약 1.2초 이내의 관측 p95를 목표로 할 때 고릅니다. 각각 <strong>{ms(fixed1.steadyP95)}</strong>, {ms(fixed1.burstP95)}였고 탭당 {fixed1.requests.toFixed(1)}건/분이 들었습니다.</dd>
-        </div>
-        <div>
-          <dt>몰리는 갱신에만 빠르게 반응<strong>적응형 폴링</strong></dt>
-          <dd>장기 연결이 어렵고 집중 갱신 p95는 약 1초, 평상시는 약 4초를 허용할 때 고릅니다. 각각 {ms(adaptive.burstP95)}, <strong>{ms(adaptive.steadyP95)}</strong>였고 고정 1초보다 요청을 줄여 {adaptive.requests.toFixed(1)}건/분/탭을 사용했습니다.</dd>
-        </div>
-        <div>
-          <dt>상시 관제·낮은 지연 우선<strong>SSE</strong></dt>
-          <dd>서버가 밀어 주는 최신 상태를 바로 봐야 하고 탭별 장기 연결을 운영할 수 있을 때 고릅니다. 정상 집중 갱신 p95 <strong>{ms(push.burstP95)}</strong>, 미관측 {push.missed}/{push.versions}개였습니다. 연결은 탭당 1회였고 응답 본문은 고정 3초의 약 {(push.bodyBytes / fixed3.bodyBytes).toFixed(1)}배였습니다.</dd>
-        </div>
-      </dl>}
-    </section>
+    <div id="refresh-choice" className={styles.choice}>
+      <ExperimentCriteria rows={[
+        {
+          when: '일상 운영 현황 화면이고 몇 초 지연과 중간 값 생략을 허용한다',
+          choose: '고정 3초',
+          cost: <>집중 갱신 p95가 <strong>{number.format(fixed3.burstP95)} ms</strong>입니다. 중간 값 {fixed3.versions}개 중 {fixed3.missed}개는 화면에 나타나지 않습니다.</>,
+        },
+        {
+          when: '보고용 화면이라 요청을 아껴야 한다',
+          choose: '고정 5초',
+          cost: <>집중 갱신 p95가 <strong>{number.format(fixed5.burstP95)} ms</strong>까지 늘어납니다.</>,
+        },
+        {
+          when: '장기 연결 없이 언제나 1초 안팎으로 반영해야 한다',
+          choose: '고정 1초',
+          cost: <>탭 하나가 분당 <strong>{fixed1.requests.toFixed(1)}건</strong>을 요청합니다.</>,
+        },
+        {
+          when: '장기 연결이 어렵고 값이 몰릴 때만 빠르면 된다',
+          choose: methodNames.adaptive,
+          cost: <>평상시 반영 p95가 <strong>{number.format(adaptive.steadyP95)} ms</strong>입니다.</>,
+        },
+        {
+          when: '상시 관제 화면이고 탭마다 장기 연결을 운영할 수 있다',
+          choose: methodNames.sse,
+          cost: <>탭마다 연결 하나를 유지합니다. 응답 본문은 고정 3초의 약 {(push.bodyBytes / fixed3.bodyBytes).toFixed(1)}배입니다.</>,
+        },
+      ]} />
+    </div>
   )
 }
+
+export const refreshLimits = [
+  '서버 CPU, 대량 연결 처리량, 실제 프록시, 브라우저의 백그라운드 스케줄링은 미측정입니다.',
+  '로컬 Vite 미리보기와 PC 한 대의 Chrome에서 잰 값입니다. 운영 환경의 응답 크기와 연결 한도는 따로 확인해야 합니다.',
+  '정상 전달은 후보별 3회, 느린 전달과 일시 단절은 2회만 쟀습니다. 표본이 작아 p95가 최댓값인 경우가 있습니다.',
+  '반영 p95는 화면에 나타난 값만 셉니다. 건너뛴 중간 값의 지연은 들어가지 않습니다.',
+  '선택 기준의 지연·요청 조건은 정상 전달 값으로 만든 예시입니다. 실제 화면의 지연 목표와 요청 예산은 따로 정해야 합니다.',
+]

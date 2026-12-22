@@ -27,10 +27,10 @@
 
 ## 화면에서 확인하기
 
-[공통 실행 절차](../../../README.md#로컬-실행)로 서버를 켜고 [State subscription and INP](http://127.0.0.1:5173/experiments/state-subscription/#playground)를 엽니다.
+[공통 실행 절차](../../../README.md#로컬-실행)로 서버를 켜고 [전역 상태 구독과 INP](http://127.0.0.1:5173/experiments/state-subscription/#playground)를 엽니다.
 
-1. **Approach**·**Placement**·**Rows**를 바꾸면 같은 화면이 해당 조건으로 다시 열립니다(주소에 `approach`·`placement`·`rows`가 남습니다).
-2. **Reset counts**를 누르고 **₩ → $**를 누른 뒤 **Show render counts**로 렌더링된 컴포넌트 수를 봅니다.
+1. **구독 방식**·**구독 위치**·**행 수**를 바꾸면 같은 화면이 해당 조건으로 다시 열립니다(주소에 `approach`·`placement`·`rows`가 남습니다).
+2. **횟수 초기화**를 누르고 **₩ → $**를 누른 뒤 **렌더 횟수 보기**로 렌더링된 컴포넌트 수를 봅니다.
 3. 행의 **Select**를 눌러 같은 방식으로 세어 보고, 구독 방식과 위치를 바꿔 숫자가 어떻게 달라지는지 비교합니다.
 
 ## 재실행과 원본

@@ -1,212 +1,141 @@
-import { aggregate, environment as measuredEnvironment } from '../../docs/experiments/job-status/evidence/job-status-benchmark.json'
-import { ExperimentOptions, ExperimentTable } from '../shared/ExperimentPage'
+import { aggregate } from '../../docs/experiments/job-status/evidence/job-status-benchmark.json'
+import { reportSection } from '../shared/experiment-documents'
+import { ExperimentBars, ExperimentCriteria, ExperimentOptions } from '../shared/ExperimentPage'
 import {
-  cancelSettleMs, methodLabels, requestLimit, retryPolicyLabels, scenarioLabels,
-  type Method, type PollInterval, type Scenario,
+  cancelSettleMs, requestLimit,
+  type Connection, type Method, type PollInterval, type RetryPolicy, type Scenario,
 } from './contract'
 import styles from './job-status.module.css'
 
-interface ScenarioRow {
-  group: string; scenario: Scenario; candidate: string; tabs: number; isolated: boolean; runs: number; versions: number; missed: number
-  receivedP95Ms: number | null; completedP95Ms: number | null; completedSeen: string; recoveryP95Ms: number | null
-  requestsPerRun: number; requestsPerTabMin: number; rejectedPerRun: number; earlyRetries: number
-  bodyBytesPerTabMin: number; maxActiveStreams: number; maxActiveSnapshots: number
+interface TabRow {
+  group: string; scenario: Scenario | 'cancel'; candidate: string; tabs: number
+  requestsPerRun: number; rejectedPerRun: number; missed: number; versions: number
 }
-interface Stat { min: number; median: number; max: number }
-interface CancelRow { scenario: 'cancel'; candidate: string; runs: number; clickerCancelledMs: Stat; observerCancelledMs: Stat; cancellingSeen: string }
-const environment = measuredEnvironment as Partial<Record<'platform' | 'node' | 'chrome', string>>
-const rows = aggregate as unknown as (ScenarioRow | CancelRow)[]
-const scenarioRows = rows.filter((row): row is ScenarioRow => row.scenario !== 'cancel')
+interface CancelRow { scenario: 'cancel'; candidate: string; clickerCancelledMs: { median: number } }
+const rows = aggregate as unknown as (TabRow | CancelRow)[]
 const cancelRows = rows.filter((row): row is CancelRow => row.scenario === 'cancel')
+const measured = rows.filter((row): row is TabRow => row.scenario !== 'cancel')
+const fiveTabs = measured.filter((row) => row.group === 'tabs' && row.scenario === 'limited' && row.tabs === 5)
 
+const number = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 0 })
+const cancelMs = (candidate: string) => cancelRows.find((row) => row.candidate === candidate)?.clickerCancelledMs.median ?? 0
+const ms = (candidate: string) => `${number.format(cancelMs(candidate))} ms`
+const fixed3Tabs = fiveTabs.find((row) => row.candidate === 'fixed-3s')
+const fixed3Normal = measured.find((row) => row.group === 'normal' && row.candidate === 'fixed-3s')
+
+export const methodNames: Record<Method, string> = { fixed: '고정 폴링', adaptive: '적응형 폴링', sse: 'SSE' }
 const candidateLabels: Record<string, string> = {
-  'fixed-1s': 'Fixed polling · 1 s', 'fixed-3s': 'Fixed polling · 3 s', 'fixed-5s': 'Fixed polling · 5 s',
-  'fixed-1s-ignore': 'Fixed 1 s · backoff only', 'fixed-3s-ignore': 'Fixed 3 s · backoff only',
-  adaptive: 'Adaptive polling', 'adaptive-ignore': 'Adaptive · backoff only', sse: 'Server-sent events',
+  'fixed-1s': '고정 폴링 · 1초', 'fixed-3s': '고정 폴링 · 3초', 'fixed-5s': '고정 폴링 · 5초',
+  'fixed-3s-ignore': '고정 폴링 · 3초 · backoff만', adaptive: methodNames.adaptive, sse: methodNames.sse,
+}
+
+export const scenarioNames: Record<Scenario, string> = {
+  normal: '정상 전달',
+  slow: '느린 응답',
+  outage: '일시 단절',
+  limited: '요청 제한',
+}
+
+export const connectionNames: Record<Connection, string> = {
+  Connecting: '연결 중', Live: '수신 중', Retrying: '재시도 중', 'Rate limited': '요청 제한됨', Paused: '일시 중지', Complete: '완료', Unavailable: '연결 불가',
+}
+export const retryPolicyNames: Record<RetryPolicy, string> = {
+  honor: 'Retry-After 지키기',
+  ignore: 'backoff만',
 }
 
 const methodDescription: Record<Method, string> = {
-  fixed: '선택한 간격마다 최신 상태를 요청합니다. 느린 응답이 끝날 때까지 다음 요청은 대기하고, 작업이 끝나면 멈춥니다.',
-  adaptive: '대기 상태에서는 4초마다, 진행·취소 중에는 1초마다 최신 상태를 요청합니다.',
-  sse: '서버가 유지 중인 연결로 상태를 보냅니다. 재연결하면 마지막으로 받은 버전 이후의 기록을 재생합니다.',
+  fixed: '정한 간격마다 최신 상태를 요청합니다(폴링).',
+  adaptive: '대기 중에는 4초마다, 진행·취소 중에는 1초마다 요청합니다.',
+  sse: 'Server-sent events입니다. 연결을 열어 두고, 상태가 바뀌면 서버가 보냅니다.',
 }
 
-const scenarioDescription: Record<Scenario, string> = {
-  normal: '가상 전달 지연 40 ms. 작업이 진행되는 동안 연결이 유지됩니다.',
-  slow: '가상 전달 지연 1,350 ms. 진행 일정은 정상 시나리오와 같습니다.',
-  outage: '작업 시작 후 5.8초부터 8.5초까지 연결을 끊습니다. 그 외 가상 전달 지연은 40 ms입니다.',
-  limited: `같은 작업의 상태 조회를 ${requestLimit.windowMs / 1_000}초 안에 ${requestLimit.requests}건까지 받습니다. 초과하면 429와 Retry-After(초)로 거절합니다. 같은 작업을 보는 모든 탭이 한도를 공유합니다.`,
+export function JobStatusFinding() {
+  return (
+    <>
+      취소가 화면에 보이기까지 SSE(서버가 연결을 열어 두고 상태를 보내는 방식)는 <strong>{ms('sse')}</strong>, 3초 폴링은 <strong>{ms('fixed-3s')}</strong>였습니다.{' '}
+      요청 한도를 건 서버에서 탭 5개가 3초마다 폴링하자 일부 요청이 429(요청이 너무 많다는 응답)를 받았습니다. {fixed3Tabs?.requestsPerRun}건 중 <strong>{fixed3Tabs?.rejectedPerRun}건</strong>이었습니다.
+    </>
+  )
 }
 
 export function JobStatusOptions() {
   return (
     <>
-      <h3 className={styles.groupTitle}>조회 방식 <span lang="en">Update method</span></h3>
-      <ExperimentOptions items={Object.entries(methodLabels).map(([id, label]) => ({
-        label: <span lang="en">{label}</span>, description: methodDescription[id as Method],
-      }))} />
-      <h3 className={styles.groupTitle}>429 처리 <span lang="en">429 handling</span></h3>
+      <h3 className={styles.groupTitle}>조회 방식</h3>
+      <ExperimentOptions items={Object.entries(methodNames).map(([id, label]) => ({ label, description: methodDescription[id as Method] }))} />
+      <h3 className={styles.groupTitle}>429 처리</h3>
       <ExperimentOptions items={[
-        { label: <span lang="en">{retryPolicyLabels.honor}</span>, description: 'Retry-After만큼, 원래 조회 간격보다 짧지 않게 기다린 뒤 다시 조회합니다. 탭마다 0~250 ms를 더해 동시 재시도를 흩습니다.' },
-        { label: <span lang="en">{retryPolicyLabels.ignore}</span>, description: 'Retry-After를 읽지 않고 0.5초에서 8초까지 두 배씩 늘리는 실패 백오프만 씁니다. SSE는 상태 코드와 Retry-After를 읽을 수 없어 이 방식과 같습니다.' },
+        { label: retryPolicyNames.honor, description: '서버가 Retry-After 헤더로 알려 준 시간만큼 기다린 뒤 다시 요청합니다.' },
+        { label: retryPolicyNames.ignore, description: '헤더를 읽지 않고, 실패할 때마다 대기를 두 배로 늘리는 backoff만 씁니다. SSE는 이 방식만 가능합니다.' },
       ]} />
-      <h3 className={styles.groupTitle}>서버 조건 <span lang="en">Next run scenario</span></h3>
-      <ExperimentOptions items={Object.entries(scenarioLabels).map(([id, label]) => ({
-        label: <span lang="en">{label}</span>, description: scenarioDescription[id as Scenario],
-      }))} />
     </>
   )
 }
 
 export function RunSettingsHelp() {
   return (
-    <div className={styles.controlHelp} lang="ko">
-      <p id="update-method-help"><strong lang="en">Update method</strong>를 바꾸면 현재 작업을 새 방식으로 다시 구독하고 관측 목록을 초기화합니다.</p>
-      <p id="run-scenario-help"><strong lang="en">Next run scenario</strong>는 <span lang="en">Start run</span>을 눌러 만드는 새 작업에 적용됩니다. 취소는 <span lang="en">Cancel job</span>으로 요청하며, 서버는 {cancelSettleMs} ms 뒤 <span lang="en">Cancelled</span>를 보고합니다.</p>
+    <div className={styles.controlHelp}>
+      <p id="update-method-help"><strong>조회 방식</strong>을 바꾸면 현재 작업을 새 방식으로 다시 구독하고 받은 버전을 비웁니다.</p>
+      <p id="run-scenario-help"><strong>서버 조건</strong>은 새로 시작하는 작업에 적용됩니다. 서버는 취소 요청을 받고 {cancelSettleMs} ms 뒤 Cancelled를 보고합니다.</p>
     </div>
   )
 }
 
-const number = new Intl.NumberFormat('ko-KR')
-const ms = (value: number | null | undefined) => value === null || value === undefined ? '—' : `${number.format(Math.round(value))} ms`
-const label = (candidate: string) => candidateLabels[candidate] ?? candidate
-
-function candidateSelected(candidate: string, method: Method, interval: PollInterval) {
-  return candidate === (method === 'fixed' ? `fixed-${interval / 1_000}s` : method)
-}
-
-export function Results({ scenario, method, interval }: { scenario: Scenario; method: Method; interval: PollInterval }) {
-  const selected = scenarioRows.filter((row) => row.group === scenario)
-  const tabRows = scenarioRows.filter((row) => row.group === 'tabs')
-  const showRecovery = scenario === 'outage'
-  const showLimit = scenario === 'limited'
-  return (
-    <section id="job-status-results" className={styles.results} aria-labelledby="job-status-results-title">
-      <h3 id="job-status-results-title">시나리오별 측정 결과</h3>
-      <p>위의 <span lang="en">Next run scenario</span>를 바꾸면 측정 원본에서 해당 조건을 찾아 표시합니다. {environment.platform ? `${environment.platform} · Node ${environment.node} · Chrome ${environment.chrome}` : '측정 원본 없음'}</p>
-      <div className={styles.resultsCard}>
-        <h4 id="job-status-scenario-title" lang="en">{scenarioLabels[scenario]}</h4>
-        <p>단일 탭 · 후보별 {selected[0]?.runs ?? 0}회</p>
-        <div className={styles.resultTable}>
-          <ExperimentTable label={scenarioLabels[scenario]}>
-            <thead>
-              <tr>
-                <th scope="col">방식</th>
-                <th scope="col">전체 반영 p95</th>
-                <th scope="col">완료 반영 p95</th>
-                <th scope="col">완료 관측</th>
-                <th scope="col">미관측 / 전체 버전</th>
-                <th scope="col">평균 요청 / 작업</th>
-                {showLimit && <th scope="col">429 / 작업</th>}
-                {showLimit && <th scope="col">Retry-After 전 재요청</th>}
-                {showRecovery && <th scope="col">최신 상태 복구</th>}
-              </tr>
-            </thead>
-            <tbody>
-              {selected.map((row) => (
-                <tr key={row.candidate} className={candidateSelected(row.candidate, method, interval) ? styles.selectedResult : undefined}>
-                  <th scope="row"><span lang="en">{label(row.candidate)}</span>{candidateSelected(row.candidate, method, interval) && <small>현재 선택</small>}</th>
-                  <td>{ms(row.receivedP95Ms)}</td>
-                  <td>{ms(row.completedP95Ms)}</td>
-                  <td>{row.completedSeen}</td>
-                  <td>{row.missed} / {row.versions}</td>
-                  <td>{row.requestsPerRun.toFixed(1)}</td>
-                  {showLimit && <td>{row.rejectedPerRun.toFixed(1)}</td>}
-                  {showLimit && <td>{row.earlyRetries}</td>}
-                  {showRecovery && <td>{ms(row.recoveryP95Ms)}</td>}
-                </tr>
-              ))}
-            </tbody>
-          </ExperimentTable>
-        </div>
-        <p className={styles.dataNote}>반영 지연은 서버 기록부터 화면에 나타날 때까지입니다. p95는 관측된 지연의 95백분위이며, 화면에 나타나지 않은 버전은 별도로 셉니다. 요청에는 상태 조회(429 포함)와 SSE 연결·재연결이 들어갑니다.</p>
-      </div>
-      <div className={styles.resultsCard}>
-        <h4>취소 요청 후 반영 시간</h4>
-        <p>정상 전달 · 후보별 {cancelRows[0]?.runs ?? 0}회 · 요청 탭과 관찰만 하는 다른 탭 · 서버는 요청 뒤 {cancelSettleMs} ms에 취소를 확정</p>
-        <div className={styles.resultTable}>
-          <ExperimentTable label="취소 반영 시간">
-            <thead>
-              <tr>
-                <th scope="col">방식</th>
-                <th scope="col">요청 탭 · 취소됨 중앙값</th>
-                <th scope="col">요청 탭 · 범위</th>
-                <th scope="col">다른 탭 · 취소됨 중앙값</th>
-                <th scope="col">다른 탭 · 범위</th>
-              </tr>
-            </thead>
-            <tbody>
-              {cancelRows.map((row) => (
-                <tr key={row.candidate} className={candidateSelected(row.candidate, method, interval) ? styles.selectedResult : undefined}>
-                  <th scope="row"><span lang="en">{label(row.candidate)}</span></th>
-                  <td>{ms(row.clickerCancelledMs.median)}</td>
-                  <td>{ms(row.clickerCancelledMs.min)} ~ {ms(row.clickerCancelledMs.max)}</td>
-                  <td>{ms(row.observerCancelledMs.median)}</td>
-                  <td>{ms(row.observerCancelledMs.min)} ~ {ms(row.observerCancelledMs.max)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </ExperimentTable>
-        </div>
-        <p className={styles.dataNote}>취소 요청 버튼을 누른 시각부터 화면에 Cancelled 행이 나타날 때까지입니다.</p>
-      </div>
-      <div className={styles.resultsCard}>
-        <h4>같은 작업을 여러 탭에서 볼 때</h4>
-        <p>탭은 한 브라우저 프로필에서 열었고, 표시한 경우만 탭마다 별도 프로필을 썼습니다. 조합마다 1회입니다.</p>
-        <div className={styles.resultTable}>
-          <ExperimentTable label="여러 탭 측정">
-            <thead>
-              <tr>
-                <th scope="col">조건</th>
-                <th scope="col">방식</th>
-                <th scope="col">탭</th>
-                <th scope="col">서버 요청</th>
-                <th scope="col">429</th>
-                <th scope="col">최대 동시 SSE 연결</th>
-                <th scope="col">완료 관측 탭</th>
-                <th scope="col">완료 반영 p95</th>
-              </tr>
-            </thead>
-            <tbody>
-              {tabRows.map((row) => (
-                <tr key={`${row.scenario}-${row.candidate}-${row.tabs}-${row.isolated}`}>
-                  <td lang="en">{scenarioLabels[row.scenario]}{row.isolated ? ' · separate profiles' : ''}</td>
-                  <th scope="row"><span lang="en">{label(row.candidate)}</span></th>
-                  <td>{row.tabs}</td>
-                  <td>{(row.requestsPerRun).toFixed(0)}</td>
-                  <td>{row.rejectedPerRun.toFixed(0)}</td>
-                  <td>{row.maxActiveStreams}</td>
-                  <td>{row.completedSeen}</td>
-                  <td>{ms(row.completedP95Ms)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </ExperimentTable>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-export function JobStatusConclusion() {
+export function Results({ method, interval, retryPolicy }: { method: Method; interval: PollInterval; retryPolicy: RetryPolicy }) {
+  const selected = method === 'fixed' ? `fixed-${interval / 1_000}s` : method
+  const selectedFive = method === 'fixed' && retryPolicy === 'ignore' ? `${selected}-ignore` : selected
   return (
     <>
-      <p className={styles.finding}>결론은 <a href="https://github.com/callu9/personal-playground-react-ts/blob/main/docs/experiments/job-status/results.md#폴링으로-충분한-조건과-전환-기준">결과 보고서</a>에 조건별로 정리했습니다. 아래는 방식별 장단점입니다.</p>
-      <h3 className={styles.groupTitle}>방식별 장단점</h3>
-      <dl className={styles.tradeoffs}>
-        <div>
-          <dt lang="en">{methodLabels.fixed}</dt>
-          <dd>구현과 운영이 단순합니다. 주기가 길면 완료·취소 표시가 늦고, 짧으면 탭 수에 비례해 요청이 늘며 요청 제한에 먼저 닿습니다.</dd>
-        </div>
-        <div>
-          <dt lang="en">{methodLabels.adaptive}</dt>
-          <dd>대기 중 요청을 줄이고 진행·취소 중에는 빠르게 갱신합니다. 진행 시작은 대기 주기만큼 늦게 알 수 있고, 진행 중 1초 조회는 요청 제한에 가장 먼저 닿는 조건입니다.</dd>
-        </div>
-        <div>
-          <dt lang="en">{methodLabels.sse}</dt>
-          <dd>취소와 완료가 가장 빨리 반영됩니다. 탭마다 장기 연결을 유지해야 하고, 브라우저의 HTTP/1.1 연결 한도와 429 재연결 정책을 직접 다뤄야 합니다.</dd>
-        </div>
-      </dl>
+      <ExperimentBars title="취소 버튼을 누른 뒤 Cancelled가 보이기까지" unit="ms" items={cancelRows.map((row) => ({
+        label: candidateLabels[row.candidate], value: row.clickerCancelledMs.median, current: row.candidate === selected,
+      }))} />
+      <ExperimentBars title={`다섯 탭이 ${requestLimit.windowMs / 1_000}초당 ${requestLimit.requests}건 한도를 함께 쓸 때 작업 하나의 429 응답`} unit="건" items={fiveTabs.map((row) => ({
+        label: candidateLabels[row.candidate], value: row.rejectedPerRun, current: row.candidate === selectedFive,
+      }))} />
+      <p className={styles.note}>로컬 모의 서버에서 취소 시간은 5회의 중앙값, 429 응답은 2회의 평균이며, 전체 표는 <a href={reportSection('job-status', '측정-결과')}>결과 보고서의 측정 결과</a>에 있습니다.</p>
     </>
   )
 }
+
+export function JobStatusCriteria() {
+  return (
+    <>
+      <p className={styles.note}>폴링은 탭 수 ÷ 조회 간격(초)이 서버가 초당 허용하는 요청 수를 넘지 않아야 합니다.</p>
+      <ExperimentCriteria rows={[
+        {
+          when: '완료·취소 표시가 3초 안팎 늦어도 되고, 한두 탭에서 보며 한도에 여유가 있다',
+          choose: candidateLabels['fixed-3s'],
+          cost: `정상 전달에서 중간 버전 ${fixed3Normal?.versions}개 중 ${fixed3Normal?.missed}개를 건너뛰었습니다.`,
+        },
+        {
+          when: '취소·완료를 1.5초 안팎에 보여야 하고 탭이 하나다',
+          choose: `적응형 폴링 또는 고정 폴링 · 1초, ${retryPolicyNames.honor}`,
+          cost: '1초 간격은 작업 막바지에 한도에 걸려 429를 약 1건 받았습니다.',
+        },
+        {
+          when: '한 작업을 5개 이상의 탭에서 열거나, 탭이 요청 한도를 넘는다',
+          choose: methodNames.sse,
+          cost: '탭마다 연결을 유지합니다. HTTP/1.1에서 한 브라우저 프로필의 탭 20개를 열자 연결은 6개에서 멈췄습니다.',
+        },
+        {
+          when: '취소를 1초 안에 보여야 한다',
+          choose: methodNames.sse,
+          cost: 'EventSource는 429의 Retry-After를 읽지 못해 재연결 간격을 짐작해야 합니다.',
+        },
+        {
+          when: '중간 상태를 하나도 놓치면 안 된다',
+          choose: `${methodNames.sse}의 재생`,
+          cost: '서버가 마지막으로 받은 버전 이후의 기록을 다시 보내야 합니다.',
+        },
+      ]} />
+    </>
+  )
+}
+
+export const jobStatusLimits = [
+  'Mac 한 대의 로컬 모의 서버와 프로덕션 빌드 미리보기에서 쟀습니다. 운영 관측이 아닙니다.',
+  '취소는 후보별 5회, 여러 탭은 조합별 1~2회만 쟀습니다. 20개 탭의 요청 제한 결과는 재현성을 확인하지 못했습니다.',
+  '요청 한도는 작업 하나에만 걸었습니다. 실제 서비스에서는 같은 사용자의 다른 요청이 한도를 나눠 씁니다.',
+  'HTTP/2, fetch 스트림, SharedWorker·BroadcastChannel을 이용한 탭 간 연결 공유는 측정하지 않았습니다.',
+]

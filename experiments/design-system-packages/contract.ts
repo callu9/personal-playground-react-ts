@@ -10,9 +10,9 @@ export const modeLabels: Record<Mode, string> = {
 }
 
 export const modeDescriptions: Record<Mode, string> = {
-  source: '링크가 가리키는 패키지 폴더의 src를 소비 앱 번들러가 직접 변환합니다. 패키지 package.json의 exports에서 조건 playground-source가 src를 가리킵니다.',
-  dist: '같은 링크를 따라가지만 기본 조건의 dist(번들 JS, 타입 선언, CSS)를 읽습니다. 소비 앱 빌드 전에 UI 패키지를 먼저 빌드해야 합니다.',
-  packed: '설치한 복사본의 dist를 읽습니다. 복사본에는 npm pack이 files 기준으로 묶은 파일만 있고, 새 코드를 받으려면 새 버전을 만들어 다시 설치해야 합니다.',
+  source: 'node_modules의 패키지가 같은 저장소의 패키지 폴더를 가리키는 심볼릭 링크입니다. 사용자 정의 export 조건 playground-source를 켜서 앱의 번들러가 패키지의 src를 직접 컴파일합니다.',
+  dist: '같은 링크를 따라가지만 앱은 미리 빌드해 둔 dist를 읽습니다. UI를 고치면 패키지를 먼저 빌드해야 합니다.',
+  packed: 'npm pack으로 묶은 파일(tarball)을 설치해 node_modules에 복사본을 둡니다. 복사본에는 files에 적은 파일만 있고, 새 코드는 새 버전을 다시 설치해야 받습니다.',
 }
 
 export const resolvedPaths: Record<Mode, string> = {

@@ -52,20 +52,24 @@ test('the chart chunk is requested when each strategy says it is', async ({ page
 
 test('the experiment page opens the selected strategy screen', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('link', { name: /Chart loading/ }).click()
-  await expect(page.getByRole('heading', { name: 'Chart loading strategies' })).toBeVisible()
+  await page.getByRole('link', { name: /차트 지연 로딩/ }).click()
+  await expect(page.getByRole('heading', { level: 1, name: '차트 지연 로딩' })).toBeVisible()
   const navigation = page.getByRole('navigation', { name: '실험 이동' })
-  await expect(navigation.getByRole('link', { name: 'Chart loading' })).toHaveAttribute('aria-current', 'page')
-  await page.getByRole('navigation', { name: '이 페이지에서' }).getByRole('link', { name: 'Playground' }).click()
+  await expect(navigation.getByRole('link', { name: '차트 지연 로딩' })).toHaveAttribute('aria-current', 'page')
+  await page.getByRole('navigation', { name: '이 페이지에서' }).getByRole('link', { name: '직접 해보기' }).click()
   await expect(page).toHaveURL(/#playground$/)
   await expect(page.getByRole('region', { name: '선택지' })).toContainText('Viewport + idle preload')
-  const playground = page.getByRole('region', { name: 'Playground' })
+  const playground = page.getByRole('region', { name: '직접 해보기' })
+  await expect(playground.getByRole('listitem')).toHaveCount(3)
   await expect(playground.locator('iframe')).toHaveAttribute('src', './observer/')
-  await playground.getByRole('combobox', { name: 'Strategy' }).selectOption('eager')
+  // A direct visit to #playground must still load the framed screen.
+  await expect(playground.frameLocator('iframe').getByRole('heading', { level: 1 })).toBeVisible()
+  await playground.getByRole('combobox', { name: '로딩 전략' }).selectOption('eager')
   await expect(playground.locator('iframe')).toHaveAttribute('src', './eager/')
-  const results = page.getByRole('region', { name: '전략별 측정 결과' })
-  await expect(results.getByRole('table', { name: '번들 크기' }).getByRole('row')).toHaveCount(5)
-  await expect(results.getByRole('table', { name: /로딩 전략 측정 throttled/ }).getByRole('row', { name: /Viewport \+ idle preload/ })).toBeVisible()
+  const results = page.getByRole('region', { name: '결과' })
+  await expect(results.getByRole('figure')).toHaveCount(3)
+  await expect(results.getByRole('figure').first().getByRole('listitem').filter({ hasText: 'Eager' })).toContainText('404 ms')
+  await expect(results.getByRole('link', { name: '결과 보고서의 측정 결과' })).toHaveAttribute('href', /chart-loading\/results\.md#측정-결과$/)
 })
 
 test('the experiment page fits a phone screen', async ({ page }) => {
