@@ -58,13 +58,7 @@
 .header { padding-block: clamp(1.5rem, 4vw, 2.5rem) 1rem; }
 .header h1 { margin: 0; font-size: var(--experiment-text-title); letter-spacing: -.02em; line-height: 1.2; }
 .group { margin: 0 0 .35rem; color: var(--experiment-muted); font-size: var(--experiment-text-sm); font-weight: 600; }
-.summary {
-  margin-top: 1.1rem;
-  padding: .35rem clamp(.9rem, 3vw, 1.35rem);
-  border: 1px solid var(--experiment-line);
-  border-radius: var(--experiment-radius-lg);
-  background: var(--experiment-surface);
-}
+.summary { margin-top: 1.1rem; border-top: 1px solid var(--experiment-line); }
 /* The heading names the region for assistive technology; the three labelled rows already say what it is. */
 .summary h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .summary dl, .summary dd { margin: 0; }
@@ -156,7 +150,7 @@
   border-radius: 50%;
   background: var(--experiment-ink);
   color: #fff;
-  font-size: .75rem;
+  font-size: var(--experiment-text-xs);
   font-weight: 700;
 }
 .steps :is(strong, code) { color: var(--experiment-ink); }
@@ -175,35 +169,46 @@
   }
 }
 
-.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: .7rem; margin: .65rem 0 0; }
-.options > div { padding: .85rem 1rem; border: 1px solid var(--experiment-line); border-radius: var(--experiment-radius-lg); background: var(--experiment-surface); }
+.options { margin: .5rem 0 0; }
+.optionsTitle { margin: 0; font-size: var(--experiment-text-lg); }
+.options + .optionsTitle { margin-top: 1.25rem; }
+.options + p { margin: .6rem 0 0; color: var(--experiment-muted); font-size: var(--experiment-text-sm); }
+/* A name and what sets it apart, one candidate to a line. */
+.options > div { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: .1rem 1.25rem; padding-block: .55rem; border-top: 1px solid var(--experiment-line); }
 .options dt { font-weight: 700; }
-.options dd { margin: .35rem 0 0; color: var(--experiment-muted); font-size: var(--experiment-text-sm); }
+.options dd { margin: 0; color: var(--experiment-muted); }
+@media (max-width: 40rem) {
+  .options > div { grid-template-columns: minmax(0, 1fr); }
+}
 
+/* The Playground is the one framed area of a screen: its controls on top, the mock product under them. */
 .workbench {
   color-scheme: light;
-  padding: clamp(.75rem, 2vw, 1.2rem);
+  padding: clamp(.75rem, 2vw, 1.1rem);
   border: 1px solid var(--experiment-line);
   border-radius: var(--experiment-radius-lg);
-  background: var(--experiment-tint);
+  background: var(--experiment-surface);
 }
-/* Controls of a Playground answer a pointer the same way on every experiment. */
-.workbench :is(select, button) { transition: background-color var(--experiment-fast) var(--experiment-ease), border-color var(--experiment-fast) var(--experiment-ease), transform var(--experiment-fast) var(--experiment-ease); }
-.workbench select:hover { border-color: var(--experiment-ink); }
-.workbench button:active:not(:disabled) { transform: translateY(1px); }
+.workbench .frame { margin: .25rem calc(-1 * clamp(.75rem, 2vw, 1.1rem)) calc(-1 * clamp(.75rem, 2vw, 1.1rem)); border-width: 1px 0 0; border-radius: 0; }
+/* The settings at the top of a Playground answer a pointer the same way on every experiment. The mock product under
+   them is left alone: a press rule on its buttons added 7 ms to each measured click of the 1,000-row table. */
+.workbench > :first-child :is(select, button) { transition: background-color var(--experiment-fast) var(--experiment-ease), border-color var(--experiment-fast) var(--experiment-ease), transform var(--experiment-fast) var(--experiment-ease); }
+.workbench > :first-child select:hover { border-color: var(--experiment-ink); }
+.workbench > :first-child button:active:not(:disabled) { transform: translateY(1px); }
 
-.tableViewport { position: relative; overflow-x: auto; margin-block: .75rem; border: 1px solid var(--experiment-line); border-radius: var(--experiment-radius-lg); background: var(--experiment-surface); }
-.table { width: 100%; border-collapse: collapse; text-align: left; font-size: var(--experiment-text-sm); }
-.table :is(th, td) { border-bottom: 1px solid var(--experiment-line); padding: .65rem .8rem; vertical-align: top; }
-.table th { min-width: 7rem; }
-.table thead th { color: var(--experiment-muted); font-weight: 600; }
-.table tbody tr:last-child > * { border-bottom: 0; }
-.table tbody tr { transition: background-color var(--experiment-fast) var(--experiment-ease); }
-.table tbody tr:hover { background: var(--experiment-tint); }
-.table td { font-variant-numeric: tabular-nums; }
-.tableHint { display: none; }
-@media (max-width: 760px) {
-  .tableHint { display: block; margin-bottom: 0; color: var(--experiment-muted); font-size: var(--experiment-text-sm); }
+.table { width: 100%; margin-block: .25rem; border-collapse: collapse; border-top: 2px solid var(--experiment-ink); text-align: left; }
+.table :is(th, td) { padding: .65rem 1rem .65rem 0; border-bottom: 1px solid var(--experiment-line); vertical-align: top; }
+.table thead th { color: var(--experiment-muted); font-size: var(--experiment-text-sm); font-weight: 600; }
+.table tbody th { font-weight: 700; }
+.table td { color: var(--experiment-muted); }
+.table td :is(strong, code) { color: var(--experiment-ink); }
+/* On a phone each row is a block and every cell carries its column's name. */
+@media (max-width: 40rem) {
+  .table, .table :is(tbody, tr, th, td) { display: block; }
+  .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table tr { padding-block: .7rem; border-bottom: 1px solid var(--experiment-line); }
+  .table :is(th, td) { padding: 0; border: 0; }
+  .table td::before { content: attr(data-label); display: block; margin-top: .45rem; color: var(--experiment-ink); font-size: var(--experiment-text-xs); font-weight: 600; }
 }
 .frame { border: 1px solid var(--experiment-line); border-radius: var(--experiment-radius-lg); overflow: hidden; background: var(--experiment-surface); }
 .frame > div { display: flex; justify-content: flex-end; padding: .65rem 1rem; border-bottom: 1px solid var(--experiment-line); }
@@ -211,29 +216,56 @@
 .frame a:focus-visible { outline-offset: 2px; }
 .frame iframe { display: block; width: 100%; height: clamp(28rem, 74dvh, 47rem); border: 0; }
 
-/* Charts sit side by side where the screen is wide enough for more than one. */
-.charts .bars { margin: 0; }
-.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); align-items: start; gap: .75rem; margin-bottom: 1rem; }
-.bars { margin: 0 0 1rem; padding: .9rem 1rem; border: 1px solid var(--experiment-line); border-radius: var(--experiment-radius-lg); background: var(--experiment-surface); }
-.bars figcaption { font-weight: 700; line-height: 1.45; }
-.barsHint { margin: .2rem 0 0; color: var(--experiment-muted); font-size: var(--experiment-text-sm); }
-.bars ul { display: grid; gap: .55rem; margin: .8rem 0 0; padding: 0; list-style: none; }
-/* The name and its value share a line; the bar runs under them, so the eye never crosses the card. */
-.bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .2rem .75rem; margin-inline: -.4rem; padding: .15rem .4rem; border-radius: .35rem; font-size: var(--experiment-text-sm); }
-.bars li[aria-current] { font-weight: 700; animation: flash .9s var(--experiment-ease); }
-.barChosen { margin-inline-start: .4rem; padding: .05rem .4rem; border: 1px solid var(--experiment-line-strong); border-radius: 1rem; color: var(--experiment-muted); font-size: .6875rem; font-weight: 600; white-space: nowrap; }
-.bar { grid-column: 1 / -1; height: .5rem; border-radius: .25rem; background: var(--experiment-tint); }
+/* The result table. A candidate reads across its row; a metric reads down its column. */
+.tableTitle { margin: 0 0 .5rem; }
+:is(.comparison, .table, .source) + :is(.comparison, .tableTitle) { margin-top: 2rem; }
+.conditions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; margin: 0 0 .6rem; color: var(--experiment-muted); font-size: var(--experiment-text-sm); }
+.conditions dt { margin-inline-end: .25rem; color: var(--experiment-ink); font-weight: 700; }
+.conditions dd { margin: 0; }
+.conditions dd:not(:last-child)::after { content: '·'; margin-inline-start: .5rem; }
+.conditions dd:nth-last-child(2)::after { content: none; }
+.conditions :is(strong, code) { color: var(--experiment-ink); }
+.conditions .lower { margin-inline-start: auto; }
+.comparison table { width: 100%; border-collapse: collapse; border-top: 2px solid var(--experiment-ink); text-align: left; table-layout: fixed; }
+.comparison :is(th, td) { padding: .6rem .75rem .7rem; border-bottom: 1px solid var(--experiment-line); vertical-align: top; }
+.comparison thead th { vertical-align: bottom; font-size: var(--experiment-text-sm); font-weight: 700; line-height: 1.4; }
+.comparison thead th:first-child { width: 27%; color: var(--experiment-muted); font-weight: 600; }
+.comparison thead small { display: block; margin-top: .1rem; color: var(--experiment-muted); font-size: var(--experiment-text-xs); font-weight: 400; }
+.comparison tbody th { font-weight: 600; }
+.comparison tbody td { color: var(--experiment-muted); font-variant-numeric: tabular-nums; }
+.comparison tbody tr[aria-current] { background: var(--experiment-tint); }
+.comparison tbody tr[aria-current] th { font-weight: 700; }
+/* Where a column is a setting too, the cell the Playground is on. */
+.comparison tbody td[aria-current] { background: var(--experiment-accent-tint); }
+.chosen { display: block; margin-top: .15rem; color: var(--experiment-muted); font-size: var(--experiment-text-xs); font-weight: 600; }
+.value { display: block; color: var(--experiment-ink); font-size: var(--experiment-text-lg); font-weight: 600; line-height: 1.35; }
+.value small { color: var(--experiment-muted); font-size: var(--experiment-text-xs); font-weight: 400; }
+.bar { display: block; height: .375rem; margin-top: .3rem; border-radius: var(--experiment-radius); background: var(--experiment-tint); }
+.comparison tbody tr[aria-current] .bar { background: var(--experiment-line); }
 .bar > span { display: block; height: 100%; min-inline-size: 2px; border-radius: inherit; background: var(--experiment-line-strong); transform-origin: left; }
-.barValue { text-align: right; font-variant-numeric: tabular-nums; }
-.bars li[data-best] :is(.barValue, .barLabel) { color: var(--experiment-link); }
-.bars li[data-best] .barValue { font-weight: 700; }
-.bars li[data-best] .bar > span { background: var(--experiment-accent); }
-.bars figcaption + ul, .barsHint + ul { margin-top: .7rem; }
-.barsNote { margin: .8rem 0 0; color: var(--experiment-muted); font-size: var(--experiment-text-sm); }
-/* A count of one or two reads faster as a number than as a bar. */
-.bars[data-plain] ul { gap: 0; }
-.bars[data-plain] li { padding-block: .4rem; border-radius: 0; }
-.bars[data-plain] li + li { border-top: 1px solid var(--experiment-line); }
+.comparison td[data-best] .value, .comparison td[data-best] .value small { color: var(--experiment-link); }
+.comparison td[data-best] .value { font-weight: 700; }
+.comparison td[data-best] .bar > span { background: var(--experiment-accent); }
+.comparison tfoot :is(th, td) { border-bottom: 0; color: var(--experiment-muted); font-size: var(--experiment-text-sm); }
+.comparison tfoot th { font-weight: 600; }
+.source { margin: .6rem 0 0; color: var(--experiment-muted); font-size: var(--experiment-text-sm); }
+/* On a phone the candidate's name takes its own line and its values keep their columns under it. */
+@media (max-width: 40rem) {
+  .comparison :is(table, thead, tbody, tfoot) { display: block; }
+  .comparison tr { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); border-bottom: 1px solid var(--experiment-line); }
+  .comparison :is(th, td) { padding: .3rem .5rem .55rem 0; border: 0; }
+  .comparison tr > th:first-child { grid-column: 1 / -1; padding-block: .55rem 0; }
+  .comparison thead th:first-child { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .comparison tbody tr[aria-current] { margin-inline: -.5rem; padding-inline: .5rem; }
+  .value { font-size: var(--experiment-text); }
+  .comparison table[data-wrapped] tbody td::before { content: attr(data-label); display: block; color: var(--experiment-ink); font-size: var(--experiment-text-xs); font-weight: 600; }
+  .comparison tfoot tr { display: block; border: 0; padding-top: .5rem; }
+  .comparison tfoot th { display: none; }
+  .comparison tfoot td:not(:empty) { display: block; padding: .15rem 0; }
+  .comparison tfoot td:not(:empty)::before { content: attr(data-label) ': '; color: var(--experiment-ink); font-weight: 600; }
+  .conditions .lower { margin-inline-start: 0; }
+  .conditions dd:nth-last-child(2)::after { content: '·'; }
+}
 
 .documents ul { gap: .15rem 1rem; }
 .documents a { display: inline-flex; align-items: center; min-height: 2.25rem; font-size: var(--experiment-text-sm); }
@@ -252,18 +284,16 @@
 .pageEnd { height: 1px; margin-top: -1px; }
 
 /* Keyframes live in this file because CSS Modules scope animation names to it. */
-@keyframes rise { from { opacity: 0; transform: translateY(.5rem); } }
 @keyframes flash { from { background-color: var(--experiment-flash); } }
 @keyframes grow { from { transform: scaleX(0); } }
 @media (prefers-reduced-motion: no-preference) {
-  .header > * { animation: rise .32s var(--experiment-ease) backwards; }
-  .header > :nth-child(2) { animation-delay: .05s; }
-  .header > :nth-child(3) { animation-delay: .1s; }
-  /* Bars draw once, when their chart first comes into view. */
-  .bars:not([data-seen]) .bar > span { transform: scaleX(0); }
-  .bars[data-seen] .bar > span { animation: grow .5s var(--experiment-ease); }
+  /* Bars draw once, when the table first comes into view. */
+  .comparison table:not([data-seen]) .bar > span { transform: scaleX(0); }
+  .comparison table[data-seen] .bar > span { animation: grow .5s var(--experiment-ease); }
+  /* Only once the table has been on screen: at page load this ran under the fold and cost a frame of each early click in the Playground. */
+  .comparison table[data-seen] tbody tr[aria-current] { animation: flash .9s var(--experiment-ease); }
 }
 @media (prefers-reduced-motion: reduce) {
   .page *, .page *::before { transition-duration: 0s !important; animation-duration: 0s !important; }
-  .sections a:active, .experiments a:active, .experiments li a[rel]:hover > span, .workbench button:active:not(:disabled) { transform: none; }
+  .sections a:active, .experiments a:active, .experiments li a[rel]:hover > span, .workbench > :first-child button:active:not(:disabled) { transform: none; }
 }

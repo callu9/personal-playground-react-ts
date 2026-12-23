@@ -17,9 +17,9 @@ function Lab() {
       summary={{
         problem: 'React로 익힌 습관을 Vue와 Angular로 옮기면 무엇이 그대로 되고 무엇이 에러 없이 잘못 동작할까?',
         finding: <>페이지를 나눈 화면에서는 세 프레임워크 모두 입력 반응이 <strong>64 ms</strong> 이하였습니다. React 습관을 그대로 옮긴 변형 여섯 개는 에러 없이 잘못 동작했습니다.</>,
-        decision: <>라우터·폼·HTTP까지 프레임워크가 정해 주길 원하면 <strong>Angular</strong>를, 컴포넌트를 React와 비슷한 양으로 옮기려면 <strong>Vue</strong>를 고릅니다. 이 두 가지가 필요 없으면 React를 그대로 씁니다.</>,
+        decision: <>라우터·폼·HTTP까지 프레임워크가 정해 주길 원하면 <strong>Angular</strong>를, 컴포넌트를 React와 비슷한 코드 양으로 옮기려면 <strong>Vue</strong>를 고릅니다. 둘 다 필요 없으면 React를 그대로 씁니다.</>,
       }}
-      situation="React만 써 온 개발자가 티켓 처리 화면을 Vue나 Angular로 다시 만듭니다. 손에 익은 패턴을 옮겨도 되는 곳과 idiomatic(그 프레임워크에서 흔히 권하는 방식을 따른) 코드로 바꿔야 하는 곳을 가려야 합니다."
+      situation="React만 써 온 개발자가 티켓 처리 화면을 Vue나 Angular로 다시 만듭니다. 손에 익은 패턴을 그대로 옮겨도 되는 곳과, idiomatic(그 프레임워크에서 흔히 권하는 방식을 따른) 코드로 바꿔야 하는 곳을 가려야 합니다."
       sourceAnalysis={<ReactPatterns />}
       options={<FrameworkOptions />}
       playground={{

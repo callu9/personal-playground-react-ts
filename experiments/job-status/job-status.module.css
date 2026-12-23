@@ -1,7 +1,7 @@
-.empty, .history p, .controlHelp p, .note { color: var(--experiment-muted); }
+.empty, .history p, .controlHelp, .note { color: var(--experiment-muted); }
 .runInfo a { color: var(--experiment-link); }
-.controls, .history, .summary > div, .empty { border: 1px solid var(--experiment-line); border-radius: var(--experiment-radius-lg); background: var(--experiment-surface); }
-.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; padding: 1rem; margin-bottom: 1rem; }
+.history, .summary > div { border: 1px solid var(--experiment-line); border-radius: var(--experiment-radius); }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
 .controls label { display: grid; flex: 1 1 9rem; gap: .35rem; color: var(--experiment-ink); font-weight: 700; }
 .controls select, .controls button { min-height: 2.75rem; padding: .4rem .65rem; border: 1px solid var(--experiment-line-strong); border-radius: var(--experiment-radius); font: inherit; }
 .controls select { width: 100%; background: var(--experiment-surface); color: var(--experiment-ink); }
@@ -13,16 +13,13 @@
 .summary > div { display: grid; gap: .2rem; padding: .9rem; }
 .summary strong { font-size: var(--experiment-text-xl); }
 .summary span, .history time { color: var(--experiment-muted); font-size: var(--experiment-text-sm); }
-.empty, .history { padding: 1.1rem; }
-.empty { margin-bottom: 0; }
+.history { padding: 1.1rem; }
+.empty { margin: 0; }
 .history h3 { margin: 0; font-size: var(--experiment-text-lg); }
 .history ol { list-style: none; margin: .8rem 0 0; padding: 0; }
 .history li { display: grid; grid-template-columns: 1fr 1fr .55fr auto; gap: .5rem; padding: .6rem .2rem; border-top: 1px solid var(--experiment-line); }
-.controlHelp { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: .6rem 1.25rem; }
-.controlHelp p { margin: 0 0 .55rem; font-size: var(--experiment-text-sm); word-break: keep-all; }
-.groupTitle { margin: 0; font-size: var(--experiment-text-lg); }
-.groupTitle:not(:first-child) { margin-top: 1rem; }
-.note { margin: 0; }
+.controlHelp { margin: .6rem 0 .9rem; padding-bottom: .9rem; border-bottom: 1px solid var(--experiment-line); font-size: var(--experiment-text-sm); }
+.note { margin: 0 0 .6rem; }
 .note a { color: var(--experiment-link); text-underline-offset: .17em; }
 .cancel { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: 1rem; color: var(--experiment-muted); }
 .cancel button { min-height: 2.75rem; padding: .4rem .9rem; border: 1px solid var(--experiment-danger); border-radius: var(--experiment-radius); background: var(--experiment-surface); color: var(--experiment-danger); font: inherit; font-weight: 700; cursor: pointer; }

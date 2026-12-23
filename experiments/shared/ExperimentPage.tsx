@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { documentsFor, experimentGroups, experimentNames, projectDocuments, siteName, type Experiment } from './experiment-documents'
 import './tokens.css'
 import styles from './experiment-page.module.css'
@@ -179,16 +179,20 @@ function ExperimentSection({ id, children }: { id: Section; children: ReactNode 
   )
 }
 
-export function ExperimentOptions({ items }: { items: readonly { label: ReactNode; description: ReactNode }[] }) {
+/** The candidates, or with a `title` one axis of them, each with what sets it apart. */
+export function ExperimentOptions({ title, items }: { title?: string; items: readonly { label: ReactNode; description: ReactNode }[] }) {
   return (
-    <dl className={styles.options}>
-      {items.map(({ label, description }, index) => (
-        <div key={index}>
-          <dt>{label}</dt>
-          <dd>{description}</dd>
-        </div>
-      ))}
-    </dl>
+    <>
+      {title && <h3 className={styles.optionsTitle}>{title}</h3>}
+      <dl className={styles.options}>
+        {items.map(({ label, description }, index) => (
+          <div key={index}>
+            <dt>{label}</dt>
+            <dd>{description}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
   )
 }
 
@@ -196,77 +200,127 @@ export function ExperimentWorkbench({ children }: { children: ReactNode }) {
   return <div className={styles.workbench}>{children}</div>
 }
 
-export function ExperimentTable({ label, children }: { label: string; children: ReactNode }) {
+/** A table that stays a table on a wide screen and turns each row into a labelled block on a phone. `head` is the column that names the row. */
+export function ExperimentTable({ title, label = title, columns, rows, head = 0 }: {
+  /** Shown as a heading; `label` alone names the table without one. */
+  title?: string
+  label?: string
+  columns: readonly string[]
+  rows: readonly (readonly ReactNode[])[]
+  head?: number
+}) {
+  // Explicit roles keep the table semantics when the phone layout changes `display`.
   return (
-    <div>
-      <p className={styles.tableHint}>좁은 화면에서는 표를 가로로 스크롤할 수 있습니다.</p>
-      <div className={styles.tableViewport} role="region" aria-label={`${label} 스크롤 영역`} tabIndex={0}>
-        <table className={styles.table} aria-label={label}>{children}</table>
-      </div>
+    <>
+      {title && <h3 className={styles.tableTitle}>{title}</h3>}
+      <table role="table" className={styles.table} aria-label={label}>
+        <thead role="rowgroup"><tr role="row">{columns.map((column) => <th key={column} role="columnheader" scope="col">{column}</th>)}</tr></thead>
+        <tbody role="rowgroup">
+          {rows.map((cells, index) => (
+            <tr key={index} role="row">
+              {cells.map((cell, column) => column === head
+                ? <th key={column} role="rowheader" scope="row">{cell}</th>
+                : <td key={column} role="cell" data-label={columns[column]}>{cell}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )
+}
+
+/**
+ * The result of an experiment in one table: a candidate per row, a metric or a condition per column, and above it what every cell was measured under.
+ * A number gets a bar on its column's scale, where lower is better; anything else is shown as it is.
+ */
+export function ExperimentComparison({ title, label = title, conditions, columns, rows, source }: {
+  /** Shown as a heading where a screen has more than one comparison; `label` alone names the table without one. */
+  title?: string
+  label?: string
+  /** What was held the same for every cell. */
+  conditions: readonly ReactNode[]
+  columns: readonly {
+    title: string
+    /** The definition of the metric, or the condition this column was measured under. */
+    detail?: ReactNode
+    unit?: string
+    /** Colours the lowest value: set it only where the measurement separates that candidate from the rest. */
+    best?: boolean
+    /** Drops the bars, for counts small enough to read as numbers. */
+    plain?: boolean
+    /** The reason behind the numbers, where they do not show it themselves. */
+    note?: ReactNode
+    /** Set where a column is a condition the Playground can be set to: the current row's cell in it is marked. */
+    current?: boolean
+  }[]
+  /** `current` marks the candidate the Playground is set to. */
+  rows: readonly { label: ReactNode; current?: boolean; values: readonly ReactNode[] }[]
+  /** Where the full table is. */
+  source?: ReactNode
+}) {
+  const numbers = (column: number) => rows.map((row) => row.values[column]).filter((value) => typeof value === 'number')
+  const table = useRef<HTMLTableElement>(null)
+  const [seen, setSeen] = useState(false)
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setSeen(true); observer.disconnect() } }, { threshold: .2 })
+    observer.observe(table.current!)
+    return () => observer.disconnect()
+  }, [])
+  return (
+    <div className={styles.comparison}>
+      {title && <h3 className={styles.tableTitle}>{title}</h3>}
+      <dl className={styles.conditions}>
+        <dt>측정 조건</dt>
+        {conditions.map((condition, index) => <dd key={index}>{condition}</dd>)}
+        <dd className={styles.lower}>숫자는 낮을수록 좋음</dd>
+      </dl>
+      {/* Four values do not fit side by side on a phone: there they wrap two to a line, each under its column's name. */}
+      <table ref={table} role="table" aria-label={label} data-seen={seen || undefined} data-wrapped={columns.length > 3 || undefined} style={{ '--columns': columns.length > 3 ? 2 : columns.length } as CSSProperties}>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">후보</th>
+            {columns.map(({ title, detail }) => <th key={title} role="columnheader" scope="col">{title}{detail && <small>{detail}</small>}</th>)}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {rows.map(({ label, current, values }, index) => (
+            <tr key={index} role="row" aria-current={current || undefined}>
+              <th role="rowheader" scope="row">{label}{current && <span className={styles.chosen}>Playground에 띄운 후보</span>}</th>
+              {columns.map(({ title, unit, best, plain, current: chosen }, column) => {
+                const value = values[column]
+                const cell = { role: 'cell', 'data-label': title, 'aria-current': (current && chosen) || undefined } as const
+                if (typeof value !== 'number') return <td key={title} {...cell}>{value}</td>
+                const all = numbers(column)
+                const max = Math.max(...all, 0)
+                return (
+                  <td key={title} {...cell} data-best={(best && value === Math.min(...all)) || undefined}>
+                    <span className={styles.value}>{number.format(value)}{unit && <small> {unit}</small>}</span>
+                    {/* The number carries the value; the bar itself is decoration. */}
+                    {!plain && <span className={styles.bar} aria-hidden="true"><span style={{ inlineSize: max ? `${(value / max) * 100}%` : 0 }} /></span>}
+                  </td>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
+        {columns.some(({ note }) => note) && (
+          <tfoot role="rowgroup">
+            <tr role="row">
+              <th role="rowheader" scope="row">이유</th>
+              {columns.map(({ title, note }) => <td key={title} role="cell" data-label={title}>{note}</td>)}
+            </tr>
+          </tfoot>
+        )}
+      </table>
+      {source && <p className={styles.source}>{source}</p>}
     </div>
   )
 }
 
-/** Lays the charts of one result out side by side where the screen is wide enough. */
-export function ExperimentCharts({ children }: { children: ReactNode }) {
-  return <div className={styles.charts}>{children}</div>
-}
-
-/**
- * One metric across the candidates, where a lower value is better. Bars share one scale, so `value` must be in `unit` for every item.
- * `best` colours the lowest value: set it only where the measurement separates that candidate from the rest.
- * `plain` drops the bars, for counts small enough to read as numbers.
- */
-export function ExperimentBars({ title, unit, note, items, best, plain }: {
-  title: string
-  unit: string
-  note?: ReactNode
-  /** `current` marks the candidate the Playground is set to. */
-  items: readonly { label: ReactNode; value: number; current?: boolean }[]
-  best?: boolean
-  plain?: boolean
-}) {
-  const max = Math.max(...items.map((item) => item.value), 0)
-  const min = Math.min(...items.map((item) => item.value))
-  const figure = useRef<HTMLElement>(null)
-  const [seen, setSeen] = useState(false)
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setSeen(true); observer.disconnect() } }, { threshold: .2 })
-    observer.observe(figure.current!)
-    return () => observer.disconnect()
-  }, [])
-  return (
-    <figure ref={figure} className={styles.bars} data-plain={plain || undefined} data-seen={seen || undefined}>
-      <figcaption>{title}</figcaption>
-      <p className={styles.barsHint}>낮을수록 좋음</p>
-      <ul>
-        {items.map(({ label, value, current }, index) => (
-          <li key={index} aria-current={current || undefined} data-best={(best && value === min) || undefined}>
-            <span className={styles.barLabel}>{label}{current && <span className={styles.barChosen}>지금 고른 설정</span>}</span>
-            <span className={styles.barValue}>{barNumber.format(value)} {unit}</span>
-            {/* The number carries the value; the bar itself is decoration. */}
-            {!plain && <span className={styles.bar} aria-hidden="true"><span style={{ inlineSize: max ? `${(value / max) * 100}%` : 0 }} /></span>}
-          </li>
-        ))}
-      </ul>
-      {note && <p className={styles.barsNote}>{note}</p>}
-    </figure>
-  )
-}
-
-const barNumber = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 })
+const number = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 })
 
 export function ExperimentCriteria({ rows }: { rows: readonly { when: ReactNode; choose: ReactNode; cost: ReactNode }[] }) {
-  return (
-    <ExperimentTable label="선택 기준">
-      <thead><tr><th scope="col">조건</th><th scope="col">고를 것</th><th scope="col">감수할 것</th></tr></thead>
-      <tbody>
-        {rows.map(({ when, choose, cost }, index) => (
-          <tr key={index}><td>{when}</td><th scope="row">{choose}</th><td>{cost}</td></tr>
-        ))}
-      </tbody>
-    </ExperimentTable>
-  )
+  return <ExperimentTable label="선택 기준" columns={['조건', '고를 것', '감수할 것']} head={1} rows={rows.map(({ when, choose, cost }) => [when, choose, cost])} />
 }
 
 export function ExperimentFrame({ href, title }: { href: string; title: string }) {

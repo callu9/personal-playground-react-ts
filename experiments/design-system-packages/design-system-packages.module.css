@@ -1,13 +1,12 @@
-.controls, .gallery { border: 1px solid var(--experiment-line); border-radius: var(--experiment-radius-lg); background: var(--experiment-surface); }
-.controls { display: flex; flex-wrap: wrap; gap: 1rem; padding: 1rem; margin-bottom: 1rem; }
+.gallery { border: 1px solid var(--experiment-line); border-radius: var(--experiment-radius); }
+.controls { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: .75rem; }
 .controls fieldset { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; min-width: 0; margin: 0; padding: 0; border: 0; }
 .controls legend { margin-bottom: .35rem; padding: 0; color: var(--experiment-ink); font-weight: 700; }
 .controls label { display: flex; align-items: center; gap: .4rem; min-height: 2.75rem; }
-.path { margin: 0 0 1rem; padding: .8rem 1rem; border-left: 4px solid var(--experiment-ink); background: var(--experiment-tint); color: var(--experiment-ink); }
+.path { margin: 0 0 1rem; padding: .8rem 1rem; border-radius: var(--experiment-radius); background: var(--experiment-tint); color: var(--experiment-ink); }
 .path p { margin: 0 0 .4rem; }
 .path code { overflow-wrap: anywhere; }
 .path ol { margin: 0; padding-left: 1.2rem; }
 .gallery { display: grid; gap: .75rem; padding: 1rem; }
-.note { color: var(--experiment-muted); }
-.note a { color: var(--experiment-link); text-underline-offset: .17em; }
+.note { margin-bottom: 0; color: var(--experiment-muted); font-size: var(--experiment-text-sm); }
 .fail { color: var(--experiment-danger); }

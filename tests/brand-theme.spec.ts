@@ -151,13 +151,16 @@ test('the brand experiment compares five candidates and embeds the selected dash
     await expect(codeExamples.getByRole('article', { name: candidate }).locator('pre').filter({ hasText: code })).toBeVisible()
   }
   const verification = page.getByRole('region', { name: '결과' })
-  for (const [chart, values] of [
-    ['새 브랜드를 처음 적용할 때 늘어난 CSS 규칙', ['0 개', '73 개', '0 개', '0 개', '0 개']],
-    ['모달 테두리 토큰을 추가할 때 후보별로 고친 곳', ['1 곳', '1 곳', '1 곳', '2 곳', '2 곳']],
-    ['초기 JS+CSS gzip 크기', ['77,558 B', '87,713 B', '87,723 B', '81,219 B', '95,462 B']],
+  const table = verification.getByRole('table', { name: '스타일링 방식별 측정값' })
+  await expect(table.getByRole('columnheader')).toHaveText(['후보', /^늘어난 CSS 규칙/, /^고친 곳/, /^초기 JS\+CSS 크기/])
+  await expect(table.locator('tr[aria-current]').getByRole('rowheader')).toContainText('CSS Modules + React Context')
+  // One column per metric, the five candidates down it.
+  for (const [column, values] of [
+    [1, ['0 개', '73 개', '0 개', '0 개', '0 개']],
+    [2, ['1 곳', '1 곳', '1 곳', '2 곳', '2 곳']],
+    [3, ['77.6 kB', '87.7 kB', '87.7 kB', '81.2 kB', '95.5 kB']],
   ] as const) {
-    const items = verification.getByRole('figure', { name: chart }).getByRole('listitem')
-    await expect(items).toContainText([...values])
+    await expect(table.locator(`tbody td:nth-of-type(${column})`)).toHaveText([...values])
   }
   await expect(page.getByRole('table', { name: '선택 기준' }).getByRole('rowheader')).toHaveCount(5)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)

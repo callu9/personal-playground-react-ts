@@ -1,0 +1,5417 @@
+{
+  "node": "v24.18.0",
+  "chrome": "159.0.8154.113",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "brand": "grove",
+  "targetWindowMs": 32000,
+  "summary": {
+    "normal": [
+      {
+        "candidate": {
+          "id": "fixed-1s",
+          "method": "fixed",
+          "interval": 1000,
+          "label": "Fixed polling · 1 s"
+        },
+        "repeats": 3,
+        "steadyP95": 750,
+        "burstP95": 728,
+        "missed": 21,
+        "versions": 60,
+        "behindPct": 29.990315627245366,
+        "requests": 59.35583301225646,
+        "bodyBytes": 67709.38551092877,
+        "recoveryP95": null,
+        "recovered": 0,
+        "firstSnapshotP95": 261
+      },
+      {
+        "candidate": {
+          "id": "fixed-3s",
+          "method": "fixed",
+          "interval": 3000,
+          "label": "Fixed polling · 3 s"
+        },
+        "repeats": 3,
+        "steadyP95": 3045,
+        "burstP95": 2702,
+        "missed": 39,
+        "versions": 60,
+        "behindPct": 50.47535742921704,
+        "requests": 20.617912592546315,
+        "bodyBytes": 23516.291274874264,
+        "recoveryP95": null,
+        "recovered": 0,
+        "firstSnapshotP95": 245
+      },
+      {
+        "candidate": {
+          "id": "fixed-5s",
+          "method": "fixed",
+          "interval": 5000,
+          "label": "Fixed polling · 5 s"
+        },
+        "repeats": 3,
+        "steadyP95": 2701,
+        "burstP95": 4012,
+        "missed": 42,
+        "versions": 60,
+        "behindPct": 59.031176458337676,
+        "requests": 13.120353208238749,
+        "bodyBytes": 14955.95309994377,
+        "recoveryP95": null,
+        "recovered": 0,
+        "firstSnapshotP95": 246
+      },
+      {
+        "candidate": {
+          "id": "adaptive",
+          "method": "adaptive",
+          "interval": null,
+          "label": "Adaptive polling"
+        },
+        "repeats": 3,
+        "steadyP95": 1699,
+        "burstP95": 1007,
+        "missed": 31,
+        "versions": 60,
+        "behindPct": 38.477880529867534,
+        "requests": 40.61484628842789,
+        "bodyBytes": 46339.665083729065,
+        "recoveryP95": null,
+        "recovered": 0,
+        "firstSnapshotP95": 256
+      },
+      {
+        "candidate": {
+          "id": "sse",
+          "method": "sse",
+          "interval": null,
+          "label": "Server-sent events"
+        },
+        "repeats": 3,
+        "steadyP95": 62,
+        "burstP95": 66,
+        "missed": 0,
+        "versions": 60,
+        "behindPct": 6.508043942312698,
+        "requests": 1.8743166553860573,
+        "bodyBytes": 45598.375592232,
+        "recoveryP95": null,
+        "recovered": 0,
+        "firstSnapshotP95": 284
+      }
+    ],
+    "slow": [
+      {
+        "candidate": {
+          "id": "fixed-1s",
+          "method": "fixed",
+          "interval": 1000,
+          "label": "Fixed polling · 1 s"
+        },
+        "repeats": 2,
+        "steadyP95": 2541,
+        "burstP95": 2596,
+        "missed": 18,
+        "versions": 40,
+        "behindPct": 60.56351226826183,
+        "requests": 44.043918971683816,
+        "bodyBytes": 48081.902947194154,
+        "recoveryP95": null,
+        "recovered": 0,
+        "firstSnapshotP95": 1542
+      },
+      {
+        "candidate": {
+          "id": "fixed-3s",
+          "method": "fixed",
+          "interval": 3000,
+          "label": "Fixed polling · 3 s"
+        },
+        "repeats": 2,
+        "steadyP95": 3765,
+        "burstP95": 4067,
+        "missed": 26,
+        "versions": 40,
+        "behindPct": 72.23931890963054,
+        "requests": 20.62016714832461,
+        "bodyBytes": 22443.17738030149,
+        "recoveryP95": null,
+        "recovered": 0,
+        "firstSnapshotP95": 1548
+      },
+      {
+        "candidate": {
+          "id": "fixed-5s",
+          "method": "fixed",
+          "interval": 5000,
+          "label": "Fixed polling · 5 s"
+        },
+        "repeats": 2,
+        "steadyP95": 3403,
+        "burstP95": 4709,
+        "missed": 29,
+        "versions": 40,
+        "behindPct": 75.215143611289,
+        "requests": 13.119465225607946,
+        "bodyBytes": 13889.765255282928,
+        "recoveryP95": null,
+        "recovered": 0,
+        "firstSnapshotP95": 1520
+      },
+      {
+        "candidate": {
+          "id": "adaptive",
+          "method": "adaptive",
+          "interval": null,
+          "label": "Adaptive polling"
+        },
+        "repeats": 2,
+        "steadyP95": 3301,
+        "burstP95": 2533,
+        "missed": 19,
+        "versions": 40,
+        "behindPct": 63.10191331511128,
+        "requests": 37.4853572823116,
+        "bodyBytes": 40639.75009761812,
+        "recoveryP95": null,
+        "recovered": 0,
+        "firstSnapshotP95": 1516
+      },
+      {
+        "candidate": {
+          "id": "sse",
+          "method": "sse",
+          "interval": null,
+          "label": "Server-sent events"
+        },
+        "repeats": 2,
+        "steadyP95": 1380,
+        "burstP95": 1380,
+        "missed": 0,
+        "versions": 40,
+        "behindPct": 52.487154258226745,
+        "requests": 1.8741507754298832,
+        "bodyBytes": 45594.3400646582,
+        "recoveryP95": null,
+        "recovered": 0,
+        "firstSnapshotP95": 1549
+      }
+    ],
+    "outage": [
+      {
+        "candidate": {
+          "id": "fixed-1s",
+          "method": "fixed",
+          "interval": 1000,
+          "label": "Fixed polling · 1 s"
+        },
+        "repeats": 2,
+        "steadyP95": 953,
+        "burstP95": 1236,
+        "missed": 20,
+        "versions": 40,
+        "behindPct": 33.86240079985003,
+        "requests": 59.051427857276764,
+        "bodyBytes": 61086.358807723554,
+        "recoveryP95": 536,
+        "recovered": 2,
+        "firstSnapshotP95": 219
+      },
+      {
+        "candidate": {
+          "id": "fixed-3s",
+          "method": "fixed",
+          "interval": 3000,
+          "label": "Fixed polling · 3 s"
+        },
+        "repeats": 2,
+        "steadyP95": 2924,
+        "burstP95": 2898,
+        "missed": 28,
+        "versions": 40,
+        "behindPct": 50.565483629092725,
+        "requests": 24.368907773056737,
+        "bodyBytes": 22582.47938015496,
+        "recoveryP95": 520,
+        "recovered": 2,
+        "firstSnapshotP95": 214
+      },
+      {
+        "candidate": {
+          "id": "fixed-5s",
+          "method": "fixed",
+          "interval": 5000,
+          "label": "Fixed polling · 5 s"
+        },
+        "repeats": 2,
+        "steadyP95": 3909,
+        "burstP95": 1909,
+        "missed": 32,
+        "versions": 40,
+        "behindPct": 54.633506217584205,
+        "requests": 16.871836530650505,
+        "bodyBytes": 12980.066237580455,
+        "recoveryP95": 1209,
+        "recovered": 2,
+        "firstSnapshotP95": 214
+      },
+      {
+        "candidate": {
+          "id": "adaptive",
+          "method": "adaptive",
+          "interval": null,
+          "label": "Adaptive polling"
+        },
+        "repeats": 2,
+        "steadyP95": 1959,
+        "burstP95": 2254,
+        "missed": 25,
+        "versions": 40,
+        "behindPct": 41.06565443554055,
+        "requests": 42.17629692113032,
+        "bodyBytes": 41861.380570785885,
+        "recoveryP95": 1554,
+        "recovered": 2,
+        "firstSnapshotP95": 230
+      },
+      {
+        "candidate": {
+          "id": "sse",
+          "method": "sse",
+          "interval": null,
+          "label": "Server-sent events"
+        },
+        "repeats": 2,
+        "steadyP95": 68,
+        "burstP95": 1197,
+        "missed": 10,
+        "versions": 40,
+        "behindPct": 15.854668145394335,
+        "requests": 16.869991721207764,
+        "bodyBytes": 34986.488386260324,
+        "recoveryP95": 499,
+        "recovered": 2,
+        "firstSnapshotP95": 239
+      }
+    ]
+  },
+  "samples": [
+    {
+      "candidate": "fixed-1s",
+      "scenario": "normal",
+      "round": 1,
+      "tabs": 1,
+      "startOffsetMs": 0,
+      "windowMs": 32006,
+      "snapshotRequests": 32,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 36489,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 261,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 406
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 413
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": 213
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": 219
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": 218
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": 216
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 718
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 422
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 425
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": 226
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": 228
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 226
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": 229
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 728
+            }
+          ],
+          "behindMs": 8161,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-3s",
+      "scenario": "normal",
+      "round": 1,
+      "tabs": 1,
+      "startOffsetMs": 0,
+      "windowMs": 32013,
+      "snapshotRequests": 11,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 12539,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 245,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 2403
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": 198
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": 200
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 2702
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 1404
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 407
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 208
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 1706
+            }
+          ],
+          "behindMs": 16190,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-5s",
+      "scenario": "normal",
+      "round": 1,
+      "tabs": 1,
+      "startOffsetMs": 0,
+      "windowMs": 32010,
+      "snapshotRequests": 7,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 7980,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 246,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 1399
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": 200
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 2705
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 409
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": 210
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 1705
+            }
+          ],
+          "behindMs": 15292,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "adaptive",
+      "scenario": "normal",
+      "round": 1,
+      "tabs": 1,
+      "startOffsetMs": 0,
+      "windowMs": 32012,
+      "snapshotRequests": 20,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 22811,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 256,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 448
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": 255
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": 254
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 753
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 460
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 261
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": 265
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 764
+            }
+          ],
+          "behindMs": 11135,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "sse",
+      "scenario": "normal",
+      "round": 1,
+      "tabs": 1,
+      "startOffsetMs": 0,
+      "windowMs": 32013,
+      "snapshotRequests": 0,
+      "streamRequests": 1,
+      "unavailableRequests": 0,
+      "bodyBytes": 24328,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 0,
+      "activeStreams": 1,
+      "maxActiveStreams": 1,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 263,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 48
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 61
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": 63
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": 65
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": 64
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": 64
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": 47
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": 47
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": 55
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 59
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 50
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 59
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": 57
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": 64
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": 49
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": 57
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 65
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": 45
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": 57
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 60
+            }
+          ],
+          "behindMs": 1420,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-3s",
+      "scenario": "normal",
+      "round": 2,
+      "tabs": 1,
+      "startOffsetMs": 700,
+      "windowMs": 32007,
+      "snapshotRequests": 11,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 12545,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 132,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 3045
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": 346
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 346
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 2050
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 1049
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": 355
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 2349
+            }
+          ],
+          "behindMs": 17581,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-5s",
+      "scenario": "normal",
+      "round": 2,
+      "tabs": 1,
+      "startOffsetMs": 700,
+      "windowMs": 32010,
+      "snapshotRequests": 7,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 7985,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 174,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 2096
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": 392
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 3394
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 1096
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": 400
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 2398
+            }
+          ],
+          "behindMs": 19064,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "adaptive",
+      "scenario": "normal",
+      "round": 2,
+      "tabs": 1,
+      "startOffsetMs": 700,
+      "windowMs": 32005,
+      "snapshotRequests": 23,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 26247,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 198,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 1119
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 120
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": 421
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": 421
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": 424
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 424
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 129
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": 432
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": 434
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 433
+            }
+          ],
+          "behindMs": 10972,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "sse",
+      "scenario": "normal",
+      "round": 2,
+      "tabs": 1,
+      "startOffsetMs": 700,
+      "windowMs": 32012,
+      "snapshotRequests": 0,
+      "streamRequests": 1,
+      "unavailableRequests": 0,
+      "bodyBytes": 24328,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 0,
+      "activeStreams": 1,
+      "maxActiveStreams": 1,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 284,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 61
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 49
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": 67
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": 50
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": 51
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": 56
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": 59
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": 63
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": 64
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 64
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 55
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 55
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": 46
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": 51
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": 58
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": 63
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 62
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": 64
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": 44
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 49
+            }
+          ],
+          "behindMs": 2134,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-1s",
+      "scenario": "normal",
+      "round": 2,
+      "tabs": 1,
+      "startOffsetMs": 700,
+      "windowMs": 32011,
+      "snapshotRequests": 32,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 36510,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 232,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 159
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 163
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": 463
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": 463
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": 466
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 466
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 169
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 174
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": 473
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": 474
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": 480
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 475
+            }
+          ],
+          "behindMs": 9379,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-5s",
+      "scenario": "normal",
+      "round": 3,
+      "tabs": 1,
+      "startOffsetMs": 1300,
+      "windowMs": 32014,
+      "snapshotRequests": 7,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 7973,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 195,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 2701
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": 515
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 4012
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 1705
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": 508
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 3005
+            }
+          ],
+          "behindMs": 22334,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "adaptive",
+      "scenario": "normal",
+      "round": 3,
+      "tabs": 1,
+      "startOffsetMs": 1300,
+      "windowMs": 32007,
+      "snapshotRequests": 22,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 25104,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 168,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 1699
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 703
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": 506
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": 505
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": 514
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": 508
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 1007
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 714
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 521
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": 519
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 1018
+            }
+          ],
+          "behindMs": 14841,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "sse",
+      "scenario": "normal",
+      "round": 3,
+      "tabs": 1,
+      "startOffsetMs": 1300,
+      "windowMs": 32010,
+      "snapshotRequests": 0,
+      "streamRequests": 1,
+      "unavailableRequests": 0,
+      "bodyBytes": 24328,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 0,
+      "activeStreams": 1,
+      "maxActiveStreams": 1,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 192,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 62
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 46
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": 58
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": 60
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": 61
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": 60
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": 66
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": 48
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": 56
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 61
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 52
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 62
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": 57
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": 60
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": 66
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": 46
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 70
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": 53
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": 64
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 62
+            }
+          ],
+          "behindMs": 2696,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-1s",
+      "scenario": "normal",
+      "round": 3,
+      "tabs": 1,
+      "startOffsetMs": 1300,
+      "windowMs": 32014,
+      "snapshotRequests": 31,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 35371,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 217,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 729
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 731
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": 532
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": 536
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": 534
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": 537
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 1038
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 748
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 750
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": 51
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": 54
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": 53
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 53
+            }
+          ],
+          "behindMs": 11260,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-3s",
+      "scenario": "normal",
+      "round": 3,
+      "tabs": 1,
+      "startOffsetMs": 1300,
+      "windowMs": 32013,
+      "snapshotRequests": 11,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 12555,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 226,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 752
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": 54
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 1057
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 2759
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": 58
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 60
+            }
+          ],
+          "behindMs": 14702,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-1s",
+      "scenario": "slow",
+      "round": 1,
+      "tabs": 1,
+      "startOffsetMs": 0,
+      "windowMs": 32011,
+      "snapshotRequests": 24,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 26225,
+      "activeSnapshots": 1,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 1531,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 1813
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 1877
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": 1532
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": 1386
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": 1740
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 2596
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 2066
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 2132
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": 1793
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 1650
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 1502
+            }
+          ],
+          "behindMs": 18920,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-3s",
+      "scenario": "slow",
+      "round": 1,
+      "tabs": 1,
+      "startOffsetMs": 0,
+      "windowMs": 32006,
+      "snapshotRequests": 11,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 12539,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 1548,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 3765
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": 1565
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": 1564
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 4067
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 2772
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 1774
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 1574
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 3076
+            }
+          ],
+          "behindMs": 24644,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-5s",
+      "scenario": "slow",
+      "round": 1,
+      "tabs": 1,
+      "startOffsetMs": 0,
+      "windowMs": 32017,
+      "snapshotRequests": 7,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 7980,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 1520,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 2739
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": 1541
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 4042
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 1745
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": 1543
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 3047
+            }
+          ],
+          "behindMs": 22513,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "adaptive",
+      "scenario": "slow",
+      "round": 1,
+      "tabs": 1,
+      "startOffsetMs": 0,
+      "windowMs": 32013,
+      "snapshotRequests": 20,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 21685,
+      "activeSnapshots": 1,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 1516,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 1750
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 1814
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": 1468
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": 1822
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": 1677
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 2533
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 3301
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 2011
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": 1668
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 1520
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 1377
+            }
+          ],
+          "behindMs": 19907,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "sse",
+      "scenario": "slow",
+      "round": 1,
+      "tabs": 1,
+      "startOffsetMs": 0,
+      "windowMs": 32015,
+      "snapshotRequests": 0,
+      "streamRequests": 1,
+      "unavailableRequests": 0,
+      "bodyBytes": 24328,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 0,
+      "activeStreams": 1,
+      "maxActiveStreams": 1,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 1514,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 1358
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 1362
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": 1361
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": 1371
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": 1379
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": 1357
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": 1360
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": 1369
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": 1374
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 1380
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 1367
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 1372
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": 1372
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": 1353
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": 1379
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": 1378
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 1356
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": 1366
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": 1369
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 1376
+            }
+          ],
+          "behindMs": 16426,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-3s",
+      "scenario": "slow",
+      "round": 2,
+      "tabs": 1,
+      "startOffsetMs": 700,
+      "windowMs": 32009,
+      "snapshotRequests": 11,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 11406,
+      "activeSnapshots": 1,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 1500,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 1390
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": 1693
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 1693
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 3394
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 2398
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": 1696
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": null
+            }
+          ],
+          "behindMs": 21600,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-5s",
+      "scenario": "slow",
+      "round": 2,
+      "tabs": 1,
+      "startOffsetMs": 700,
+      "windowMs": 32010,
+      "snapshotRequests": 7,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 6842,
+      "activeSnapshots": 1,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 1490,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 3403
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": 1709
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 4709
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 2411
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": 1714
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": null
+            }
+          ],
+          "behindMs": 25645,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "adaptive",
+      "scenario": "slow",
+      "round": 2,
+      "tabs": 1,
+      "startOffsetMs": 700,
+      "windowMs": 32012,
+      "snapshotRequests": 20,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 21681,
+      "activeSnapshots": 1,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 1486,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 2408
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 2470
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": 1624
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": 1480
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 1832
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 2603
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": 1467
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": 1825
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": 1685
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 2039
+            }
+          ],
+          "behindMs": 20494,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "sse",
+      "scenario": "slow",
+      "round": 2,
+      "tabs": 1,
+      "startOffsetMs": 700,
+      "windowMs": 32014,
+      "snapshotRequests": 0,
+      "streamRequests": 1,
+      "unavailableRequests": 0,
+      "bodyBytes": 24328,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 0,
+      "activeStreams": 1,
+      "maxActiveStreams": 1,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 1549,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 1380
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 1355
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": 1355
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": 1361
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": 1364
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": 1370
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": 1355
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": 1367
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": 1366
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 1371
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 1373
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 1374
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": 1374
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": 1354
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": 1365
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": 1367
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 1380
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": 1359
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": 1363
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 1373
+            }
+          ],
+          "behindMs": 17181,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-1s",
+      "scenario": "slow",
+      "round": 2,
+      "tabs": 1,
+      "startOffsetMs": 700,
+      "windowMs": 32016,
+      "snapshotRequests": 23,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 25084,
+      "activeSnapshots": 1,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 1542,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 2541
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": 1403
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": 1758
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": 1613
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 1969
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 1440
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 1506
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": 1661
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": 1518
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": 1373
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 2228
+            }
+          ],
+          "behindMs": 19857,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-1s",
+      "scenario": "outage",
+      "round": 1,
+      "tabs": 1,
+      "startOffsetMs": 0,
+      "windowMs": 32003,
+      "snapshotRequests": 32,
+      "streamRequests": 0,
+      "unavailableRequests": 3,
+      "bodyBytes": 33156,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 219,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 421
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 423
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": 225
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 1236
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 951
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 953
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": 256
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": 256
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": 255
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 255
+            }
+          ],
+          "behindMs": 10461,
+          "recoveryMs": 536
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-3s",
+      "scenario": "outage",
+      "round": 1,
+      "tabs": 1,
+      "startOffsetMs": 0,
+      "windowMs": 32007,
+      "snapshotRequests": 13,
+      "streamRequests": 0,
+      "unavailableRequests": 2,
+      "bodyBytes": 12605,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 214,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 2412
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": 213
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 1220
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 2924
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": 229
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 226
+            }
+          ],
+          "behindMs": 15851,
+          "recoveryMs": 520
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-5s",
+      "scenario": "outage",
+      "round": 1,
+      "tabs": 1,
+      "startOffsetMs": 0,
+      "windowMs": 32005,
+      "snapshotRequests": 9,
+      "streamRequests": 0,
+      "unavailableRequests": 3,
+      "bodyBytes": 6924,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 214,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 1397
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 1207
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 3909
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 210
+            }
+          ],
+          "behindMs": 16350,
+          "recoveryMs": 507
+        }
+      ]
+    },
+    {
+      "candidate": "adaptive",
+      "scenario": "outage",
+      "round": 1,
+      "tabs": 1,
+      "startOffsetMs": 0,
+      "windowMs": 32008,
+      "snapshotRequests": 23,
+      "streamRequests": 0,
+      "unavailableRequests": 3,
+      "bodyBytes": 22907,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 230,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 436
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 2254
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 1959
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 958
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": 260
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": 261
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": 260
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 261
+            }
+          ],
+          "behindMs": 13596,
+          "recoveryMs": 1554
+        }
+      ]
+    },
+    {
+      "candidate": "sse",
+      "scenario": "outage",
+      "round": 1,
+      "tabs": 1,
+      "startOffsetMs": 0,
+      "windowMs": 32008,
+      "snapshotRequests": 0,
+      "streamRequests": 9,
+      "unavailableRequests": 7,
+      "bodyBytes": 18665,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 0,
+      "activeStreams": 1,
+      "maxActiveStreams": 1,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 239,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 46
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 57
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": 52
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": 55
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 1199
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 56
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 57
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": 59
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": 60
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": 65
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": 67
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 71
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": 47
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": 49
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 49
+            }
+          ],
+          "behindMs": 4748,
+          "recoveryMs": 499
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-3s",
+      "scenario": "outage",
+      "round": 2,
+      "tabs": 1,
+      "startOffsetMs": 700,
+      "windowMs": 32009,
+      "snapshotRequests": 13,
+      "streamRequests": 0,
+      "unavailableRequests": 3,
+      "bodyBytes": 11489,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 159,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 74
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 890
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 2594
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": 398
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": 396
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 2898
+            }
+          ],
+          "behindMs": 16519,
+          "recoveryMs": 190
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-5s",
+      "scenario": "outage",
+      "round": 2,
+      "tabs": 1,
+      "startOffsetMs": 700,
+      "windowMs": 32007,
+      "snapshotRequests": 9,
+      "streamRequests": 0,
+      "unavailableRequests": 3,
+      "bodyBytes": 6924,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 171,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 2097
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 1909
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 611
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 912
+            }
+          ],
+          "behindMs": 18622,
+          "recoveryMs": 1209
+        }
+      ]
+    },
+    {
+      "candidate": "adaptive",
+      "scenario": "outage",
+      "round": 2,
+      "tabs": 1,
+      "startOffsetMs": 700,
+      "windowMs": 32009,
+      "snapshotRequests": 22,
+      "streamRequests": 0,
+      "unavailableRequests": 3,
+      "bodyBytes": 21757,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 195,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 1099
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 105
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 928
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 632
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 437
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": 436
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 935
+            }
+          ],
+          "behindMs": 12693,
+          "recoveryMs": 228
+        }
+      ]
+    },
+    {
+      "candidate": "sse",
+      "scenario": "outage",
+      "round": 2,
+      "tabs": 1,
+      "startOffsetMs": 700,
+      "windowMs": 32011,
+      "snapshotRequests": 0,
+      "streamRequests": 9,
+      "unavailableRequests": 7,
+      "bodyBytes": 18665,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 0,
+      "activeStreams": 1,
+      "maxActiveStreams": 1,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 198,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 68
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 51
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": 45
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": 52
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 1197
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 52
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 55
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": 51
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": 57
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": 69
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": 51
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 48
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": 54
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": 61
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 65
+            }
+          ],
+          "behindMs": 5402,
+          "recoveryMs": 497
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-1s",
+      "scenario": "outage",
+      "round": 2,
+      "tabs": 1,
+      "startOffsetMs": 700,
+      "windowMs": 32009,
+      "snapshotRequests": 31,
+      "streamRequests": 0,
+      "unavailableRequests": 3,
+      "bodyBytes": 32015,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 1,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 197,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 116
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 125
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 943
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 648
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 657
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": 455
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": 457
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 458
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": 457
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 958
+            }
+          ],
+          "behindMs": 11215,
+          "recoveryMs": 243
+        }
+      ]
+    },
+    {
+      "candidate": "fixed-3s",
+      "scenario": "normal",
+      "round": 1,
+      "tabs": 2,
+      "startOffsetMs": 0,
+      "windowMs": 32006,
+      "snapshotRequests": 22,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 25078,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 2,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 311,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 2473
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": 270
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": 276
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 2778
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 1479
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 481
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 282
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 1782
+            }
+          ],
+          "behindMs": 16843,
+          "recoveryMs": null
+        },
+        {
+          "tab": 2,
+          "firstSnapshotMs": 328,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 2510
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": 306
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": 308
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 2813
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 1513
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 514
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 316
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 1815
+            }
+          ],
+          "behindMs": 17137,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "adaptive",
+      "scenario": "normal",
+      "round": 1,
+      "tabs": 2,
+      "startOffsetMs": 0,
+      "windowMs": 32006,
+      "snapshotRequests": 40,
+      "streamRequests": 0,
+      "unavailableRequests": 0,
+      "bodyBytes": 45622,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 2,
+      "activeStreams": 0,
+      "maxActiveStreams": 0,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 302,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 483
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": 291
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": 288
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 790
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 497
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 301
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": 302
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 805
+            }
+          ],
+          "behindMs": 11477,
+          "recoveryMs": null
+        },
+        {
+          "tab": 2,
+          "firstSnapshotMs": 330,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 527
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": 329
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": 330
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 833
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 534
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": null
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 337
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": null
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": 341
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 837
+            }
+          ],
+          "behindMs": 11819,
+          "recoveryMs": null
+        }
+      ]
+    },
+    {
+      "candidate": "sse",
+      "scenario": "normal",
+      "round": 1,
+      "tabs": 2,
+      "startOffsetMs": 0,
+      "windowMs": 32010,
+      "snapshotRequests": 0,
+      "streamRequests": 2,
+      "unavailableRequests": 0,
+      "bodyBytes": 48656,
+      "activeSnapshots": 0,
+      "maxActiveSnapshots": 0,
+      "activeStreams": 2,
+      "maxActiveStreams": 2,
+      "observations": [
+        {
+          "tab": 1,
+          "firstSnapshotMs": 331,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 51
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 62
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": 64
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": 46
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": 50
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": 55
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": 69
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": 67
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": 79
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 48
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 70
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 48
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": 47
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": 50
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": 57
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": 65
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 47
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": 55
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": 54
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 64
+            }
+          ],
+          "behindMs": 1501,
+          "recoveryMs": null
+        },
+        {
+          "tab": 2,
+          "firstSnapshotMs": 314,
+          "updates": [
+            {
+              "version": 1,
+              "phase": "steady",
+              "delayMs": 51
+            },
+            {
+              "version": 2,
+              "phase": "steady",
+              "delayMs": 61
+            },
+            {
+              "version": 3,
+              "phase": "burst",
+              "delayMs": 64
+            },
+            {
+              "version": 4,
+              "phase": "burst",
+              "delayMs": 46
+            },
+            {
+              "version": 5,
+              "phase": "burst",
+              "delayMs": 50
+            },
+            {
+              "version": 6,
+              "phase": "burst",
+              "delayMs": 55
+            },
+            {
+              "version": 7,
+              "phase": "burst",
+              "delayMs": 64
+            },
+            {
+              "version": 8,
+              "phase": "burst",
+              "delayMs": 67
+            },
+            {
+              "version": 9,
+              "phase": "burst",
+              "delayMs": 71
+            },
+            {
+              "version": 10,
+              "phase": "burst",
+              "delayMs": 48
+            },
+            {
+              "version": 11,
+              "phase": "steady",
+              "delayMs": 70
+            },
+            {
+              "version": 12,
+              "phase": "steady",
+              "delayMs": 48
+            },
+            {
+              "version": 13,
+              "phase": "burst",
+              "delayMs": 47
+            },
+            {
+              "version": 14,
+              "phase": "burst",
+              "delayMs": 50
+            },
+            {
+              "version": 15,
+              "phase": "burst",
+              "delayMs": 57
+            },
+            {
+              "version": 16,
+              "phase": "burst",
+              "delayMs": 65
+            },
+            {
+              "version": 17,
+              "phase": "burst",
+              "delayMs": 47
+            },
+            {
+              "version": 18,
+              "phase": "burst",
+              "delayMs": 55
+            },
+            {
+              "version": 19,
+              "phase": "burst",
+              "delayMs": 54
+            },
+            {
+              "version": 20,
+              "phase": "burst",
+              "delayMs": 64
+            }
+          ],
+          "behindMs": 1478,
+          "recoveryMs": null
+        }
+      ]
+    }
+  ]
+}

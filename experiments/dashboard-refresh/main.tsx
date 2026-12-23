@@ -125,13 +125,13 @@ function Dashboard() {
     <ExperimentPage
       experiment="dashboard-refresh"
       summary={refreshSummary}
-      situation="운영 대시보드를 열어 둔 동안 지표가 계속 바뀝니다. 서버에 얼마나 자주 물어볼지, 연결을 열어 두고 받을지 정해야 합니다."
+      situation="운영 대시보드를 열어 둔 동안 지표가 계속 바뀝니다. 서버에 몇 초마다 물어볼지, 연결을 열어 두고 받을지 정해야 합니다."
       options={<RefreshOptions />}
       playground={{
         steps: [
           <><strong>고정 폴링</strong> 3초에서 대시보드의 <span lang="en">Live snapshot</span> 번호를 봅니다. 값이 몰려 바뀔 때는 번호가 몇 개씩 건너뜁니다.</>,
-          <>조회 방식을 <strong>SSE</strong>로 바꿉니다. 같은 피드(서버가 갱신하는 데이터 하나)에서 번호가 올라가는 모습을 비교합니다.</>,
-          <>서버 조건을 <strong>일시 단절</strong>로 바꿉니다. 대시보드 위의 연결 상태와 결과 차트가 어떻게 바뀌는지 봅니다.</>,
+          <>조회 방식을 <strong>SSE</strong>로 바꿉니다. 같은 피드(서버가 갱신하는 데이터 하나)에서 번호가 하나씩 올라갑니다.</>,
+          <>서버 조건을 <strong>일시 단절</strong>로 바꿉니다. 시작 10초쯤 뒤 대시보드 위의 연결 상태가 <strong>재시도 중</strong>으로 바뀌었다가 돌아옵니다.</>,
         ],
         children: (
           <ExperimentWorkbench>
@@ -156,11 +156,11 @@ function Dashboard() {
               </label>
               <button type="button" onClick={restart}>새 피드 시작</button>
             </section>
-            <div className={styles.controlHelp}>
-              <p id="update-method-help">조회 방식은 바꿔도 같은 피드를 이어서 봅니다.</p>
-              <p id="delivery-scenario-help">서버 조건을 바꾸면 같은 갱신 일정으로 새 피드를 시작합니다.</p>
-            </div>
-            {shareUrl && <p className={styles.feedLink}><a href={shareUrl + '#playground'} target="_blank" rel="noreferrer">같은 피드를 새 탭에서 열기</a></p>}
+            <p className={styles.controlHelp}>
+              <span id="update-method-help">조회 방식을 바꾸면 같은 피드를 이어서 봅니다.</span>{' '}
+              <span id="delivery-scenario-help">서버 조건을 바꾸면 새 피드를 시작합니다.</span>{' '}
+              {shareUrl && <a href={shareUrl + '#playground'} target="_blank" rel="noreferrer">같은 피드를 새 탭에서 열기</a>}
+            </p>
             {feed ? <Monitor key={feed} id={feed} method={method} interval={method === 'fixed' ? interval : 1_000} /> :
               <p className={styles.empty} role={error ? 'alert' : 'status'}>{error ? '피드를 열지 못했습니다. 새 피드 시작을 눌러 다시 시도합니다.' : '데이터 피드에 연결 중입니다.'}</p>}
           </ExperimentWorkbench>

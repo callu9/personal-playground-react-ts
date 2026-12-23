@@ -1,9 +1,7 @@
-.note { color: var(--experiment-muted); }
-.controls, .screen, .counter { border: 1px solid var(--experiment-line); border-radius: var(--experiment-radius-lg); background: var(--experiment-surface); }
-.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; padding: 1rem; margin-bottom: 1rem; }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--experiment-line); }
 .controls label { display: grid; flex: 1 1 11rem; gap: .35rem; color: var(--experiment-ink); font-weight: 700; }
 .controls select { width: 100%; min-height: 2.75rem; padding: .4rem .65rem; border: 1px solid var(--experiment-line-strong); border-radius: var(--experiment-radius); background: var(--experiment-surface); color: var(--experiment-ink); font: inherit; }
-.screen { padding: .75rem 1rem 1rem; }
+.screen { padding-top: .75rem; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-bottom: .75rem; border-bottom: 1px solid var(--experiment-line); }
 .total { display: grid; }
 .total span { color: var(--experiment-muted); font-size: var(--experiment-text-sm); }
@@ -19,14 +17,11 @@
 .spark { width: 6rem; height: 1.5rem; color: var(--experiment-muted); }
 .amounts { display: grid; text-align: right; font-variant-numeric: tabular-nums; }
 .amount { display: block; }
-.counter { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; padding: .8rem 1rem; margin-top: 1rem; }
+.counter { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; padding-top: .9rem; }
 .counter button { min-height: 2.5rem; padding: .3rem .8rem; border: 1px solid var(--experiment-line-strong); border-radius: var(--experiment-radius); background: var(--experiment-surface); font: inherit; cursor: pointer; }
 .counter dl { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: 0; }
 .counter dt { display: inline; color: var(--experiment-muted); }
 .counter dd { display: inline; margin: 0 0 0 .3rem; font-weight: 700; }
-.groupTitle { margin: 0; font-size: var(--experiment-text-lg); }
-.groupTitle:not(:first-child) { margin-top: 1rem; }
-.note { margin: 0; }
 /* On a phone the name and its button share the first line and the amounts take the second, so neither wraps. */
 @media (max-width: 40rem) {
   .row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'info select' 'amounts amounts'; row-gap: .3rem; }

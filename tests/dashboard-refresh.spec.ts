@@ -28,8 +28,13 @@ test('the refresh choice link opens concrete choices by purpose', async ({ page 
   await expect(guide.getByText('2,797 ms', { exact: true })).toBeVisible()
   await expect(guide.getByText('3,888 ms', { exact: true })).toBeVisible()
   const results = page.getByRole('region', { name: '결과', exact: true })
+  // SSE is best on every metric while the feed is delivered; the row follows the selected method.
+  await expect(results.locator('td[data-best]')).toHaveText(['70 ms', '1.9 건', '6.5 %'])
+  await expect(results.locator('tr[aria-current]').getByRole('rowheader')).toContainText('고정 3초')
   await page.getByRole('combobox', { name: '서버 조건' }).selectOption('outage')
-  await expect(results.getByRole('heading', { name: '일시 단절' })).toBeVisible()
+  await expect(results.getByRole('definition').first()).toHaveText('서버 조건 일시 단절')
+  // Reconnecting costs SSE requests, so the request count stops separating the candidates.
+  await expect(results.locator('td[data-best]')).toHaveText(['766 ms', '15.4 %'])
   await expect(guide).not.toContainText('일시 단절')
   await expect(choices).toHaveCount(5)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
@@ -61,7 +66,7 @@ test('launcher opens a live dashboard and the scenario creates a separate feed',
   await playground.getByRole('combobox', { name: '서버 조건' }).selectOption('outage')
   await expect(share).toHaveAttribute('href', /scenario=outage/)
   expect(new URL((await share.getAttribute('href'))!, 'http://localhost').searchParams.get('feed')).not.toBe(original)
-  await expect(page.getByRole('heading', { name: '일시 단절' })).toBeVisible()
+  await expect(page.getByRole('region', { name: '결과', exact: true }).getByRole('definition').first()).toHaveText('서버 조건 일시 단절')
 })
 
 for (const method of ['fixed', 'adaptive', 'sse']) {
