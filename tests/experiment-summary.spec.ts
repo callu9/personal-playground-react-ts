@@ -76,4 +76,10 @@ test('at the page end the strip marks the section the reader jumped to', async (
     await strip.getByRole('link', { name: section, exact: true }).click()
     await expect(strip.getByRole('link', { name: section, exact: true })).toHaveAttribute('aria-current', 'true')
   }
+  // A section jumped to earlier does not keep the mark once only its tail is left on screen.
+  await page.goto('/experiments/job-status/')
+  await strip.getByRole('link', { name: '결과', exact: true }).click()
+  await expect(strip.getByRole('link', { name: '결과', exact: true })).toHaveAttribute('aria-current', 'true')
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight))
+  await expect(strip.getByRole('link', { name: '한계와 문서', exact: true })).toHaveAttribute('aria-current', 'true')
 })

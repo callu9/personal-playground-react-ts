@@ -135,9 +135,9 @@ function useReadingSection() {
     const showing = new Set<Element>()
     const isShowing = (id: Section) => showing.has(document.getElementById(id)!)
     // The section being read is the first one showing below the sticky strip. At the page end the last sections
-    // cannot reach the top, so the one the reader jumped to counts, or else the last one.
+    // cannot reach the top, so the one the reader jumped to counts while its heading is on screen, or else the last one.
     const update = () => setReading(showing.has(pageEnd.current!)
-      ? ids.find((id) => `#${id}` === location.hash && isShowing(id)) ?? ids.at(-1)
+      ? ids.find((id) => `#${id}` === location.hash && isShowing(id) && document.getElementById(id)!.getBoundingClientRect().top >= 0) ?? ids.at(-1)
       : ids.find(isShowing))
     const observer = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) showing[isIntersecting ? 'add' : 'delete'](target)
