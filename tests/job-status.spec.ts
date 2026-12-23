@@ -22,7 +22,7 @@ test('launcher opens the job status experiment and shows the measured results', 
   await page.goto('/')
   await page.getByRole('navigation', { name: '실험 목록' }).getByRole('link', { name: '작업 상태 조회' }).click()
   await expect(page.getByRole('heading', { level: 1, name: '작업 상태 조회' })).toBeVisible()
-  const navigation = page.getByRole('navigation', { name: '실험 이동' })
+  const navigation = page.getByRole('navigation', { name: '모든 실험' })
   await expect(navigation.getByRole('link', { name: '작업 상태 조회' })).toHaveAttribute('aria-current', 'page')
   await expect(navigation.getByRole('link', { name: '대시보드 실시간 갱신' })).toHaveAttribute('href', '/experiments/dashboard-refresh/')
   await page.getByRole('navigation', { name: '이 페이지에서' }).getByRole('link', { name: '직접 해보기' }).click()
@@ -41,7 +41,7 @@ test('the experiment page fits a phone screen', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   for (const path of [lab, '/experiments/dashboard-refresh/']) {
     await page.goto(path)
-    await expect(page.getByRole('navigation', { name: '실험 이동' }).getByRole('link', { name: '작업 상태 조회' })).toBeVisible()
+    await expect(page.getByRole('navigation', { name: '모든 실험' }).getByRole('link', { name: '작업 상태 조회' })).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   }
 })

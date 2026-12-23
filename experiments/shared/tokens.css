@@ -1,0 +1,30 @@
+/* The one place the lab's own colours, type scale and motion are set. The start screen and every
+   experiment screen read these; a mock product inside a Playground keeps the colours of its own design. */
+:root {
+  --experiment-bg: #fafafa;
+  --experiment-surface: #fff;
+  --experiment-ink: #18181b;
+  --experiment-muted: #52525b;
+  --experiment-line: #e4e4e7;
+  --experiment-line-strong: #a1a1aa;
+  --experiment-tint: #f4f4f5;
+  /* Blue marks only a link, the keyboard focus, the best value of a chart, and a value that is selected or has just changed. */
+  --experiment-accent: #2563eb;
+  --experiment-link: #1d4ed8;
+  --experiment-accent-tint: #eff6ff;
+  --experiment-flash: #dbeafe;
+  --experiment-button: #18181b;
+  --experiment-button-hover: #3f3f46;
+  --experiment-danger: #b91c1c;
+
+  --experiment-text-sm: .8125rem;
+  --experiment-text: .9375rem;
+  --experiment-text-lg: 1.0625rem;
+  --experiment-text-xl: 1.375rem;
+  --experiment-text-title: clamp(1.75rem, 4.2vw, 2.25rem);
+
+  --experiment-radius: .5rem;
+  --experiment-radius-lg: .75rem;
+  --experiment-fast: 150ms;
+  --experiment-ease: cubic-bezier(.2, .7, .2, 1);
+}

@@ -1,16 +1,11 @@
 :global(body):has(.page) {
   margin: 0;
-  background: #f5f7f6;
+  background: var(--experiment-bg);
 }
 
 .page {
-  --experiment-ink: #182520;
-  --experiment-muted: #41564c;
-  --experiment-link: #186649;
-  --experiment-line: #d3e1d9;
-  --experiment-tint: #edf4f0;
   color: var(--experiment-ink);
-  font: 15px/1.6 system-ui, sans-serif;
+  font: var(--experiment-text)/1.6 system-ui, sans-serif;
   min-height: 100vh;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -18,19 +13,22 @@
 
 .page *, .page *::before, .page *::after { box-sizing: border-box; }
 .page a:where(:not([data-brand] a)) { color: var(--experiment-link); text-underline-offset: .18em; }
-.page :focus-visible { outline: 2px solid #137154; outline-offset: 3px; }
+.page :focus-visible { outline: 2px solid var(--experiment-accent); outline-offset: 3px; }
+/* Keyboard focus scrolls clear of the sticky strip. */
+.page :is(a, button, select, input, textarea, summary, [tabindex]) { scroll-margin-top: 4rem; }
 .experiments, .content { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+
+/* Top bar: the way home and the neighbouring experiments. The full list is at the foot of the page. */
 .experiments {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: .45rem 1.25rem;
-  padding-block: .95rem .75rem;
+  gap: .25rem 1.25rem;
+  padding-block: .5rem;
   border-bottom: 1px solid var(--experiment-line);
 }
-.page .home { color: var(--experiment-ink); font-weight: 750; text-decoration: none; }
-.experiments ul, .sections ul, .documents ul {
+.experiments ul, .sections ul, .documents ul, .allExperiments ul {
   display: flex;
   flex-wrap: wrap;
   gap: .25rem .5rem;
@@ -38,96 +36,234 @@
   padding: 0;
   margin: 0;
 }
-.experiments li a, .sections a {
+.experiments a {
   display: inline-flex;
-  border-radius: .45rem;
-  padding: .3rem .55rem;
-  color: var(--experiment-link);
-  font-size: .875rem;
-  font-weight: 620;
+  align-items: center;
+  gap: .35rem;
+  min-height: 2.5rem;
+  padding-inline: .5rem;
+  border-radius: var(--experiment-radius);
+  font-size: var(--experiment-text-sm);
+  text-decoration: none;
+  transition: background-color var(--experiment-fast) var(--experiment-ease);
 }
-.experiments li a { text-decoration: none; }
-/* One scrollable row keeps the header height fixed however many experiments are listed. */
-@media (max-width: 560px) {
-  .experiments ul { flex-wrap: nowrap; width: 100%; overflow-x: auto; }
-  .experiments li { flex: none; }
-}
-.experiments li a:hover, .sections a:hover, .experiments a[aria-current] { background: var(--experiment-tint); }
-.experiments a[aria-current] { text-decoration: underline; }
-.content { padding-bottom: 4rem; }
-.header { padding-block: clamp(1.9rem, 6vw, 4rem) 1.5rem; }
-.header h1 { margin: 0; font-size: clamp(2.15rem, 6vw, 3.6rem); letter-spacing: -.048em; line-height: 1.1; }
+.experiments a:hover { background: var(--experiment-tint); }
+.page .experiments a { color: var(--experiment-muted); }
+.page .experiments .home { margin-inline-start: -.5rem; color: var(--experiment-ink); font-size: var(--experiment-text); font-weight: 700; }
+.experiments li a > span { transition: transform var(--experiment-fast) var(--experiment-ease); }
+.experiments li a[rel='prev']:hover > span { transform: translateX(-2px); }
+.experiments li a[rel='next']:hover > span { transform: translateX(2px); }
+
+.content { padding-bottom: 3rem; }
+.header { padding-block: clamp(1.5rem, 4vw, 2.5rem) 1rem; }
+.header h1 { margin: 0; font-size: var(--experiment-text-title); letter-spacing: -.02em; line-height: 1.2; }
+.group { margin: 0 0 .35rem; color: var(--experiment-muted); font-size: var(--experiment-text-sm); font-weight: 600; }
 .summary {
   margin-top: 1.1rem;
-  padding: .9rem clamp(.9rem, 3vw, 1.45rem);
+  padding: .35rem clamp(.9rem, 3vw, 1.35rem);
   border: 1px solid var(--experiment-line);
-  border-radius: .75rem;
-  background: #fff;
+  border-radius: var(--experiment-radius-lg);
+  background: var(--experiment-surface);
 }
-.summary h2 { margin: 0 0 .25rem; font-size: 1rem; }
+/* The heading names the region for assistive technology; the three labelled rows already say what it is. */
+.summary h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .summary dl, .summary dd { margin: 0; }
-.summary dl > div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: .85rem; padding-block: .55rem; }
+.summary dl > div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: .85rem; padding-block: .65rem; }
 .summary dl > div + div { border-top: 1px solid var(--experiment-line); }
-.summary dt { font-weight: 700; color: var(--experiment-link); }
+.summary dt { color: var(--experiment-muted); font-size: var(--experiment-text-sm); font-weight: 700; line-height: 1.85; }
 .summary dd { max-width: 86ch; color: var(--experiment-muted); }
 .summary strong { color: var(--experiment-ink); }
+/* 판단 is what the reader takes away, so it is the one row set in full ink and a larger size. */
+.summary dl > div:last-child dt { color: var(--experiment-ink); }
+.summary dl > div:last-child dd { color: var(--experiment-ink); font-weight: 600; }
+@media (min-width: 561px) {
+  .summary dl > div:last-child dd { font-size: var(--experiment-text-lg); }
+}
 @media (max-width: 560px) {
   .summary dl > div { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+  /* The two neighbours share one line and shorten with an ellipsis. */
+  .experiments ul { flex-wrap: nowrap; justify-content: space-between; width: 100%; margin-inline: -.5rem; }
+  .experiments li { min-width: 0; }
+  .experiments li a { display: block; overflow: hidden; line-height: 2.5rem; text-overflow: ellipsis; white-space: nowrap; }
+  .experiments li a > span { display: inline-block; margin-inline: .2rem; }
 }
-.sections { margin-top: 1rem; }
-.sections a { border: 1px solid var(--experiment-line); background: #fff; text-decoration: none; }
-.documents { margin-top: 1rem; }
-.documents ul { gap: .15rem .65rem; }
-.documents a { display: inline-block; padding: .3rem .12rem; font-size: .875rem; }
 
-.section { margin-top: .85rem; padding-block: 1.15rem 1.65rem; border-top: 1px solid var(--experiment-line); scroll-margin-top: 1rem; }
-.section > h2 { margin: 0 0 .85rem; line-height: 1.25; font-size: clamp(1.35rem, 3.3vw, 1.85rem); letter-spacing: -.025em; }
+/* Stays at the top while the page scrolls, so every section is one press away. */
+.sections {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin-inline: -.5rem;
+  padding: .5rem;
+  background: var(--experiment-bg);
+  box-shadow: 0 1px 0 var(--experiment-line);
+}
+.sections ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.sections li { flex: none; }
+.sections a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding-inline: .8rem;
+  border: 1px solid var(--experiment-line);
+  border-radius: 2rem;
+  background: var(--experiment-surface);
+  font-size: var(--experiment-text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--experiment-fast) var(--experiment-ease), border-color var(--experiment-fast) var(--experiment-ease), color var(--experiment-fast) var(--experiment-ease);
+}
+.page .sections a { color: var(--experiment-muted); }
+.sections a:hover { border-color: var(--experiment-line-strong); }
+.page .sections a[aria-current] { border-color: var(--experiment-ink); color: var(--experiment-ink); }
+/* The Playground is the reason to open an experiment, so its link is the one filled button. */
+.page .sections a[href='#playground'] { border-color: var(--experiment-button); background: var(--experiment-button); color: #fff; }
+.page .sections a[href='#playground']:hover { border-color: var(--experiment-button-hover); background: var(--experiment-button-hover); }
+.sections a:active, .experiments a:active { transform: translateY(1px); }
+
+.section { padding-block: 1.75rem 1.5rem; scroll-margin-top: 3.2rem; }
+.section + .section { border-top: 1px solid var(--experiment-line); }
+.section > h2 { margin: 0 0 .85rem; line-height: 1.3; font-size: var(--experiment-text-xl); letter-spacing: -.015em; }
+.section h3 { font-size: var(--experiment-text-lg); }
 .section > :is(p, ol, ul) { max-width: 76ch; }
-.lead { margin: 0; font-size: 1.05rem; }
-.anchor { margin-top: 1rem; scroll-margin-top: 1rem; }
-.steps, .limits { margin: 0 0 1rem; padding-left: 1.3rem; color: var(--experiment-muted); }
-.steps li + li, .limits li + li { margin-top: .3rem; }
-.steps li::marker { color: var(--experiment-link); font-weight: 700; }
+.lead { margin: 0; font-size: var(--experiment-text-lg); }
+.anchor { margin-top: 1rem; scroll-margin-top: 4rem; }
+.limits { margin: 0 0 1rem; padding-left: 1.3rem; color: var(--experiment-muted); }
+.limits li + li { margin-top: .3rem; }
+
+/* What to operate and what to watch, numbered and set beside each other above the Playground. */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: .5rem 1.5rem;
+  margin: 0 0 .85rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  color: var(--experiment-muted);
+  font-size: var(--experiment-text-sm);
+}
+.section > .steps { max-width: none; }
+.steps li { position: relative; padding-inline-start: 2rem; counter-increment: step; }
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  inset: .05rem auto auto 0;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--experiment-ink);
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.steps :is(strong, code) { color: var(--experiment-ink); }
+/* On a wide, tall screen the steps stay in view while the reader works through a long Playground. */
+@media (min-width: 60rem) and (min-height: 44rem) {
+  /* ...and clear of the steps while they stick above the Playground. */
+  .page .workbench :is(a, button, select, input, textarea, summary, [tabindex]) { scroll-margin-top: 10.5rem; }
+  .steps {
+    position: sticky;
+    top: 3.25rem;
+    z-index: 1;
+    margin-inline: -.5rem;
+    padding: .6rem .5rem;
+    background: var(--experiment-bg);
+    box-shadow: 0 1px 0 var(--experiment-line);
+  }
+}
+
 .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: .7rem; margin: .65rem 0 0; }
-.options > div { padding: .85rem 1rem; border: 1px solid var(--experiment-line); border-radius: .7rem; background: #fff; }
+.options > div { padding: .85rem 1rem; border: 1px solid var(--experiment-line); border-radius: var(--experiment-radius-lg); background: var(--experiment-surface); }
 .options dt { font-weight: 700; }
-.options dd { margin: .35rem 0 0; color: var(--experiment-muted); font-size: .875rem; }
+.options dd { margin: .35rem 0 0; color: var(--experiment-muted); font-size: var(--experiment-text-sm); }
 
 .workbench {
   color-scheme: light;
   padding: clamp(.75rem, 2vw, 1.2rem);
   border: 1px solid var(--experiment-line);
-  border-radius: .8rem;
+  border-radius: var(--experiment-radius-lg);
   background: var(--experiment-tint);
 }
+/* Controls of a Playground answer a pointer the same way on every experiment. */
+.workbench :is(select, button) { transition: background-color var(--experiment-fast) var(--experiment-ease), border-color var(--experiment-fast) var(--experiment-ease), transform var(--experiment-fast) var(--experiment-ease); }
+.workbench select:hover { border-color: var(--experiment-ink); }
+.workbench button:active:not(:disabled) { transform: translateY(1px); }
 
-.tableViewport { position: relative; overflow-x: auto; margin-block: .75rem; border: 1px solid var(--experiment-line); border-radius: .65rem; background: #fff; }
-.table { width: 100%; border-collapse: collapse; text-align: left; font-size: .875rem; }
+.tableViewport { position: relative; overflow-x: auto; margin-block: .75rem; border: 1px solid var(--experiment-line); border-radius: var(--experiment-radius-lg); background: var(--experiment-surface); }
+.table { width: 100%; border-collapse: collapse; text-align: left; font-size: var(--experiment-text-sm); }
 .table :is(th, td) { border-bottom: 1px solid var(--experiment-line); padding: .65rem .8rem; vertical-align: top; }
 .table th { min-width: 7rem; }
-.table thead { background: var(--experiment-tint); }
+.table thead th { color: var(--experiment-muted); font-weight: 600; }
 .table tbody tr:last-child > * { border-bottom: 0; }
+.table tbody tr { transition: background-color var(--experiment-fast) var(--experiment-ease); }
+.table tbody tr:hover { background: var(--experiment-tint); }
 .table td { font-variant-numeric: tabular-nums; }
 .tableHint { display: none; }
 @media (max-width: 760px) {
-  .tableHint { display: block; margin-bottom: 0; color: var(--experiment-muted); font-size: .8125rem; }
+  .tableHint { display: block; margin-bottom: 0; color: var(--experiment-muted); font-size: var(--experiment-text-sm); }
 }
-.frame { border: 1px solid var(--experiment-line); border-radius: .8rem; overflow: hidden; background: #fff; }
+.frame { border: 1px solid var(--experiment-line); border-radius: var(--experiment-radius-lg); overflow: hidden; background: var(--experiment-surface); }
 .frame > div { display: flex; justify-content: flex-end; padding: .65rem 1rem; border-bottom: 1px solid var(--experiment-line); }
-.frame a { color: var(--experiment-link); font-size: .875rem; font-weight: 700; }
+.frame a { font-size: var(--experiment-text-sm); font-weight: 700; }
 .frame a:focus-visible { outline-offset: 2px; }
 .frame iframe { display: block; width: 100%; height: clamp(28rem, 74dvh, 47rem); border: 0; }
 
-.bars { margin: 0 0 1rem; padding: .9rem 1rem; border: 1px solid var(--experiment-line); border-radius: .7rem; background: #fff; }
-.bars figcaption { font-weight: 700; }
-.bars ul { display: grid; gap: .45rem; margin: .7rem 0 0; padding: 0; list-style: none; }
-.bars li { display: grid; grid-template-columns: minmax(6rem, 14rem) minmax(3rem, 1fr) 6.5rem; align-items: center; gap: .75rem; font-size: .875rem; }
-.bars li[aria-current] { font-weight: 700; }
-.bar { height: .8rem; border-radius: .25rem; background: var(--experiment-tint); }
-.bar > span { display: block; height: 100%; min-inline-size: 2px; border-radius: inherit; background: var(--experiment-link); }
+/* Charts sit side by side where the screen is wide enough for more than one. */
+.charts .bars { margin: 0; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); align-items: start; gap: .75rem; margin-bottom: 1rem; }
+.bars { margin: 0 0 1rem; padding: .9rem 1rem; border: 1px solid var(--experiment-line); border-radius: var(--experiment-radius-lg); background: var(--experiment-surface); }
+.bars figcaption { font-weight: 700; line-height: 1.45; }
+.barsHint { margin: .2rem 0 0; color: var(--experiment-muted); font-size: var(--experiment-text-sm); }
+.bars ul { display: grid; gap: .55rem; margin: .8rem 0 0; padding: 0; list-style: none; }
+/* The name and its value share a line; the bar runs under them, so the eye never crosses the card. */
+.bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .2rem .75rem; margin-inline: -.4rem; padding: .15rem .4rem; border-radius: .35rem; font-size: var(--experiment-text-sm); }
+.bars li[aria-current] { font-weight: 700; animation: flash .9s var(--experiment-ease); }
+.barChosen { margin-inline-start: .4rem; padding: .05rem .4rem; border: 1px solid var(--experiment-line-strong); border-radius: 1rem; color: var(--experiment-muted); font-size: .6875rem; font-weight: 600; white-space: nowrap; }
+.bar { grid-column: 1 / -1; height: .5rem; border-radius: .25rem; background: var(--experiment-tint); }
+.bar > span { display: block; height: 100%; min-inline-size: 2px; border-radius: inherit; background: var(--experiment-line-strong); transform-origin: left; }
 .barValue { text-align: right; font-variant-numeric: tabular-nums; }
-.bars p { margin: .7rem 0 0; color: var(--experiment-muted); font-size: .825rem; }
-@media (max-width: 560px) {
-  .bars li { grid-template-columns: minmax(0, 1fr) 6.5rem; gap: .2rem .75rem; }
-  .bars li > :first-child { grid-column: 1 / -1; }
+.bars li[data-best] :is(.barValue, .barLabel) { color: var(--experiment-link); }
+.bars li[data-best] .barValue { font-weight: 700; }
+.bars li[data-best] .bar > span { background: var(--experiment-accent); }
+.bars figcaption + ul, .barsHint + ul { margin-top: .7rem; }
+.barsNote { margin: .8rem 0 0; color: var(--experiment-muted); font-size: var(--experiment-text-sm); }
+/* A count of one or two reads faster as a number than as a bar. */
+.bars[data-plain] ul { gap: 0; }
+.bars[data-plain] li { padding-block: .4rem; border-radius: 0; }
+.bars[data-plain] li + li { border-top: 1px solid var(--experiment-line); }
+
+.documents ul { gap: .15rem 1rem; }
+.documents a { display: inline-flex; align-items: center; min-height: 2.25rem; font-size: var(--experiment-text-sm); }
+
+.allExperiments { width: min(100% - 2rem, 68rem); margin-inline: auto; padding-block: 1.5rem 3rem; border-top: 1px solid var(--experiment-line); }
+.allExperiments h2 { margin: 0 0 .75rem; font-size: var(--experiment-text-lg); }
+.allExperiments > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 1rem 1.5rem; }
+.allExperiments h3 { margin: 0 0 .15rem; color: var(--experiment-muted); font-size: var(--experiment-text-sm); font-weight: 600; }
+.allExperiments li ul { display: grid; gap: 0; }
+.allExperiments li li a { display: flex; align-items: center; min-height: 2.25rem; text-decoration: none; transition: color var(--experiment-fast) var(--experiment-ease); }
+.page .allExperiments li li a { color: var(--experiment-ink); }
+.page .allExperiments li li a:hover { color: var(--experiment-link); text-decoration: underline; }
+.page .allExperiments li li a[aria-current] { color: var(--experiment-muted); font-weight: 700; }
+
+/* Marks the end of the page for the section strip. */
+.pageEnd { height: 1px; margin-top: -1px; }
+
+/* Keyframes live in this file because CSS Modules scope animation names to it. */
+@keyframes rise { from { opacity: 0; transform: translateY(.5rem); } }
+@keyframes flash { from { background-color: var(--experiment-flash); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .header > * { animation: rise .32s var(--experiment-ease) backwards; }
+  .header > :nth-child(2) { animation-delay: .05s; }
+  .header > :nth-child(3) { animation-delay: .1s; }
+  /* Bars draw once, when their chart first comes into view. */
+  .bars:not([data-seen]) .bar > span { transform: scaleX(0); }
+  .bars[data-seen] .bar > span { animation: grow .5s var(--experiment-ease); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page *, .page *::before { transition-duration: 0s !important; animation-duration: 0s !important; }
+  .sections a:active, .experiments a:active, .experiments li a[rel]:hover > span, .workbench button:active:not(:disabled) { transform: none; }
 }

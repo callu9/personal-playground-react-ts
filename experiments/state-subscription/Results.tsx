@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { aggregate } from '../../docs/experiments/state-subscription/evidence/state-subscription-benchmark.json'
 import { reportSection } from '../shared/experiment-documents'
-import { ExperimentBars, ExperimentCriteria, ExperimentOptions } from '../shared/ExperimentPage'
+import { ExperimentBars, ExperimentCharts, ExperimentCriteria, ExperimentOptions } from '../shared/ExperimentPage'
 import { approachLabels, placementLabels, type Approach, type Interaction, type Placement, type Settings } from './contract'
 import styles from './state-subscription.module.css'
 
@@ -39,9 +39,11 @@ export function StateResults({ approach, placement }: Settings) {
   }))
   return (
     <>
-      <ExperimentBars title="단위 전환(₩ ↔ $) INP: 행 전체가 구독" unit="ms" items={bars('row', 'unit')} note="모든 행이 바뀌면 구독 방식을 바꿔도 다시 렌더링할 행이 줄지 않습니다." />
-      <ExperimentBars title="단위 전환(₩ ↔ $) INP: 금액 셀과 버튼만 구독" unit="ms" items={bars('leaf', 'unit')} note="구독 위치를 내리면 네 방식 모두 짧아집니다." />
-      <ExperimentBars title="행 하나 선택 INP: 행 전체가 구독" unit="ms" items={bars('row', 'select')} note="Zustand selector는 선택이 바뀐 행만 다시 렌더링합니다." />
+      <ExperimentCharts>
+        <ExperimentBars title="단위 전환(₩ ↔ $) INP: 행 전체가 구독" unit="ms" items={bars('row', 'unit')} note="모든 행이 바뀌면 구독 방식을 바꿔도 다시 렌더링할 행이 줄지 않습니다." />
+        <ExperimentBars title="단위 전환(₩ ↔ $) INP: 금액 셀과 버튼만 구독" unit="ms" items={bars('leaf', 'unit')} note="구독 위치를 내리면 네 방식 모두 짧아집니다." />
+        <ExperimentBars best title="행 하나 선택 INP: 행 전체가 구독" unit="ms" items={bars('row', 'select')} note="Zustand selector는 선택이 바뀐 행만 다시 렌더링합니다." />
+      </ExperimentCharts>
       <p className={styles.note}>행 1,000개를 CPU 4배 감속으로 쟀습니다. 값은 프로덕션 빌드를 {rows[0]?.loads ?? 0}번 로드한 INP의 중앙값입니다. <a href={reportSection('state-subscription', '측정-결과')}>렌더 횟수와 다른 행 수의 전체 표</a></p>
     </>
   )

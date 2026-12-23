@@ -69,7 +69,7 @@ test('launcher opens the state subscription experiment and shows the measured re
   await page.goto('/')
   await page.getByRole('link', { name: /전역 상태 구독과 INP/ }).click()
   await expect(page.getByRole('heading', { level: 1, name: '전역 상태 구독과 INP' })).toBeVisible()
-  const navigation = page.getByRole('navigation', { name: '실험 이동' })
+  const navigation = page.getByRole('navigation', { name: '모든 실험' })
   await expect(navigation.getByRole('link', { name: '전역 상태 구독과 INP' })).toHaveAttribute('aria-current', 'page')
   await page.getByRole('navigation', { name: '이 페이지에서' }).getByRole('link', { name: '직접 해보기' }).click()
   await expect(page).toHaveURL(/#playground$/)

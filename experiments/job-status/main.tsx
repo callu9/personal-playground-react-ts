@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ExperimentPage, ExperimentWorkbench } from '../shared/ExperimentPage'
+import { ExperimentPage, ExperimentWorkbench, useFlash } from '../shared/ExperimentPage'
 import {
   apiPath, experimentPath, isTerminal, methodLabels, pollingIntervals, retryPolicyLabels, runPath, scenarioLabels,
   type Connection, type Method, type PollInterval, type RetryPolicy, type Run, type Scenario, type Snapshot,
@@ -35,6 +35,7 @@ function RunMonitor({ run, method, interval, retryPolicy }: { run: string; metho
   const [history, setHistory] = useState<Snapshot[]>([])
   const [rateLimited, setRateLimited] = useState(0)
   const [cancelState, setCancelState] = useState<'idle' | 'sending' | 'requested' | 'failed'>('idle')
+  const flash = useFlash<HTMLDivElement>()
   const latest = history.at(-1)
   const canCancel = cancelState === 'idle' && !isTerminal(latest?.status) && latest?.status !== 'Cancelling'
 
@@ -98,7 +99,7 @@ function RunMonitor({ run, method, interval, retryPolicy }: { run: string; metho
 
   return (
     <>
-      <div className={styles.summary} aria-label="현재 상태">
+      <div ref={flash} className={styles.summary} aria-label="현재 상태">
         <div><span>작업 상태</span><strong data-testid="job-status" aria-live="polite">{latest?.status ?? '응답 대기'}</strong></div>
         <div><span>진행률</span><strong data-testid="job-progress">{latest ? `${latest.progress}%` : '—'}</strong></div>
         <div><span>연결</span><strong data-testid="connection" aria-live="polite">{connectionNames[connection]}</strong></div>

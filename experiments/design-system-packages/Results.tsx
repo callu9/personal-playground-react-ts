@@ -52,6 +52,7 @@ export function DsResults({ selected }: { selected: Mode }) {
   return (
     <>
       <ExperimentBars
+        best
         title="UI를 고친 뒤 앱 빌드에 반영되기까지 걸린 명령 시간"
         unit="ms"
         items={modes.map((mode) => ({ label: modeLabels[mode], value: flow(mode).totalMs.median, current: mode === selected }))}
