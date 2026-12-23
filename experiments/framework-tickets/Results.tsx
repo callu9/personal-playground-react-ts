@@ -16,8 +16,8 @@ export function ReactPatterns() {
 }
 
 interface Excerpt { file: string; lines: string; code: string }
-// Keyed like the habit entries of `variants`: the habit first, then what the framework recommends. Both builds live in one file,
-// so `…` also stands for the condition that picks the variant. tests/code-excerpts.spec.ts compares each one with its source.
+// Keyed like the habit entries of `variants`: the habit first, then what the framework recommends. Both are in the same sources
+// and `conditions.variant` picks one, so `…` also stands for that condition. tests/code-excerpts.spec.ts compares each one with its source.
 const habitCode: Record<string, readonly [Excerpt, Excerpt]> = {
   'store-destructure': [
     { file: 'TicketList.vue', lines: 'L14', code: 'const { density } = … useUiStore()' },
@@ -114,7 +114,7 @@ protected readonly selectedTickets = computed(() => {
 function HabitCode() {
   return (
     <ExperimentCode summary="습관 변형별 코드">
-      <p>두 코드는 한 파일에 함께 있습니다. <code>…</code>는 생략한 줄이거나 변형을 고르는 조건입니다.</p>
+      <p>습관 코드와 권하는 코드는 같은 소스에 있고, 주소의 <code>variant</code> 값이 하나를 고릅니다. <code>…</code>는 생략한 줄이거나 그 값을 보는 조건입니다.</p>
       {frameworks.flatMap((framework) => Object.entries(variants[framework]).filter(([, { kind }]) => kind === 'habit').map(([id, { label }]) => (
         <CodeGroup key={id} title={`${frameworkLabels[framework]} · ${label}`}>
           {habitCode[id].map(({ file, lines, code }, index) => (

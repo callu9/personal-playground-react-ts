@@ -211,7 +211,7 @@ export function CodeGroup({ title, children }: { title: string; children: ReactN
   return (
     <div className={styles.codeGroup} role="group" aria-label={title}>
       <h3>{title}</h3>
-      <div>{children}</div>
+      <div className={styles.codeGrid}>{children}</div>
     </div>
   )
 }

@@ -187,9 +187,9 @@
 .code > p { margin: .5rem 0 0; color: var(--experiment-muted); font-size: var(--experiment-text-sm); }
 .codeGroup { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--experiment-line); }
 .codeGroup h3 { margin: 0; }
-.codeGroup > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 0 1.5rem; }
-.codeGroup > div > * { min-width: 0; }
-.excerpt { margin: .85rem 0 0; }
+/* Keyed on classes alone: a rule ending in a tag or \* is also tried on the mock product's rows at every measured click. */
+.codeGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 0 1.5rem; }
+.excerpt { min-width: 0; margin: .85rem 0 0; }
 .excerpt figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .6rem; margin-bottom: .3rem; color: var(--experiment-muted); font-size: var(--experiment-text-sm); font-weight: 600; }
 /* Long lines wrap, so a phone never scrolls sideways. */
 .excerpt pre { margin: 0; padding: .6rem .75rem; border-radius: var(--experiment-radius); background: var(--experiment-tint); font-size: var(--experiment-text-sm); line-height: 1.5; white-space: pre-wrap; }
