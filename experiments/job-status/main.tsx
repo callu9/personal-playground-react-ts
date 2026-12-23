@@ -169,13 +169,13 @@ function JobStatusLab() {
         finding: <JobStatusFinding />,
         decision: '완료·취소 표시가 3초 안팎 늦어도 되고 탭 수가 요청 한도 안이면 폴링을 고릅니다. 취소를 1초 안에 보여야 하면 SSE를 고릅니다.',
       }}
-      situation="분석 작업처럼 끝날 때까지 수 초에서 수 분 걸리는 작업을 시작하면, 화면은 대기·진행·완료를 따라 보여 줘야 합니다. 사용자는 도중에 취소하거나 같은 작업을 여러 탭에서 열기도 합니다."
+      situation="분석 작업처럼 끝나기까지 수 초에서 수 분이 걸리는 작업은 화면이 대기·진행·완료를 따라 보여 줘야 합니다. 사용자는 도중에 취소하기도 하고, 같은 작업을 여러 탭에서 열기도 합니다."
       options={<JobStatusOptions />}
       playground={{
         steps: [
-          <><strong>조회 방식</strong>을 고정 폴링 3초로 두고 <strong>작업 시작</strong> 뒤 진행 중에 <strong>작업 취소</strong>를 누릅니다. SSE로도 반복해 Cancelled가 뜨기까지의 시간을 비교합니다.</>,
-          <><strong>서버 조건</strong>을 요청 제한으로, 간격을 1초로 두고 새 작업을 시작해 <strong>429 응답</strong> 수를 봅니다. <strong>429 처리</strong>를 backoff만으로 바꾼 새 작업과 비교합니다.</>,
-          <><strong>같은 작업을 새 탭에서 열기</strong> 링크를 Shift+클릭해 새 창으로 열고 두 창을 나란히 둡니다. 한도를 함께 쓰는 두 창의 <strong>429 응답</strong> 수를 봅니다.</>,
+          <>고정 폴링 3초에서 <strong>작업 시작</strong>을 누르고 진행 중에 <strong>작업 취소</strong>를 누릅니다. SSE로 바꿔 반복하면 Cancelled가 더 빨리 뜹니다.</>,
+          <><strong>서버 조건</strong>을 요청 제한으로, 간격을 1초로 두고 새 작업을 시작해 <strong>429 응답</strong> 수를 봅니다. <strong>429 처리</strong>를 backoff만으로 바꾼 새 작업은 429를 더 받습니다.</>,
+          <><strong>같은 작업을 새 탭에서 열기</strong>를 Shift+클릭해 새 창으로 열고 두 창을 나란히 둡니다. 두 창은 요청 한도를 함께 씁니다. <strong>429 응답</strong> 수를 창이 하나일 때와 비교합니다.</>,
         ],
         children: (
           <ExperimentWorkbench>

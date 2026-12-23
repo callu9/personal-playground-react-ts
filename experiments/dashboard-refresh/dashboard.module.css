@@ -1,19 +1,13 @@
-.empty, .controlHelp p { color: var(--experiment-muted); }
-.feedLink a { color: var(--experiment-link); }
-.controls, .empty { border: 1px solid var(--experiment-line); border-radius: var(--experiment-radius-lg); background: var(--experiment-surface); }
-.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; padding: 1rem; margin-bottom: 1rem; }
+.empty, .controlHelp { color: var(--experiment-muted); }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
 .controls label { display: grid; flex: 1 1 9rem; gap: .35rem; color: var(--experiment-ink); font-weight: 700; }
 .controls select, .controls button { min-height: 2.75rem; padding: .4rem .65rem; border: 1px solid var(--experiment-line-strong); border-radius: var(--experiment-radius); font: inherit; }
 .controls select { width: 100%; background: var(--experiment-surface); color: var(--experiment-ink); }
 .controls button { background: var(--experiment-button); border-color: var(--experiment-button); color: #fff; font-weight: 700; cursor: pointer; }
 .controls button:hover { background: var(--experiment-button-hover); }
-.feedLink { margin: .2rem 0 .7rem; font-size: var(--experiment-text-sm); }
+.controlHelp { margin: .6rem 0 .9rem; padding-bottom: .9rem; border-bottom: 1px solid var(--experiment-line); font-size: var(--experiment-text-sm); }
+.controlHelp a { color: var(--experiment-link); white-space: nowrap; }
 .connectionStrip { display: flex; justify-content: flex-end; margin-bottom: .55rem; }
 .connection { padding: .2rem .6rem; border: 1px solid var(--experiment-line); border-radius: 1rem; background: var(--experiment-surface); color: var(--experiment-ink); font-size: var(--experiment-text-sm); font-weight: 700; }
-.empty { margin-bottom: 0; padding: 1.1rem; }
-.controlHelp { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: .6rem 1.25rem; }
-.controlHelp p { margin: 0 0 .55rem; font-size: var(--experiment-text-sm); word-break: keep-all; }
-.note { color: var(--experiment-muted); }
-.note a { color: var(--experiment-link); text-underline-offset: .17em; }
-.scenario { margin: 0 0 .6rem; font-size: var(--experiment-text-lg); }
+.empty { margin: 0; padding-block: 1rem; }
 .choice { scroll-margin-top: 3.5rem; }

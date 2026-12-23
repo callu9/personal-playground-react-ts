@@ -37,20 +37,16 @@ test('the results match the evidence', async ({ page }) => {
   const evidence = await readEvidence()
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/experiments/design-system-packages/#verification')
-  const results = page.locator('#verification')
-  for (const item of evidence.propagation) {
-    await expect(results.locator('figure')).toContainText(`${item.totalMs.median.toLocaleString('ko-KR', { maximumFractionDigits: 1 })} ms`)
-  }
-
-  const mistakes = page.getByRole('table', { name: '실수가 드러나는 방식' })
-  await expect(mistakes.getByRole('row').filter({ hasText: 'CSS 누락' }).getByRole('cell')).toHaveText(['통과', '통과', '빌드 실패'])
-  await expect(mistakes.getByRole('row').filter({ hasText: 'React를 패키지 번들에 포함' }).getByRole('cell')).toHaveText(['통과', '화면 오류', '화면 오류'])
+  const table = page.getByRole('table', { name: '읽는 방식별 반영 시간과 실수가 드러나는 방식' })
+  const cells = (label: string) => table.getByRole('row').filter({ has: page.getByRole('rowheader', { name: new RegExp(`^${label}`) }) }).getByRole('cell')
+  const time = (mode: string) => `${evidence.propagation.find((item: { mode: string }) => item.mode === mode).totalMs.median.toLocaleString('ko-KR', { maximumFractionDigits: 1 })} ms`
   const { afterRename } = evidence.breaking
-  await expect(mistakes.getByRole('row').filter({ hasText: 'breaking change' }).getByRole('cell')).toHaveText([
-    `${afterRename.monorepoSource}건`,
-    new RegExp(`^${afterRename.monorepoDistBeforeRebuild}건`),
-    new RegExp(`^${afterRename.packedStillOnV1}건`),
-  ])
+  // Four values wrap on a phone, so each one names its column.
+  expect(await cells('모노레포 · dist 읽기').nth(2).evaluate((cell) => getComputedStyle(cell, '::before').content)).toBe('"React 번들 포함"')
+  // Each row is a way of reading the package: its time, then how each mistake shows up.
+  await expect(cells('모노레포 · 소스 읽기')).toHaveText([time('source'), '통과', '통과', `바로 ${afterRename.monorepoSource}건`])
+  await expect(cells('모노레포 · dist 읽기')).toHaveText([time('dist'), '통과', '화면 오류', `UI 빌드 전 ${afterRename.monorepoDistBeforeRebuild}건, 후 ${afterRename.monorepoDistAfterRebuild}건`])
+  await expect(cells('멀티레포 · 설치한 패키지 파일')).toHaveText([time('packed'), '빌드 실패', '화면 오류', `새 버전 설치 전 ${afterRename.packedStillOnV1}건, 후 ${afterRename.packedAfterUpgrade}건`])
 })
 
 test('the criteria name every delivery and the measured multirepo steps', async ({ page }) => {

@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import outline from '../../docs/experiments/brand-theme/evidence/macos-brand-outline-benchmark.json'
 import runtime from '../../docs/experiments/brand-theme/evidence/macos-theme-benchmark.json'
-import { ExperimentBars, ExperimentCharts, ExperimentCriteria, ExperimentFrame, ExperimentOptions, ExperimentPage } from '../shared/ExperimentPage'
+import { ExperimentComparison, ExperimentCriteria, ExperimentFrame, ExperimentOptions, ExperimentPage } from '../shared/ExperimentPage'
 import { reportSection, repositoryPath } from '../shared/experiment-documents'
 import styles from './overview.module.css'
 
@@ -34,7 +34,6 @@ const candidates = [
 ]
 
 // The macOS round covers all five candidates; results.md keeps both rounds.
-const bars = (value: (id: string) => number) => candidates.map(({ id, label }) => ({ label, value: value(id), current: id === 'css-modules' }))
 const measured = (id: string) => runtime.variants.find((item) => item.variant === id)!
 const gzipBytes = (id: string) => measured(id).jsGzipBytes + measured(id).cssGzipBytes
 // Snapshots follow Grove → Signal → Ember → Grove, so the second minus the first is what one new brand adds.
@@ -47,10 +46,10 @@ function BrandOverview() {
       experiment="brand-theme"
       summary={{
         problem: '브랜드 색상·글꼴만 바꿀 때, 어떤 스타일링 방식이 수정 범위와 런타임 비용을 줄일까?',
-        finding: <>새 디자인 토큰(색상·글꼴 같은 공통 스타일 값) 하나를 연결하는 수정은 CSS Modules와 styled-components가 <strong>1곳</strong>, Tailwind 계열이 <strong>2곳</strong>이었습니다. 테마 값을 스타일에 직접 넣는 styled-components는 새 브랜드마다 CSS 규칙이 <strong>73개</strong>씩 늘었습니다.</>,
+        finding: <>새 토큰 하나를 연결할 때 고친 곳은 CSS Modules와 styled-components가 <strong>1곳</strong>, Tailwind 계열이 <strong>2곳</strong>이었습니다. 테마 값을 스타일에 직접 넣는 styled-components는 새 브랜드마다 CSS 규칙이 <strong>73개</strong>씩 늘었습니다.</>,
         decision: '새 화면이면 CSS Modules + React Context를 고릅니다. 기존 styled-components를 유지해야 하면 테마 값을 CSS 변수로 넘기는 방식을 고릅니다.',
       }}
-      situation="계정마다 색상·글꼴·배경이 다른 대시보드를 만듭니다. 공통 디자인 토큰(색상·글꼴 같은 공통 스타일 값)은 두고, 브랜드 값을 어떤 방식으로 CSS에 연결할지 정해야 합니다."
+      situation="계정마다 색상·글꼴·배경이 다른 대시보드를 만듭니다. 공통 디자인 토큰(색상·글꼴 같은 공통 스타일 값)은 그대로 두고, 브랜드 값을 CSS에 어떻게 연결할지 정해야 합니다."
       options={
         <>
           <ExperimentOptions items={candidates} />
@@ -187,46 +186,53 @@ return <section {...props} style={themeVariables(theme.tokens)}>
         children: <ExperimentFrame href="./css-modules/" title="CSS Modules 브랜드 대시보드" />,
       }}
       results={
-        <>
-          <ExperimentCharts>
-            <ExperimentBars plain title="새 브랜드를 처음 적용할 때 늘어난 CSS 규칙" unit="개" items={bars(addedRules)} note="CSS 변수 방식은 첫 브랜드에서 만든 규칙을 다시 씁니다." />
-            <ExperimentBars plain title="모달 테두리 토큰을 추가할 때 후보별로 고친 곳" unit="곳" items={bars(editSites)} note="Tailwind와 shadcn/ui의 두 곳은 같은 파일이라, 두 후보를 함께 써도 고칠 곳은 두 곳입니다. 모든 후보가 쓰는 공통 토큰 정의는 뺐습니다." />
-            <ExperimentBars best title="초기 JS+CSS gzip 크기" unit="B" items={bars(gzipBytes)} note="styled-components는 CSS 변수로 바꿔도 런타임 라이브러리가 번들에 남습니다." />
-          </ExperimentCharts>
-          <p>2026-11-26 macOS(Apple M2)의 Chrome에서 다섯 후보를 같은 조건으로 잰 값이며, 전체 표는 <a href={reportSection('brand-theme', 'css-변수를-쓰는-styled-components-후보-macos-재측정')}>결과 보고서의 macOS 재측정</a>에 있습니다.</p>
-        </>
+        <ExperimentComparison
+          label="스타일링 방식별 측정값"
+          conditions={['2026-11-26 재측정', 'macOS(Apple M2)', '다섯 후보가 같은 대시보드']}
+          columns={[
+            { title: '늘어난 CSS 규칙', detail: 'Chrome에서 새 브랜드를 처음 적용할 때', unit: '개', plain: true, note: 'CSS 변수 방식은 첫 브랜드에서 만든 규칙을 다시 씁니다.' },
+            { title: '고친 곳', detail: '모달 테두리 토큰 하나를 추가할 때. 공통 토큰 정의는 제외', unit: '곳', plain: true, note: 'Tailwind와 shadcn/ui의 두 곳은 같은 파일이라, 둘을 함께 써도 두 곳입니다.' },
+            { title: '초기 JS+CSS 크기', detail: '프로덕션 빌드, gzip', unit: 'kB', best: true, note: 'styled-components는 CSS 변수로 바꿔도 런타임 라이브러리가 번들에 남습니다.' },
+          ]}
+          rows={candidates.map(({ id, label }) => ({
+            label,
+            current: id === 'css-modules',
+            values: [addedRules(id), editSites(id), gzipBytes(id) / 1_000],
+          }))}
+          source={<>전체 표는 <a href={reportSection('brand-theme', 'css-변수를-쓰는-styled-components-후보-macos-재측정')}>결과 보고서의 macOS 재측정</a>에 있습니다.</>}
+        />
       }
       criteria={
         <ExperimentCriteria rows={[
           {
             when: '새 화면이고, 공통 토큰 위에서 브랜드의 색상·글꼴만 바꾼다',
             choose: 'CSS Modules + React Context',
-            cost: '컴포넌트 변형과 포커스 같은 상태별 CSS를 직접 관리합니다.',
+            cost: '컴포넌트 변형과 포커스 같은 상태별 CSS를 직접 씁니다.',
           },
           {
             when: '기존 styled-components 화면을 유지해야 하고, 테마가 색상·글꼴 같은 값 위주다',
             choose: 'styled-components + CSS 변수',
-            cost: '변수 이름을 문자열로 관리합니다. 오타는 컴파일 에러 없이 빈 값이 됩니다.',
+            cost: '변수 이름이 문자열입니다. 오타는 컴파일 에러 없이 빈 값이 됩니다.',
           },
           {
             when: '컴포넌트 props로 스타일 규칙 자체를 계산해야 한다',
             choose: 'styled-components',
-            cost: '테마 값을 직접 넣은 스타일은 새 브랜드마다 CSS 규칙을 더 만듭니다.',
+            cost: '테마 값을 직접 넣은 스타일은 새 브랜드마다 CSS 규칙이 늘어납니다.',
           },
           {
-            when: '팀에 Tailwind 토큰·유틸리티 규칙과 작성 경험이 있다',
+            when: '팀이 Tailwind 토큰과 유틸리티 규칙을 이미 쓰고 있다',
             choose: 'Tailwind CSS',
-            cost: '토큰 별칭과 Tailwind가 클래스를 찾는 파일 범위를 관리합니다. 새 토큰은 두 곳을 고칩니다.',
+            cost: '토큰 별칭과, Tailwind가 클래스를 찾는 파일 범위를 관리합니다. 새 토큰은 두 곳을 고칩니다.',
           },
           {
-            when: '쓸 컴포넌트를 확인했고, 기존 디자인에 맞추는 비용보다 재사용 가치가 크다',
+            when: '쓸 컴포넌트가 정해졌고, 기존 디자인에 맞추는 비용보다 가져다 쓰는 이득이 크다',
             choose: 'shadcn/ui + Tailwind',
             cost: '가져온 코드를 직접 관리합니다. 초기 JS+CSS가 다섯 후보 중 가장 큽니다.',
           },
         ]} />
       }
       limits={[
-        '등록한 브랜드의 값을 바꾸는 경우만 봤습니다. 한 문서에 브랜드 영역이 여러 개인 화면, SSR의 첫 HTML, CSP nonce는 측정하지 않았습니다.',
+        '등록한 브랜드의 값을 바꾸는 경우만 봤습니다. 한 문서에 브랜드 영역이 여러 개인 화면, SSR의 첫 HTML, CSP nonce는 재지 않았습니다.',
         'Vite 빌드 시간과 개발 중 색상 반영 시간은 측정마다 편차가 커서 선택 근거로 쓰지 않았습니다. 다섯 후보 모두 색상을 고치면 전체 새로고침이 일어났습니다.',
         '사람이 처음 설계하고 작성하는 시간은 후보별로 재지 않았습니다.',
         '로컬 Chrome에서만 확인했습니다. 실기기 성능, Safari·Firefox·WebView, 브랜드별 색 대비는 확인하지 않았습니다.',

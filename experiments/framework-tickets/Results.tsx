@@ -1,5 +1,5 @@
 import { aggregate, bundles, protocol } from '../../docs/experiments/framework-tickets/evidence/framework-tickets-benchmark.json'
-import { ExperimentBars, ExperimentCharts, ExperimentCriteria, ExperimentOptions, ExperimentTable } from '../shared/ExperimentPage'
+import { ExperimentComparison, ExperimentCriteria, ExperimentOptions, ExperimentTable } from '../shared/ExperimentPage'
 import { reportSection } from '../shared/experiment-documents'
 import { frameworkLabels, frameworks, type Framework } from './shared/contract'
 import styles from './framework-tickets.module.css'
@@ -19,18 +19,19 @@ export function FrameworkOptions() {
   return (
     <>
       <ExperimentOptions items={[
-        { label: 'React 19', description: '실무에서 쓰던 React 패턴을 그대로 씁니다. URL 상태는 라우터 없이 직접 만들었습니다.' },
+        { label: 'React 19', description: '쓰던 React 패턴 그대로입니다. URL 상태는 라우터 없이 직접 만들었습니다.' },
         { label: 'Vue 3.5', description: 'Pinia, TanStack Vue Query, vue-router를 씁니다. 템플릿 타입은 vue-tsc를 따로 넣어야 검사합니다.' },
         { label: 'Angular 22', description: 'signal, httpResource, Signal Forms, Router를 씁니다. 라우터·폼·HTTP가 같은 버전으로 함께 배포됩니다.' },
       ]} />
-      <p className={styles.note}>습관 변형은 React 습관을 그대로 옮긴 코드이며, 직접 해보기의 ‘변형’에서 고릅니다(주소의 <code>variant=</code>). React의 <code>memo</code>와 Vue의 href 문자열 변형은 습관이 아니라 다시 그리는 범위를 비교하는 최적화 빌드입니다. 세 후보는 CSS, 모의 API, 시드 데이터, 검증 함수가 같습니다.</p>
+      <p>세 후보는 CSS, 모의 API, 시드 데이터, 검증 함수가 같습니다. 습관 변형은 React 습관을 그대로 옮긴 코드로, 직접 해보기의 ‘변형’에서 고릅니다. React의 <code>memo</code>와 Vue의 href 문자열 변형은 습관이 아니라 다시 그리는 범위를 비교하는 최적화 빌드입니다.</p>
     </>
   )
 }
 
 interface Row { candidate: string; pageSize: number; worstMs: number }
 const rows = aggregate as unknown as Row[]
-const slowest = (framework: Framework) => Math.max(...rows.filter((row) => row.candidate === framework && row.pageSize === 1000).map((row) => row.worstMs))
+const slowestDetail = `가장 느린 상호작용의 Event Timing duration. 티켓 ${protocol.rows.toLocaleString('ko-KR')}건, CPU ${protocol.cpuRate}배 감속, ${protocol.loads}회 로드의 중앙값`
+const slowest = (framework: Framework, pageSize: number) => Math.max(...rows.filter((row) => row.candidate === framework && row.pageSize === pageSize).map((row) => row.worstMs))
 
 const failures = [
   { habit: 'Vue · 훅이 돌려준 값처럼 store를 구조분해', wrong: '헤더의 촘촘하게 보기를 눌러도 표 간격이 그대로입니다.', fix: 'storeToRefs로 읽습니다.' },
@@ -42,22 +43,29 @@ const failures = [
 ]
 
 export function FrameworkResults({ selected }: { selected: Framework }) {
-  const bars = (value: (framework: Framework) => number) => frameworks.map((id) => ({ label: frameworkLabels[id], value: value(id), current: id === selected }))
   return (
     <>
-      <ExperimentCharts>
-        <ExperimentBars best title="JS 번들 크기(gzip): 고른 라이브러리 포함" unit="kB" items={bars((id) => Math.round(bundles[id].js.gzip / 100) / 10)} />
-        <ExperimentBars title="페이지 크기 1,000에서 가장 느린 입력 반응(Event Timing duration)" unit="ms" items={bars(slowest)} note="React는 밀도 전환, Vue와 Angular는 티켓 열기가 가장 느렸습니다. 목록이 느리면 프레임워크보다 한 번에 그리는 행 수를 먼저 줄입니다." />
-      </ExperimentCharts>
-      <div className={styles.habitTable}>
-        <ExperimentTable label="에러 없이 잘못 동작하는 React 습관">
-          <thead><tr><th scope="col">옮긴 습관</th><th scope="col">무엇이 잘못되나</th><th scope="col">고친 방법</th></tr></thead>
-          <tbody>
-            {failures.map(({ habit, wrong, fix }) => <tr key={habit}><th scope="row">{habit}</th><td>{wrong}</td><td>{fix}</td></tr>)}
-          </tbody>
-        </ExperimentTable>
-      </div>
-      <p className={styles.note}>입력 반응은 CPU {protocol.cpuRate}배 감속, 행 {protocol.rows.toLocaleString('ko-KR')}건에서 {protocol.loads}회 로드한 중앙값입니다. <a href={reportSection('framework-tickets', '이식-비용')}>코드 줄 수</a>, <a href={reportSection('framework-tickets', '런타임')}>상호작용별 시간</a>, <a href={reportSection('framework-tickets', '에러-없이-잘못-동작하는-것')}>한글 입력 같은 나머지 함정</a>은 결과 보고서에 있습니다.</p>
+      <ExperimentComparison
+        label="프레임워크별 번들 크기와 입력 반응"
+        conditions={['프로덕션 빌드', '세 후보가 같은 CSS와 모의 API']}
+        columns={[
+          { title: 'JS 번들 크기', detail: 'gzip, 고른 라이브러리 포함', unit: 'kB', best: true },
+          { title: '입력 반응 · 페이지 크기 20', detail: slowestDetail, unit: 'ms' },
+          { title: '입력 반응 · 페이지 크기 1,000', detail: slowestDetail, unit: 'ms', note: 'React는 밀도 전환, Vue와 Angular는 티켓 열기가 가장 느렸습니다.' },
+        ]}
+        rows={frameworks.map((id) => ({
+          label: frameworkLabels[id],
+          current: id === selected,
+          values: [Math.round(bundles[id].js.gzip / 100) / 10, slowest(id, 20), slowest(id, 1000)],
+        }))}
+        source={<><a href={reportSection('framework-tickets', '이식-비용')}>코드 줄 수</a>와 <a href={reportSection('framework-tickets', '런타임')}>상호작용별 시간</a>은 결과 보고서에 있습니다.</>}
+      />
+      <ExperimentTable
+        title="에러 없이 잘못 동작한 React 습관"
+        columns={['옮긴 습관', '잘못된 동작', '고친 방법']}
+        rows={failures.map(({ habit, wrong, fix }) => [habit, wrong, fix])}
+      />
+      <p className={styles.note}><a href={reportSection('framework-tickets', '에러-없이-잘못-동작하는-것')}>한글 입력을 비롯한 나머지 함정</a>은 결과 보고서에 있습니다.</p>
     </>
   )
 }
@@ -66,12 +74,12 @@ export function FrameworkCriteria() {
   return (
     <ExperimentCriteria rows={[
       {
-        when: '라우터·폼·HTTP와 템플릿 타입 검사까지 프레임워크가 한 벌로 정해 주길 원한다',
+        when: '라우터·폼·HTTP와 템플릿 타입 검사까지 프레임워크가 정해 주길 원한다',
         choose: 'Angular',
         cost: '코드와 JS 번들이 가장 컸습니다. React의 key가 없어, 티켓마다 컴포넌트를 새로 만들려면 @for … track을 써야 합니다.',
       },
       {
-        when: '컴포넌트를 React와 비슷한 양으로 옮기고, 라우터·store를 뺀 나머지 도구는 직접 고른다',
+        when: '컴포넌트를 React와 비슷한 코드 양으로 옮기고, 라우터·store 말고는 도구를 직접 고른다',
         choose: 'Vue',
         cost: '템플릿 타입 오류를 빌드에서 잡으려면 vue-tsc를 넣어야 합니다. store 구조분해, 렌더링마다 새로 만드는 객체, 한글 입력의 v-model은 에러 없이 잘못 동작합니다.',
       },

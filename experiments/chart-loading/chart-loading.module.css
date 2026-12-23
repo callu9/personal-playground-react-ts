@@ -1,4 +1,3 @@
-.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; padding: 1rem; margin-bottom: 1rem; border: 1px solid var(--experiment-line); border-radius: var(--experiment-radius-lg); background: var(--experiment-surface); }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; padding-bottom: 1rem; }
 .controls label { display: grid; flex: 1 1 14rem; gap: .35rem; color: var(--experiment-ink); font-weight: 700; }
 .controls select { width: 100%; min-height: 2.75rem; padding: .4rem .65rem; border: 1px solid var(--experiment-line-strong); border-radius: var(--experiment-radius); background: var(--experiment-surface); color: var(--experiment-ink); font: inherit; }
-.note { color: var(--experiment-muted); }

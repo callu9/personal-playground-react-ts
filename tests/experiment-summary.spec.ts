@@ -42,9 +42,17 @@ for (const [id, { issue, evidence }] of Object.entries(experiments)) {
     // The strip marks the section a reader jumped to, including the short first one and the last one.
     const strip = page.getByRole('navigation', { name: '이 페이지에서' })
     for (const section of ['한계와 문서', '결과', '상황']) {
-      await strip.getByRole('link', { name: section, exact: true }).click()
-      await expect(strip.getByRole('link', { name: section, exact: true })).toHaveAttribute('aria-current', 'true')
+      const link = strip.getByRole('link', { name: section, exact: true })
+      // A Playground that is still loading grows after the jump and pushes the section away, so the jump is made again.
+      await expect(async () => {
+        await link.click()
+        await expect(link).toHaveAttribute('aria-current', 'true', { timeout: 1_000 })
+      }).toPass()
     }
+    // The result is a table of candidates with what they were measured under stated above it.
+    const results = page.getByRole('region', { name: '결과', exact: true })
+    await expect(results.getByRole('term').first()).toHaveText('측정 조건')
+    await expect(results.getByRole('table').first().getByRole('columnheader').first()).toHaveText('후보')
     await expect(page.getByRole('table', { name: '선택 기준' }).getByRole('columnheader')).toHaveText(['조건', '고를 것', '감수할 것'])
     const documents = page.getByRole('navigation', { name: '실험 문서' })
     await expect(documents.getByRole('link', { name: '실험 지침' })).toHaveAttribute('href', new RegExp(`/blob/.+/docs/experiments/${id}/README\\.md$`))

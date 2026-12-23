@@ -28,13 +28,14 @@ test('launcher opens the job status experiment and shows the measured results', 
   await page.getByRole('navigation', { name: '이 페이지에서' }).getByRole('link', { name: '직접 해보기' }).click()
   await expect(page).toHaveURL(/#playground$/)
   await expect(page.getByRole('region', { name: '선택지' })).toContainText('Retry-After 지키기')
-  const cancel = page.getByRole('figure', { name: /Cancelled가 보이기까지/ })
-  await expect(cancel.getByRole('listitem').filter({ hasText: 'SSE' })).toContainText('862 ms')
-  await expect(cancel.getByRole('listitem').filter({ hasText: '고정 폴링 · 3초' })).toContainText('2,522 ms')
-  const limited = page.getByRole('figure', { name: /429 응답/ })
-  await expect(limited.getByRole('listitem').filter({ hasText: 'backoff만' })).toContainText('36 건')
+  const table = page.getByRole('table', { name: '조회 방식별 취소 반영 시간과 429 응답' })
+  const row = (name: RegExp) => table.getByRole('row').filter({ has: page.getByRole('rowheader', { name }) })
+  // Cancel time, then the 429 responses of five tabs; a candidate not measured under a column says so.
+  await expect(row(/^SSE/).getByRole('cell')).toHaveText(['862 ms', '0 건'])
+  await expect(row(/^고정 폴링 · 3초(?! ·)/).getByRole('cell')).toHaveText(['2,522 ms', '10 건'])
+  await expect(row(/backoff만/).getByRole('cell')).toHaveText(['재지 않음', '36 건'])
   await page.getByRole('combobox', { name: '조회 방식' }).selectOption('sse')
-  await expect(cancel.getByRole('listitem').filter({ hasText: 'SSE' })).toHaveAttribute('aria-current', 'true')
+  await expect(row(/^SSE/)).toHaveAttribute('aria-current', 'true')
 })
 
 test('the experiment page fits a phone screen', async ({ page }) => {
