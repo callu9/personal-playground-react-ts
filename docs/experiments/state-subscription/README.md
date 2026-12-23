@@ -54,7 +54,7 @@ npm run measure:state
 npm test -- tests/state-subscription.spec.ts --workers=1
 ```
 
-`npm run measure:state`는 일반 프로덕션 빌드(INP)와 프로파일링 빌드(렌더 횟수·커밋)를 `test-results/`에 따로 만들고 각각 로컬 미리보기로 서비스합니다. 기본 반복은 INP 5회(조건당 로드), 프로파일 2회이며 `--loads=`·`--profile-loads=`·`--rows=7,100`·`--only=inp`로 바꿀 수 있습니다. 출력은 `test-results/state-subscription.json`입니다. [측정 코드](../../../scripts/measure-state-subscription.mjs) · [Playwright 검증](../../../tests/state-subscription.spec.ts) · [측정 원본](evidence/state-subscription-benchmark.json)
+`npm run measure:state`는 일반 프로덕션 빌드(INP)와 프로파일링 빌드(렌더 횟수·커밋)를 `test-results/`에 따로 만들고 각각 로컬 미리보기로 서비스합니다. 기본 반복은 INP 3회(조건당 로드), 프로파일 2회이며 `--loads=`·`--profile-loads=`·`--rows=7,100`·`--only=inp`로 바꿀 수 있습니다. 보고서의 INP는 `npm run measure:state -- --loads=5`로 잰 값입니다. 출력은 `test-results/state-subscription.json`입니다. [측정 코드](../../../scripts/measure-state-subscription.mjs) · [Playwright 검증](../../../tests/state-subscription.spec.ts) · [측정 원본](evidence/state-subscription-benchmark.json)
 
 ## 한계
 
