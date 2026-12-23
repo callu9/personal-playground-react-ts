@@ -1,12 +1,3 @@
-.codeDisclosure { min-width: 0; margin-top: 12px; }
-
-.codeDisclosure summary {
-  width: fit-content;
-  cursor: pointer;
-  color: var(--experiment-ink);
-  font-weight: 680;
-}
-
 .candidateCode { min-width: 0; padding-top: 12px; border-top: 1px solid var(--experiment-line); }
 
 .candidateCode h3 {
@@ -20,31 +11,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px 24px;
   margin-top: 12px;
-}
-
-.sourceExcerpt { margin: 14px 0 0; }
-
-.sourceExcerpt figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 10px;
-  margin-bottom: 5px;
-  color: var(--experiment-muted);
-  font-size: var(--experiment-text-sm);
-  font-weight: 650;
-}
-
-.sourceExcerpt figcaption a { overflow-wrap: anywhere; }
-
-.sourceExcerpt pre {
-  margin: 0;
-  padding: 10px 12px;
-  border-radius: var(--experiment-radius);
-  background: var(--experiment-tint);
-  font-size: var(--experiment-text-sm);
-  line-height: 1.5;
-  white-space: pre-wrap;
 }
 
 @media (max-width: 760px) {
