@@ -26,6 +26,14 @@ export const experimentNames = {
 
 export type Experiment = keyof typeof experimentNames
 
+// The start screen (index.html) labels each card with the same group title, and the experiment list follows this order.
+export const experimentGroups: readonly { title: string; experiments: readonly Experiment[] }[] = [
+  { title: '스타일과 디자인시스템', experiments: ['brand-theme', 'design-system-packages'] },
+  { title: '로딩과 렌더링 성능', experiments: ['chart-loading', 'jonbeo-msw', 'state-subscription'] },
+  { title: '서버 데이터 갱신', experiments: ['dashboard-refresh', 'job-status'] },
+  { title: '프레임워크', experiments: ['framework-tickets'] },
+]
+
 export function documentsFor(experiment: Experiment) {
   const directory = `docs/experiments/${experiment}`
   return {

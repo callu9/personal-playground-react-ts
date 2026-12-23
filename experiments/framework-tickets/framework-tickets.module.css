@@ -1,6 +1,6 @@
-.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; padding: 1rem; margin-bottom: 1rem; border: 1px solid #d3e1dc; border-radius: .8rem; background: #fff; }
-.controls label { display: grid; flex: 1 1 12rem; gap: .35rem; color: #334d46; font-weight: 700; }
-.controls select { width: 100%; min-height: 2.75rem; padding: .4rem .65rem; border: 1px solid #90afa4; border-radius: .45rem; background: #fff; color: #182926; font: inherit; }
-.note { color: #415b55; }
-.note a { color: #1a5f51; text-underline-offset: .17em; }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; padding: 1rem; margin-bottom: 1rem; border: 1px solid var(--experiment-line); border-radius: var(--experiment-radius-lg); background: var(--experiment-surface); }
+.controls label { display: grid; flex: 1 1 12rem; gap: .35rem; color: var(--experiment-ink); font-weight: 700; }
+.controls select { width: 100%; min-height: 2.75rem; padding: .4rem .65rem; border: 1px solid var(--experiment-line-strong); border-radius: var(--experiment-radius); background: var(--experiment-surface); color: var(--experiment-ink); font: inherit; }
+.note { color: var(--experiment-muted); }
+.note a { color: var(--experiment-link); text-underline-offset: .17em; }
 .habitTable td { min-width: 14rem; vertical-align: top; }

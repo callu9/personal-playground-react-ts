@@ -1,6 +1,6 @@
 import { memo, useEffect, useLayoutEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ExperimentBars, ExperimentCriteria, ExperimentOptions, ExperimentPage, ExperimentWorkbench } from '../shared/ExperimentPage'
+import { ExperimentBars, ExperimentCharts, ExperimentCriteria, ExperimentOptions, ExperimentPage, ExperimentWorkbench } from '../shared/ExperimentPage'
 import { reportSection } from '../shared/experiment-documents'
 import { labPath, portfolioPath, responseDelayMs, workerScope, type Holding, type Portfolio, type RequestPath, type Variant } from './contract'
 import { mark, metrics } from './metrics'
@@ -140,25 +140,28 @@ const steps = [
 
 const results = (
   <>
-    <ExperimentBars
-      title="Playground: 첫 방문에 정렬 버튼이 준비된 시각"
-      unit="ms"
-      items={paths.flatMap((path) => (['gated', 'shell'] as const).map((rendering) => ({
-        label: `${labels[path]} · ${renderingLabels[rendering]}`,
-        value: coldResults[path].button[rendering === 'gated' ? 0 : 1],
-        current: path === mode && rendering === variant,
-      })))}
-      note={<>프로덕션 빌드, CPU 4배 감속에서 조건마다 7회 잰 중앙값입니다. <a href={reportSection('jonbeo-msw', 'chrome-측정')}>Playground 전체 측정표</a></>}
-    />
-    <ExperimentBars
-      title="원본 Jonbeo: 제목이 DOM에 처음 나타난 시각"
-      unit="ms"
-      items={[
-        { label: '변경 전 (워커 대기)', value: originalResults.titleMs[0] },
-        { label: '변경 후 (대기 제거)', value: originalResults.titleMs[1] },
-      ]}
-      note={<>Playground와 따로, 원본 Next.js 개발 서버에서 커밋마다 7회 잰 중앙값입니다. <a href={reportSection('jonbeo-msw', 'jonbeo-원본-클론-재측정')}>원본 전체 측정표</a></>}
-    />
+    <ExperimentCharts>
+      <ExperimentBars
+        title="Playground: 첫 방문에 정렬 버튼이 준비된 시각"
+        unit="ms"
+        items={paths.flatMap((path) => (['gated', 'shell'] as const).map((rendering) => ({
+          label: `${labels[path]} · ${renderingLabels[rendering]}`,
+          value: coldResults[path].button[rendering === 'gated' ? 0 : 1],
+          current: path === mode && rendering === variant,
+        })))}
+        note={<>프로덕션 빌드, CPU 4배 감속에서 조건마다 7회 잰 중앙값입니다. <a href={reportSection('jonbeo-msw', 'chrome-측정')}>Playground 전체 측정표</a></>}
+      />
+      <ExperimentBars
+        best
+        title="원본 Jonbeo: 제목이 DOM에 처음 나타난 시각"
+        unit="ms"
+        items={[
+          { label: '변경 전 (워커 대기)', value: originalResults.titleMs[0] },
+          { label: '변경 후 (대기 제거)', value: originalResults.titleMs[1] },
+        ]}
+        note={<>Playground와 따로, 원본 Next.js 개발 서버에서 커밋마다 7회 잰 중앙값입니다. <a href={reportSection('jonbeo-msw', 'jonbeo-원본-클론-재측정')}>원본 전체 측정표</a></>}
+      />
+    </ExperimentCharts>
     <p className={styles.note}>
       클릭 반응은 INP(클릭 뒤 화면이 반응하기까지의 시간)로 쟀습니다.
       Playground의 {labels.mock} 첫 방문은 두 방식 모두 {coldResults.mock.inp[1]} ms였습니다.

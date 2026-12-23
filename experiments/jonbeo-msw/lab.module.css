@@ -2,10 +2,10 @@
 .originalAnalysis article {
   padding: clamp(.85rem, 2.4vw, 1.2rem);
   border: 1px solid var(--experiment-line);
-  border-radius: .7rem;
-  background: #fff;
+  border-radius: var(--experiment-radius-lg);
+  background: var(--experiment-surface);
 }
-.originalAnalysis h3 { margin: 0; font-size: 1.05rem; }
+.originalAnalysis h3 { margin: 0; font-size: var(--experiment-text-lg); }
 .originalAnalysis p { max-width: 86ch; margin: .4rem 0 0; color: var(--experiment-muted); }
 .originalAnalysis pre {
   width: fit-content;
@@ -13,7 +13,7 @@
   overflow-x: auto;
   margin: .55rem 0;
   padding: .35rem .65rem;
-  border-radius: .4rem;
+  border-radius: var(--experiment-radius);
   background: var(--experiment-tint);
 }
 .sourceLinks { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin-top: 0.65rem; }
@@ -26,42 +26,42 @@
   gap: .75rem;
   padding: .9rem;
   border: 1px solid var(--experiment-line);
-  border-radius: .65rem;
-  background: #fff;
+  border-radius: var(--experiment-radius-lg);
+  background: var(--experiment-surface);
 }
 .controls label { display: grid; gap: .3rem; font-weight: 650; }
 .controls :is(button, select), .panelHeader button {
   min-height: 2.75rem;
-  border: 1px solid #90afa4;
-  border-radius: .45rem;
-  background: #fff;
+  border: 1px solid var(--experiment-line-strong);
+  border-radius: var(--experiment-radius);
+  background: var(--experiment-surface);
   color: inherit;
   font: inherit;
   padding: .4rem .7rem;
 }
 .controls button, .panelHeader button { cursor: pointer; font-weight: 650; }
-.controls button, .panelHeader button[aria-pressed="true"] { border-color: #185a4c; background: #185a4c; color: #fff; }
-.controls button:hover { background: #104337; }
+.controls button, .panelHeader button[aria-pressed="true"] { border-color: var(--experiment-button); background: var(--experiment-button); color: #fff; }
+.controls button:hover { background: var(--experiment-button-hover); }
 .panelHeader button[aria-pressed="false"]:hover { background: var(--experiment-tint); }
 .note { color: var(--experiment-muted); max-width: 80ch; }
-.condition { color: var(--experiment-muted); margin: .75rem 0 1rem; font-size: .9rem; }
+.condition { color: var(--experiment-muted); margin: .75rem 0 1rem; font-size: var(--experiment-text-sm); }
 .condition span { color: var(--experiment-ink); }
-.panel { border: 1px solid var(--experiment-line); border-radius: .65rem; background: #fff; overflow: hidden; }
+.panel { border: 1px solid var(--experiment-line); border-radius: var(--experiment-radius-lg); background: var(--experiment-surface); overflow: hidden; }
 .panelHeader { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: .95rem 1rem; }
-.panelHeader h3 { margin: 0; font-size: 1.25rem; }
+.panelHeader h3 { margin: 0; font-size: var(--experiment-text-xl); }
 .panelHeader p { color: var(--experiment-muted); margin: 0; }
 .portfolioGrid { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--experiment-line); }
 
-.chart { min-width: 0; margin: 0; padding: .95rem 1rem 1.15rem; background: #f7faf8; }
-.chartCaption h4 { margin: 0; font-size: .95rem; color: var(--experiment-muted); }
-.chartCaption strong { display: block; font-size: 1.5rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
-.chartCaption p { margin: .25rem 0 0; font-size: .8rem; color: var(--experiment-muted); }
+.chart { min-width: 0; margin: 0; padding: .95rem 1rem 1.15rem; background: var(--experiment-tint); }
+.chartCaption h4 { margin: 0; font-size: var(--experiment-text-sm); color: var(--experiment-muted); }
+.chartCaption strong { display: block; font-size: var(--experiment-text-xl); line-height: 1.25; font-variant-numeric: tabular-nums; }
+.chartCaption p { margin: .25rem 0 0; font-size: var(--experiment-text-sm); color: var(--experiment-muted); }
 .chartList { display: grid; gap: .65rem; list-style: none; margin: .9rem 0 0; padding: 0; }
 .chartList li { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) 5.4rem; align-items: center; gap: .35rem; }
-.chartCode { font-size: .82rem; font-weight: 720; }
-.chartTrack { display: block; height: .55rem; border-radius: 1rem; background: #deebe4; overflow: hidden; }
-.chartTrack > span { display: block; height: 100%; border-radius: inherit; background: #21805e; }
-.chartValue { font-size: .82rem; text-align: right; font-variant-numeric: tabular-nums; }
+.chartCode { font-size: var(--experiment-text-sm); font-weight: 720; }
+.chartTrack { display: block; height: .55rem; border-radius: 1rem; background: var(--experiment-tint); overflow: hidden; }
+.chartTrack > span { display: block; height: 100%; border-radius: inherit; background: var(--experiment-muted); }
+.chartValue { font-size: var(--experiment-text-sm); text-align: right; font-variant-numeric: tabular-nums; }
 
 .tableScroll { overflow-x: auto; }
 .tableScroll:focus-visible { outline-offset: -2px; }
@@ -81,5 +81,5 @@
 }
 
 @media (max-width: 900px) {
-  .panel :is(th, td) { padding-inline: .5rem; font-size: .875rem; }
+  .panel :is(th, td) { padding-inline: .5rem; font-size: var(--experiment-text-sm); }
 }

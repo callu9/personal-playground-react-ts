@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ExperimentPage, ExperimentWorkbench } from '../shared/ExperimentPage'
+import { ExperimentPage, ExperimentWorkbench, useFlash } from '../shared/ExperimentPage'
 import { approachLabels, countedComponents, experimentPath, placementLabels, rowCounts } from './contract'
 import { StateCriteria, stateLimits, StateOptions, StateResults } from './Results'
 import { renders, settings, StockScreen } from './screen'
@@ -15,8 +15,9 @@ function setSetting(name: string, value: string) {
 
 function RenderCounts() {
   const [counts, setCounts] = useState<typeof renders | null>(null)
+  const flash = useFlash<HTMLDivElement>()
   return (
-    <div className={styles.counter}>
+    <div ref={flash} className={styles.counter}>
       <button type="button" onClick={() => setCounts({ ...renders })}>렌더 횟수 보기</button>
       <button type="button" onClick={() => { for (const name of countedComponents) renders[name] = 0; setCounts({ ...renders }) }}>횟수 초기화</button>
       {counts && <dl data-testid="render-counts">{countedComponents.map((name) => <div key={name}><dt>{name}</dt><dd data-testid={`count-${name}`}>{counts[name]}</dd></div>)}</dl>}

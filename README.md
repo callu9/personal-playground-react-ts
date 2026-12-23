@@ -13,7 +13,7 @@
 | 경로 | 역할 |
 |---|---|
 | [`experiments/<실험명>/`](experiments/) | 실험별 화면, 스타일 진입점과 비교 구현 |
-| [`experiments/shared/`](experiments/shared/) | 화면 골격, 실험 이동, 문서 링크 |
+| [`experiments/shared/`](experiments/shared/) | 화면 골격, 색·글자 값, 실험 이동, 문서 링크 |
 | [`experiments/<실험명>/packages\|apps/`](experiments/design-system-packages/) | 실험 안의 npm workspace 패키지와 consumer 앱(패키지를 설치해 쓰는 앱). 루트 `workspaces`에 등록합니다 |
 | [`frameworks/<프레임워크>/`](frameworks/) | React가 아닌 비교 후보의 npm workspace. 자체 빌드 설정과 `experiments/<실험명>/` 코드를 둡니다 |
 | [`docs/experiments/<실험명>/`](docs/experiments/) | `README.md`에 비교 설계와 재현 절차, `results.md`에 판단과 측정값, `evidence/`에 측정 원본 |

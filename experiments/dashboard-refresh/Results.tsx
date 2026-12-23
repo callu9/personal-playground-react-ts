@@ -1,5 +1,5 @@
 import { summary, targetWindowMs } from '../../docs/experiments/dashboard-refresh/evidence/dashboard-refresh-benchmark.json'
-import { ExperimentBars, ExperimentCriteria, ExperimentOptions } from '../shared/ExperimentPage'
+import { ExperimentBars, ExperimentCharts, ExperimentCriteria, ExperimentOptions } from '../shared/ExperimentPage'
 import { reportSection } from '../shared/experiment-documents'
 import { scenarioLabels, type Method, type PollInterval, type Scenario } from './contract'
 import { normalDelayMs, outageEndMs, outageStartMs, slowDelayMs } from './fixture'
@@ -50,9 +50,11 @@ export function RefreshResults({ scenario, method, interval }: { scenario: Scena
   return (
     <>
       <h3 className={styles.scenario}>{scenarioLabels[scenario]}</h3>
-      <ExperimentBars title="집중 갱신 반영 p95: 서버의 새 값이 화면에 나타나기까지" unit="ms" items={bars('burstP95')} />
-      <ExperimentBars title="요청 수: 탭 하나가 1분에 보낸 요청" unit="건" items={bars('requests')} />
-      <ExperimentBars title="뒤처진 시간: 화면이 서버 최신 값보다 오래된 시간의 비율" unit="%" items={bars('behindPct')} />
+      <ExperimentCharts>
+        <ExperimentBars best title="집중 갱신 반영 p95: 서버의 새 값이 화면에 나타나기까지" unit="ms" items={bars('burstP95')} />
+        <ExperimentBars best title="요청 수: 탭 하나가 1분에 보낸 요청" unit="건" items={bars('requests')} />
+        <ExperimentBars best title="뒤처진 시간: 화면이 서버 최신 값보다 오래된 시간의 비율" unit="%" items={bars('behindPct')} />
+      </ExperimentCharts>
       <p className={styles.note}>로컬 Chrome에서 후보마다 {rows[0].repeats}회, {targetWindowMs / 1_000}초씩 잰 값이며 전체 표는 <a href={reportSection('dashboard-refresh', '측정-결과')}>결과 보고서의 측정 결과</a>에 있습니다.</p>
     </>
   )

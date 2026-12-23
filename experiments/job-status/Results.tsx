@@ -1,6 +1,6 @@
 import { aggregate } from '../../docs/experiments/job-status/evidence/job-status-benchmark.json'
 import { reportSection } from '../shared/experiment-documents'
-import { ExperimentBars, ExperimentCriteria, ExperimentOptions } from '../shared/ExperimentPage'
+import { ExperimentBars, ExperimentCharts, ExperimentCriteria, ExperimentOptions } from '../shared/ExperimentPage'
 import {
   cancelSettleMs, requestLimit,
   type Connection, type Method, type PollInterval, type RetryPolicy, type Scenario,
@@ -87,12 +87,14 @@ export function Results({ method, interval, retryPolicy }: { method: Method; int
   const selectedFive = method === 'fixed' && retryPolicy === 'ignore' ? `${selected}-ignore` : selected
   return (
     <>
-      <ExperimentBars title="취소 버튼을 누른 뒤 Cancelled가 보이기까지" unit="ms" items={cancelRows.map((row) => ({
-        label: candidateLabels[row.candidate], value: row.clickerCancelledMs.median, current: row.candidate === selected,
-      }))} />
-      <ExperimentBars title={`다섯 탭이 ${requestLimit.windowMs / 1_000}초당 ${requestLimit.requests}건 한도를 함께 쓸 때 작업 하나의 429 응답`} unit="건" items={fiveTabs.map((row) => ({
-        label: candidateLabels[row.candidate], value: row.rejectedPerRun, current: row.candidate === selectedFive,
-      }))} />
+      <ExperimentCharts>
+        <ExperimentBars best title="취소 버튼을 누른 뒤 Cancelled가 보이기까지" unit="ms" items={cancelRows.map((row) => ({
+          label: candidateLabels[row.candidate], value: row.clickerCancelledMs.median, current: row.candidate === selected,
+        }))} />
+        <ExperimentBars best title={`다섯 탭이 ${requestLimit.windowMs / 1_000}초당 ${requestLimit.requests}건 한도를 함께 쓸 때 작업 하나의 429 응답`} unit="건" items={fiveTabs.map((row) => ({
+          label: candidateLabels[row.candidate], value: row.rejectedPerRun, current: row.candidate === selectedFive,
+        }))} />
+      </ExperimentCharts>
       <p className={styles.note}>로컬 모의 서버에서 취소 시간은 5회의 중앙값, 429 응답은 2회의 평균이며, 전체 표는 <a href={reportSection('job-status', '측정-결과')}>결과 보고서의 측정 결과</a>에 있습니다.</p>
     </>
   )

@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import outline from '../../docs/experiments/brand-theme/evidence/macos-brand-outline-benchmark.json'
 import runtime from '../../docs/experiments/brand-theme/evidence/macos-theme-benchmark.json'
-import { ExperimentBars, ExperimentCriteria, ExperimentFrame, ExperimentOptions, ExperimentPage } from '../shared/ExperimentPage'
+import { ExperimentBars, ExperimentCharts, ExperimentCriteria, ExperimentFrame, ExperimentOptions, ExperimentPage } from '../shared/ExperimentPage'
 import { reportSection, repositoryPath } from '../shared/experiment-documents'
 import styles from './overview.module.css'
 
@@ -188,9 +188,11 @@ return <section {...props} style={themeVariables(theme.tokens)}>
       }}
       results={
         <>
-          <ExperimentBars title="새 브랜드를 처음 적용할 때 늘어난 CSS 규칙" unit="개" items={bars(addedRules)} note="CSS 변수 방식은 첫 브랜드에서 만든 규칙을 다시 씁니다." />
-          <ExperimentBars title="모달 테두리 토큰을 추가할 때 후보별로 고친 곳" unit="곳" items={bars(editSites)} note="Tailwind와 shadcn/ui의 두 곳은 같은 파일이라, 두 후보를 함께 써도 고칠 곳은 두 곳입니다. 모든 후보가 쓰는 공통 토큰 정의는 뺐습니다." />
-          <ExperimentBars title="초기 JS+CSS gzip 크기" unit="B" items={bars(gzipBytes)} note="styled-components는 CSS 변수로 바꿔도 런타임 라이브러리가 번들에 남습니다." />
+          <ExperimentCharts>
+            <ExperimentBars plain title="새 브랜드를 처음 적용할 때 늘어난 CSS 규칙" unit="개" items={bars(addedRules)} note="CSS 변수 방식은 첫 브랜드에서 만든 규칙을 다시 씁니다." />
+            <ExperimentBars plain title="모달 테두리 토큰을 추가할 때 후보별로 고친 곳" unit="곳" items={bars(editSites)} note="Tailwind와 shadcn/ui의 두 곳은 같은 파일이라, 두 후보를 함께 써도 고칠 곳은 두 곳입니다. 모든 후보가 쓰는 공통 토큰 정의는 뺐습니다." />
+            <ExperimentBars best title="초기 JS+CSS gzip 크기" unit="B" items={bars(gzipBytes)} note="styled-components는 CSS 변수로 바꿔도 런타임 라이브러리가 번들에 남습니다." />
+          </ExperimentCharts>
           <p>2026-11-26 macOS(Apple M2)의 Chrome에서 다섯 후보를 같은 조건으로 잰 값이며, 전체 표는 <a href={reportSection('brand-theme', 'css-변수를-쓰는-styled-components-후보-macos-재측정')}>결과 보고서의 macOS 재측정</a>에 있습니다.</p>
         </>
       }

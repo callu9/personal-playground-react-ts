@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { classes, ThemeProvider } from '../brand-theme/css-modules/theme'
 import { Dashboard as OperationsDashboard } from '../brand-theme/shared/dashboard'
-import { ExperimentPage, ExperimentWorkbench } from '../shared/ExperimentPage'
+import { ExperimentPage, ExperimentWorkbench, useFlash } from '../shared/ExperimentPage'
 import {
   apiPath, dashboardPath, feedPath, methodLabels, pollingIntervals, scenarioLabels,
   type Connection, type Feed, type Method, type PollInterval, type Scenario, type Snapshot,
@@ -35,6 +35,7 @@ function feedUrl(id: string, method: Method, interval: PollInterval, scenario: S
 function Monitor({ id, method, interval }: { id: string; method: Method; interval: PollInterval }) {
   const [connection, setConnection] = useState<Connection>('Connecting')
   const [latest, setLatest] = useState<Snapshot | null>(null)
+  const flash = useFlash<HTMLDivElement>()
   const lastVersion = useRef(-1)
 
   useEffect(() => {
@@ -74,7 +75,7 @@ function Monitor({ id, method, interval }: { id: string; method: Method; interva
 
   return (
     <section aria-label="실시간 대시보드">
-      <div className={styles.connectionStrip}>
+      <div ref={flash} className={styles.connectionStrip}>
         <span className={styles.connection} data-testid="connection" role="status">{connectionLabels[connection]}</span>
       </div>
       {latest ? <div lang="en"><OperationsDashboard c={classes} Scope={ThemeProvider} data={latest.data} live={latest} /></div> :

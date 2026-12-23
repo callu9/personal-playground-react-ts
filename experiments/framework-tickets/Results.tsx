@@ -1,5 +1,5 @@
 import { aggregate, bundles, protocol } from '../../docs/experiments/framework-tickets/evidence/framework-tickets-benchmark.json'
-import { ExperimentBars, ExperimentCriteria, ExperimentOptions, ExperimentTable } from '../shared/ExperimentPage'
+import { ExperimentBars, ExperimentCharts, ExperimentCriteria, ExperimentOptions, ExperimentTable } from '../shared/ExperimentPage'
 import { reportSection } from '../shared/experiment-documents'
 import { frameworkLabels, frameworks, type Framework } from './shared/contract'
 import styles from './framework-tickets.module.css'
@@ -45,8 +45,10 @@ export function FrameworkResults({ selected }: { selected: Framework }) {
   const bars = (value: (framework: Framework) => number) => frameworks.map((id) => ({ label: frameworkLabels[id], value: value(id), current: id === selected }))
   return (
     <>
-      <ExperimentBars title="JS 번들 크기(gzip): 고른 라이브러리 포함" unit="kB" items={bars((id) => Math.round(bundles[id].js.gzip / 100) / 10)} />
-      <ExperimentBars title="페이지 크기 1,000에서 가장 느린 입력 반응(Event Timing duration)" unit="ms" items={bars(slowest)} note="React는 밀도 전환, Vue와 Angular는 티켓 열기가 가장 느렸습니다. 목록이 느리면 프레임워크보다 한 번에 그리는 행 수를 먼저 줄입니다." />
+      <ExperimentCharts>
+        <ExperimentBars best title="JS 번들 크기(gzip): 고른 라이브러리 포함" unit="kB" items={bars((id) => Math.round(bundles[id].js.gzip / 100) / 10)} />
+        <ExperimentBars title="페이지 크기 1,000에서 가장 느린 입력 반응(Event Timing duration)" unit="ms" items={bars(slowest)} note="React는 밀도 전환, Vue와 Angular는 티켓 열기가 가장 느렸습니다. 목록이 느리면 프레임워크보다 한 번에 그리는 행 수를 먼저 줄입니다." />
+      </ExperimentCharts>
       <div className={styles.habitTable}>
         <ExperimentTable label="에러 없이 잘못 동작하는 React 습관">
           <thead><tr><th scope="col">옮긴 습관</th><th scope="col">무엇이 잘못되나</th><th scope="col">고친 방법</th></tr></thead>
