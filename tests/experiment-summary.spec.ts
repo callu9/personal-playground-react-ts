@@ -66,3 +66,14 @@ test('the top bar links to the neighbouring experiments and stops at both ends',
   await page.goto(`/experiments/${order.at(-1)}/`)
   await expect(neighbours).toContainText([siteName, `이전: ${experimentNames[order.at(-2)!]}`])
 })
+
+test('at the page end the strip marks the section the reader jumped to', async ({ page }) => {
+  // On a tall screen the last two sections both show and neither reaches the top.
+  await page.setViewportSize({ width: 1920, height: 1080 })
+  await page.goto('/experiments/chart-loading/')
+  const strip = page.getByRole('navigation', { name: '이 페이지에서' })
+  for (const section of ['한계와 문서', '선택 기준', '한계와 문서', '결과']) {
+    await strip.getByRole('link', { name: section, exact: true }).click()
+    await expect(strip.getByRole('link', { name: section, exact: true })).toHaveAttribute('aria-current', 'true')
+  }
+})

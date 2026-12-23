@@ -133,14 +133,21 @@ function useReadingSection() {
   useEffect(() => {
     const ids = Object.keys(sections) as Section[]
     const showing = new Set<Element>()
-    // The section being read is the first one showing below the sticky strip. The last one cannot reach the top, so it counts once the page end shows.
+    const isShowing = (id: Section) => showing.has(document.getElementById(id)!)
+    // The section being read is the first one showing below the sticky strip. At the page end the last sections
+    // cannot reach the top, so the one the reader jumped to counts, or else the last one.
+    const update = () => setReading(showing.has(pageEnd.current!)
+      ? ids.find((id) => `#${id}` === location.hash && isShowing(id)) ?? ids.at(-1)
+      : ids.find(isShowing))
     const observer = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) showing[isIntersecting ? 'add' : 'delete'](target)
-      setReading(showing.has(pageEnd.current!) ? ids.at(-1) : ids.find((id) => showing.has(document.getElementById(id)!)))
+      update()
     }, { rootMargin: '-64px 0px 0px' })
     for (const id of ids) observer.observe(document.getElementById(id)!)
     observer.observe(pageEnd.current!)
-    return () => observer.disconnect()
+    // A jump between two sections that both show at the page end moves nothing the observer sees.
+    addEventListener('hashchange', update)
+    return () => { observer.disconnect(); removeEventListener('hashchange', update) }
   }, [])
   return [reading, pageEnd] as const
 }

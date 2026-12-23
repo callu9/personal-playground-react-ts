@@ -15,7 +15,7 @@
 .page a:where(:not([data-brand] a)) { color: var(--experiment-link); text-underline-offset: .18em; }
 .page :focus-visible { outline: 2px solid var(--experiment-accent); outline-offset: 3px; }
 /* Keyboard focus scrolls clear of the sticky strip. */
-.page :is(a, button, select, input, textarea, summary) { scroll-margin-top: 4rem; }
+.page :is(a, button, select, input, textarea, summary, [tabindex]) { scroll-margin-top: 4rem; }
 .experiments, .content { width: min(100% - 2rem, 68rem); margin-inline: auto; }
 
 /* Top bar: the way home and the neighbouring experiments. The full list is at the foot of the page. */
@@ -163,7 +163,7 @@
 /* On a wide, tall screen the steps stay in view while the reader works through a long Playground. */
 @media (min-width: 60rem) and (min-height: 44rem) {
   /* ...and clear of the steps while they stick above the Playground. */
-  .page .workbench :is(a, button, select, input, textarea, summary) { scroll-margin-top: 10.5rem; }
+  .page .workbench :is(a, button, select, input, textarea, summary, [tabindex]) { scroll-margin-top: 10.5rem; }
   .steps {
     position: sticky;
     top: 3.25rem;
@@ -265,5 +265,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .page *, .page *::before { transition-duration: 0s !important; animation-duration: 0s !important; }
-  .sections a:active, .experiments a:active, .experiments li a:hover > span, .workbench button:active:not(:disabled) { transform: none; }
+  .sections a:active, .experiments a:active, .experiments li a[rel]:hover > span, .workbench button:active:not(:disabled) { transform: none; }
 }

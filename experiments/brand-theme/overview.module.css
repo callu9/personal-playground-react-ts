@@ -10,7 +10,7 @@
 .codeDisclosure summary {
   width: fit-content;
   cursor: pointer;
-  color: var(--experiment-link);
+  color: var(--experiment-ink);
   font-weight: 680;
 }
 
