@@ -41,7 +41,14 @@ export function ExperimentPage({ experiment, summary, situation, sourceAnalysis,
     // A direct fragment can be resolved only after React has mounted its target.
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView()
   }, [name])
-  const reading = useReadingSection()
+  const [reading, pageEnd] = useReadingSection()
+  const sectionList = useRef<HTMLUListElement>(null)
+  useEffect(() => {
+    const list = sectionList.current!
+    const current = list.querySelector<HTMLElement>('[aria-current]')
+    // On a phone the strip scrolls sideways; this moves only the strip, where scrollIntoView would also interrupt the page's scroll.
+    if (current) list.scrollTo({ left: current.offsetLeft - list.offsetLeft - (list.clientWidth - current.offsetWidth) / 2 })
+  }, [reading])
 
   return (
     <div className={styles.page} lang="ko">
@@ -66,7 +73,7 @@ export function ExperimentPage({ experiment, summary, situation, sourceAnalysis,
           </section>
         </header>
         <nav className={styles.sections} aria-label="이 페이지에서">
-          <ul>
+          <ul ref={sectionList}>
             {Object.entries(sections).map(([id, label]) => <li key={id}><a href={`#${id}`} aria-current={id === reading || undefined}>{label}</a></li>)}
           </ul>
         </nav>
@@ -114,6 +121,7 @@ export function ExperimentPage({ experiment, summary, situation, sourceAnalysis,
           ))}
         </ul>
       </nav>
+      <div ref={pageEnd} className={styles.pageEnd} />
     </div>
   )
 }
@@ -121,16 +129,20 @@ export function ExperimentPage({ experiment, summary, situation, sourceAnalysis,
 /** The section the reader is in, for the sticky section links. */
 function useReadingSection() {
   const [reading, setReading] = useState<Section>()
+  const pageEnd = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    // A section counts as being read while it crosses a line a third of the way down the screen.
+    const ids = Object.keys(sections) as Section[]
+    const showing = new Set<Element>()
+    // The section being read is the first one showing below the sticky strip. The last one cannot reach the top, so it counts once the page end shows.
     const observer = new IntersectionObserver((entries) => {
-      const entered = entries.find((entry) => entry.isIntersecting)
-      if (entered) setReading(entered.target.id as Section)
-    }, { rootMargin: '-33% 0px -66% 0px' })
-    for (const id of Object.keys(sections)) observer.observe(document.getElementById(id)!)
+      for (const { target, isIntersecting } of entries) showing[isIntersecting ? 'add' : 'delete'](target)
+      setReading(showing.has(pageEnd.current!) ? ids.at(-1) : ids.find((id) => showing.has(document.getElementById(id)!)))
+    }, { rootMargin: '-64px 0px 0px' })
+    for (const id of ids) observer.observe(document.getElementById(id)!)
+    observer.observe(pageEnd.current!)
     return () => observer.disconnect()
   }, [])
-  return reading
+  return [reading, pageEnd] as const
 }
 
 /** Briefly tints a value inside the returned ref's element when its text changes, so the reader sees what an action changed. */
@@ -142,7 +154,7 @@ export function useFlash<T extends HTMLElement>() {
       const changed = new Set(mutations.map(({ target }) => (target instanceof Element ? target : target.parentElement)))
       for (const element of changed) {
         // Only an element that holds text alone is a value; a container that gained children is not.
-        if (element?.childElementCount === 0) element.animate([{ backgroundColor: '#dbeafe' }, { backgroundColor: 'transparent' }], { duration: 700, easing: 'ease-out' })
+        if (element?.childElementCount === 0) element.animate([{ backgroundColor: 'var(--experiment-flash)' }, { backgroundColor: 'transparent' }], { duration: 700, easing: 'ease-out' })
       }
     })
     observer.observe(ref.current!, { subtree: true, childList: true, characterData: true })

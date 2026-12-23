@@ -59,7 +59,7 @@
 .chartList { display: grid; gap: .65rem; list-style: none; margin: .9rem 0 0; padding: 0; }
 .chartList li { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) 5.4rem; align-items: center; gap: .35rem; }
 .chartCode { font-size: var(--experiment-text-sm); font-weight: 720; }
-.chartTrack { display: block; height: .55rem; border-radius: 1rem; background: var(--experiment-tint); overflow: hidden; }
+.chartTrack { display: block; height: .55rem; border-radius: 1rem; background: var(--experiment-line); overflow: hidden; }
 .chartTrack > span { display: block; height: 100%; border-radius: inherit; background: var(--experiment-muted); }
 .chartValue { font-size: var(--experiment-text-sm); text-align: right; font-variant-numeric: tabular-nums; }
 

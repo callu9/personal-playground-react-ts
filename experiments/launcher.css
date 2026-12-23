@@ -26,7 +26,7 @@ a:focus-visible { outline: 2px solid var(--experiment-accent); outline-offset: 3
 nav a::after { content: '→'; position: absolute; inset: 1rem 1.2rem auto auto; color: var(--experiment-line-strong); transition: color var(--experiment-fast) var(--experiment-ease), transform var(--experiment-fast) var(--experiment-ease); }
 nav a:hover::after { color: var(--experiment-ink); transform: translateX(3px); }
 .group { color: var(--experiment-muted); font-size: var(--experiment-text-sm); font-weight: 600; }
-.card-title { padding-inline-end: 1.5rem; font-size: var(--experiment-text-xl); font-weight: 700; letter-spacing: -.015em; line-height: 1.3; }
+.card-title { margin: 0; padding-inline-end: 1.5rem; font-size: var(--experiment-text-xl); font-weight: 700; letter-spacing: -.015em; line-height: 1.3; }
 .problem { color: var(--experiment-muted); }
 /* The finding is what the card is for: it sits apart from the question, with its numbers in full ink. */
 .finding { margin-top: .4rem; padding-top: .7rem; border-top: 1px solid var(--experiment-line); color: var(--experiment-muted); font-size: var(--experiment-text-sm); }
@@ -38,8 +38,9 @@ nav a:hover::after { color: var(--experiment-ink); transform: translateX(3px); }
 @media (prefers-reduced-motion: no-preference) {
   h1, .intro, nav a { animation: rise .32s var(--experiment-ease) backwards; }
   .intro { animation-delay: .04s; }
-  nav a:nth-child(n) { animation-delay: calc(.06s + .03s * var(--order, 0)); }
+  nav a { animation-delay: calc(.06s + .03s * var(--order, 0)); }
 }
 @media (prefers-reduced-motion: reduce) {
   nav a, nav a::after { transition-duration: 0s; }
+  nav a:hover, nav a:hover::after { transform: none; }
 }

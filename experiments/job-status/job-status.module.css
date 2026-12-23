@@ -18,7 +18,6 @@
 .history h3 { margin: 0; font-size: var(--experiment-text-lg); }
 .history ol { list-style: none; margin: .8rem 0 0; padding: 0; }
 .history li { display: grid; grid-template-columns: 1fr 1fr .55fr auto; gap: .5rem; padding: .6rem .2rem; border-top: 1px solid var(--experiment-line); }
-.history li:first-child strong { color: var(--experiment-link); }
 .controlHelp { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: .6rem 1.25rem; }
 .controlHelp p { margin: 0 0 .55rem; font-size: var(--experiment-text-sm); word-break: keep-all; }
 .groupTitle { margin: 0; font-size: var(--experiment-text-lg); }

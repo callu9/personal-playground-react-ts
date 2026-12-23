@@ -14,6 +14,8 @@
 .page *, .page *::before, .page *::after { box-sizing: border-box; }
 .page a:where(:not([data-brand] a)) { color: var(--experiment-link); text-underline-offset: .18em; }
 .page :focus-visible { outline: 2px solid var(--experiment-accent); outline-offset: 3px; }
+/* Keyboard focus scrolls clear of the sticky strip. */
+.page :is(a, button, select, input, textarea, summary) { scroll-margin-top: 4rem; }
 .experiments, .content { width: min(100% - 2rem, 68rem); margin-inline: auto; }
 
 /* Top bar: the way home and the neighbouring experiments. The full list is at the foot of the page. */
@@ -160,6 +162,8 @@
 .steps :is(strong, code) { color: var(--experiment-ink); }
 /* On a wide, tall screen the steps stay in view while the reader works through a long Playground. */
 @media (min-width: 60rem) and (min-height: 44rem) {
+  /* ...and clear of the steps while they stick above the Playground. */
+  .page .workbench :is(a, button, select, input, textarea, summary) { scroll-margin-top: 10.5rem; }
   .steps {
     position: sticky;
     top: 3.25rem;
@@ -244,9 +248,12 @@
 .page .allExperiments li li a:hover { color: var(--experiment-link); text-decoration: underline; }
 .page .allExperiments li li a[aria-current] { color: var(--experiment-muted); font-weight: 700; }
 
+/* Marks the end of the page for the section strip. */
+.pageEnd { height: 1px; margin-top: -1px; }
+
 /* Keyframes live in this file because CSS Modules scope animation names to it. */
 @keyframes rise { from { opacity: 0; transform: translateY(.5rem); } }
-@keyframes flash { from { background-color: var(--experiment-accent-tint); } }
+@keyframes flash { from { background-color: var(--experiment-flash); } }
 @keyframes grow { from { transform: scaleX(0); } }
 @media (prefers-reduced-motion: no-preference) {
   .header > * { animation: rise .32s var(--experiment-ease) backwards; }
@@ -258,4 +265,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .page *, .page *::before { transition-duration: 0s !important; animation-duration: 0s !important; }
+  .sections a:active, .experiments a:active, .experiments li a:hover > span, .workbench button:active:not(:disabled) { transform: none; }
 }

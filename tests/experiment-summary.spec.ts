@@ -39,6 +39,12 @@ for (const [id, { issue, evidence }] of Object.entries(experiments)) {
     // The order every experiment screen follows.
     await expect(page.locator('main > section > h2')).toHaveText(['상황', '선택지', '직접 해보기', '결과', '선택 기준', '한계와 문서'])
     await expect(page.getByRole('region', { name: '직접 해보기' }).getByRole('listitem').first()).toBeVisible()
+    // The strip marks the section a reader jumped to, including the short first one and the last one.
+    const strip = page.getByRole('navigation', { name: '이 페이지에서' })
+    for (const section of ['한계와 문서', '결과', '상황']) {
+      await strip.getByRole('link', { name: section, exact: true }).click()
+      await expect(strip.getByRole('link', { name: section, exact: true })).toHaveAttribute('aria-current', 'true')
+    }
     await expect(page.getByRole('table', { name: '선택 기준' }).getByRole('columnheader')).toHaveText(['조건', '고를 것', '감수할 것'])
     const documents = page.getByRole('navigation', { name: '실험 문서' })
     await expect(documents.getByRole('link', { name: '실험 지침' })).toHaveAttribute('href', new RegExp(`/blob/.+/docs/experiments/${id}/README\\.md$`))
@@ -49,3 +55,14 @@ for (const [id, { issue, evidence }] of Object.entries(experiments)) {
     await expect(page).toHaveURL(/#verification$/)
   })
 }
+
+test('the top bar links to the neighbouring experiments and stops at both ends', async ({ page }) => {
+  const order = experimentGroups.flatMap(({ experiments }) => experiments)
+  const neighbours = page.getByRole('navigation', { name: '실험 이동' }).getByRole('link')
+  await page.goto(`/experiments/${order[0]}/`)
+  await expect(neighbours).toContainText([siteName, `다음: ${experimentNames[order[1]]}`])
+  await neighbours.last().click()
+  await expect(neighbours).toContainText([siteName, `이전: ${experimentNames[order[0]]}`, `다음: ${experimentNames[order[2]]}`])
+  await page.goto(`/experiments/${order.at(-1)}/`)
+  await expect(neighbours).toContainText([siteName, `이전: ${experimentNames[order.at(-2)!]}`])
+})
