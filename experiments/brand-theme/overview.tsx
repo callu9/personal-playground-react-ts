@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import outline from '../../docs/experiments/brand-theme/evidence/macos-brand-outline-benchmark.json'
 import runtime from '../../docs/experiments/brand-theme/evidence/macos-theme-benchmark.json'
-import { ExperimentComparison, ExperimentCriteria, ExperimentFrame, ExperimentOptions, ExperimentPage } from '../shared/ExperimentPage'
+import { CodeExcerpt, ExperimentCode, ExperimentComparison, ExperimentCriteria, ExperimentFrame, ExperimentOptions, ExperimentPage } from '../shared/ExperimentPage'
 import { reportSection, repositoryPath } from '../shared/experiment-documents'
 import styles from './overview.module.css'
 
@@ -53,14 +53,11 @@ function BrandOverview() {
       options={
         <>
           <ExperimentOptions items={candidates} />
-          <details className={styles.codeDisclosure}>
-            <summary>후보별 주입 코드</summary>
+          <ExperimentCode summary="후보별 주입 코드">
             <div className={styles.candidateGrid}>
             <article className={styles.candidateCode} aria-labelledby="modules-code">
               <h3 id="modules-code">CSS Modules + React Context</h3>
-              <figure className={styles.sourceExcerpt}>
-                <figcaption>Context와 영역 연결 <a href={repositoryPath('experiments/brand-theme/css-modules/theme.tsx#L8-L18')}>css-modules/theme.tsx</a></figcaption>
-                <pre><code>{`<ThemeContext.Provider value={theme}>
+              <CodeExcerpt label="Context와 영역 연결" href={repositoryPath('experiments/brand-theme/css-modules/theme.tsx#L8-L18')} file="css-modules/theme.tsx" code={`<ThemeContext.Provider value={theme}>
   <ThemeRegion className={className}
     aria-label="Operations theme" data-brand={theme.brandId}>
     {children}
@@ -72,32 +69,23 @@ const theme = useContext(ThemeContext)
 if (!theme) throw new Error('ThemeRegion needs a ThemeProvider')
 return <section {...props} style={themeVariables(theme.tokens)}>
   {children}
-</section>`}</code></pre>
-              </figure>
-              <figure className={styles.sourceExcerpt}>
-                <figcaption>상세 버튼이 변수를 읽는 CSS <a href="https://github.com/callu9/personal-playground-react-ts/blob/0a26ebe/experiments/brand-theme/css-modules/dashboard.module.css#L74-L75">dashboard.module.css</a></figcaption>
-                <pre><code>{`.action {
+</section>`} />
+              <CodeExcerpt label="상세 버튼이 변수를 읽는 CSS" href="https://github.com/callu9/personal-playground-react-ts/blob/0a26ebe/experiments/brand-theme/css-modules/dashboard.module.css#L74-L75" file="dashboard.module.css" code={`.action {
   /* … */
   background: var(--ds-color-accent);
   color: var(--ds-color-on-accent);
-}`}</code></pre>
-              </figure>
+}`} />
             </article>
 
             <article className={styles.candidateCode} aria-labelledby="styled-code">
               <h3 id="styled-code">styled-components</h3>
-              <figure className={styles.sourceExcerpt}>
-                <figcaption>토큰 객체 전달 <a href="https://github.com/callu9/personal-playground-react-ts/blob/0a26ebe/experiments/brand-theme/styled-components/main.tsx#L8-L12">styled-components/main.tsx</a></figcaption>
-                <pre><code>{`<ThemeProvider theme={theme.tokens}>
+              <CodeExcerpt label="토큰 객체 전달" href="https://github.com/callu9/personal-playground-react-ts/blob/0a26ebe/experiments/brand-theme/styled-components/main.tsx#L8-L12" file="styled-components/main.tsx" code={`<ThemeProvider theme={theme.tokens}>
   <Region className={className}
     aria-label="Operations theme" data-brand={theme.brandId}>
     {children}
   </Region>
-</ThemeProvider>`}</code></pre>
-              </figure>
-              <figure className={styles.sourceExcerpt}>
-                <figcaption>상세 버튼이 토큰을 읽는 스타일 함수 <a href="https://github.com/callu9/personal-playground-react-ts/blob/0a26ebe/experiments/brand-theme/styled-components/Region.ts#L82-L83">Region.ts</a></figcaption>
-                <pre><code>{`export const Region = styled.section\`
+</ThemeProvider>`} />
+              <CodeExcerpt label="상세 버튼이 토큰을 읽는 스타일 함수" href="https://github.com/callu9/personal-playground-react-ts/blob/0a26ebe/experiments/brand-theme/styled-components/Region.ts#L82-L83" file="Region.ts" code={`export const Region = styled.section\`
   /* … */
   .lab-action {
     /* … */
@@ -105,76 +93,51 @@ return <section {...props} style={themeVariables(theme.tokens)}>
     color: \${({ theme }) => theme.color.onAccent};
   }
   /* … */
-\``}</code></pre>
-              </figure>
+\``} />
             </article>
 
             <article className={styles.candidateCode} aria-labelledby="styled-variables-code">
               <h3 id="styled-variables-code">styled-components + CSS 변수</h3>
-              <figure className={styles.sourceExcerpt}>
-                <figcaption>변수 주입 <a href={repositoryPath('experiments/brand-theme/styled-css-variables/Region.ts#L9-L10')}>Region.ts</a></figcaption>
-                <pre><code>{`export const Region = styled.section
+              <CodeExcerpt label="변수 주입" href={repositoryPath('experiments/brand-theme/styled-css-variables/Region.ts#L9-L10')} file="Region.ts" code={`export const Region = styled.section
   .attrs(({ theme }) => ({ style: themeVariables(theme) }))\`
   /* … */
-\``}</code></pre>
-              </figure>
-              <figure className={styles.sourceExcerpt}>
-                <figcaption>상세 버튼이 변수를 읽는 스타일 <a href={repositoryPath('experiments/brand-theme/styled-css-variables/Region.ts#L82')}>Region.ts</a></figcaption>
-                <pre><code>{`.lab-action {
+\``} />
+              <CodeExcerpt label="상세 버튼이 변수를 읽는 스타일" href={repositoryPath('experiments/brand-theme/styled-css-variables/Region.ts#L82')} file="Region.ts" code={`.lab-action {
   /* … */
   background: var(--ds-color-accent);
   color: var(--ds-color-on-accent);
-}`}</code></pre>
-              </figure>
+}`} />
             </article>
 
             <article className={styles.candidateCode} aria-labelledby="tailwind-code">
               <h3 id="tailwind-code">Tailwind CSS</h3>
-              <figure className={styles.sourceExcerpt}>
-                <figcaption>영역에 CSS 변수 설정 <a href="https://github.com/callu9/personal-playground-react-ts/blob/0a26ebe/experiments/brand-theme/tailwind/Scope.tsx#L4-L6">tailwind/Scope.tsx</a></figcaption>
-                <pre><code>{`<section className={className}
+              <CodeExcerpt label="영역에 CSS 변수 설정" href="https://github.com/callu9/personal-playground-react-ts/blob/0a26ebe/experiments/brand-theme/tailwind/Scope.tsx#L4-L6" file="tailwind/Scope.tsx" code={`<section className={className}
   style={themeVariables(theme.tokens)}
   aria-label="Operations theme" data-brand={theme.brandId}>
   {children}
-</section>`}</code></pre>
-              </figure>
-              <figure className={styles.sourceExcerpt}>
-                <figcaption>강조색 별칭 <a href="https://github.com/callu9/personal-playground-react-ts/blob/0a26ebe/experiments/brand-theme/tailwind/tokens.css#L1-L14">tailwind/tokens.css</a></figcaption>
-                <pre><code>{`@theme inline {
+</section>`} />
+              <CodeExcerpt label="강조색 별칭" href="https://github.com/callu9/personal-playground-react-ts/blob/0a26ebe/experiments/brand-theme/tailwind/tokens.css#L1-L14" file="tailwind/tokens.css" code={`@theme inline {
   /* … */
   --color-brand: var(--ds-color-accent);
   --color-brand-soft: var(--ds-color-accent-soft);
   --color-brand-ink: var(--ds-color-accent-ink);
   --color-on-brand: var(--ds-color-on-accent);
-}`}</code></pre>
-              </figure>
-              <figure className={styles.sourceExcerpt}>
-                <figcaption>상세 버튼의 유틸리티 <a href="https://github.com/callu9/personal-playground-react-ts/blob/0a26ebe/experiments/brand-theme/tailwind/classes.ts#L37">tailwind/classes.ts</a></figcaption>
-                <pre><code>{`action: 'inline-grid size-[31px] place-items-center rounded-[7px] bg-brand p-0 text-on-brand hover:bg-brand-ink',`}</code></pre>
-              </figure>
+}`} />
+              <CodeExcerpt label="상세 버튼의 유틸리티" href="https://github.com/callu9/personal-playground-react-ts/blob/0a26ebe/experiments/brand-theme/tailwind/classes.ts#L37" file="tailwind/classes.ts" code={`action: 'inline-grid size-[31px] place-items-center rounded-[7px] bg-brand p-0 text-on-brand hover:bg-brand-ink',`} />
             </article>
 
             <article className={styles.candidateCode} aria-labelledby="shadcn-code">
               <h3 id="shadcn-code">shadcn/ui + Tailwind</h3>
-              <figure className={styles.sourceExcerpt}>
-                <figcaption>공통 대시보드에 Button 연결 <a href="https://github.com/callu9/personal-playground-react-ts/blob/0a26ebe/experiments/brand-theme/shadcn/main.tsx#L10-L17">shadcn/main.tsx</a></figcaption>
-                <pre><code>{`Button: (props) => <Button {...props} size="icon-sm" />,`}</code></pre>
-              </figure>
-              <figure className={styles.sourceExcerpt}>
-                <figcaption>컴포넌트가 쓰는 토큰 연결 <a href="https://github.com/callu9/personal-playground-react-ts/blob/0a26ebe/experiments/brand-theme/shadcn/theme.css#L6-L13">shadcn/theme.css</a></figcaption>
-                <pre><code>{`@theme inline {
+              <CodeExcerpt label="공통 대시보드에 Button 연결" href="https://github.com/callu9/personal-playground-react-ts/blob/0a26ebe/experiments/brand-theme/shadcn/main.tsx#L10-L17" file="shadcn/main.tsx" code={`Button: (props) => <Button {...props} size="icon-sm" />,`} />
+              <CodeExcerpt label="컴포넌트가 쓰는 토큰 연결" href="https://github.com/callu9/personal-playground-react-ts/blob/0a26ebe/experiments/brand-theme/shadcn/theme.css#L6-L13" file="shadcn/theme.css" code={`@theme inline {
   --color-primary: var(--ds-color-accent);
   --color-primary-foreground: var(--ds-color-on-accent);
   /* … */
-}`}</code></pre>
-              </figure>
-              <figure className={styles.sourceExcerpt}>
-                <figcaption>Button의 기본 변형 <a href="https://github.com/callu9/personal-playground-react-ts/blob/0a26ebe/experiments/brand-theme/shadcn/components/ui/button.tsx#L11">button.tsx</a></figcaption>
-                <pre><code>{`default: "bg-primary text-primary-foreground hover:bg-primary/90",`}</code></pre>
-              </figure>
+}`} />
+              <CodeExcerpt label="Button의 기본 변형" href="https://github.com/callu9/personal-playground-react-ts/blob/0a26ebe/experiments/brand-theme/shadcn/components/ui/button.tsx#L11" file="button.tsx" code={`default: "bg-primary text-primary-foreground hover:bg-primary/90",`} />
             </article>
             </div>
-          </details>
+          </ExperimentCode>
         </>
       }
       playground={{

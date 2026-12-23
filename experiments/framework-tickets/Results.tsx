@@ -1,7 +1,7 @@
 import { aggregate, bundles, protocol } from '../../docs/experiments/framework-tickets/evidence/framework-tickets-benchmark.json'
-import { ExperimentComparison, ExperimentCriteria, ExperimentOptions, ExperimentTable } from '../shared/ExperimentPage'
-import { reportSection } from '../shared/experiment-documents'
-import { frameworkLabels, frameworks, type Framework } from './shared/contract'
+import { CodeExcerpt, CodeGroup, ExperimentCode, ExperimentComparison, ExperimentCriteria, ExperimentOptions, ExperimentTable } from '../shared/ExperimentPage'
+import { reportSection, repositoryPath } from '../shared/experiment-documents'
+import { frameworkLabels, frameworks, variants, type Framework } from './shared/contract'
 import styles from './framework-tickets.module.css'
 
 export function ReactPatterns() {
@@ -15,6 +15,117 @@ export function ReactPatterns() {
   )
 }
 
+interface Excerpt { file: string; lines: string; code: string }
+// Keyed like the habit entries of `variants`: the habit first, then what the framework recommends. Both are in the same sources
+// and `conditions.variant` picks one, so `…` also stands for that condition. tests/code-excerpts.spec.ts compares each one with its source.
+const habitCode: Record<string, readonly [Excerpt, Excerpt]> = {
+  'store-destructure': [
+    { file: 'TicketList.vue', lines: 'L14', code: 'const { density } = … useUiStore()' },
+    { file: 'TicketList.vue', lines: 'L14', code: 'const { density } = … storeToRefs(useUiStore())' },
+  ],
+  'mutate-signal': [
+    {
+      file: 'tickets-store.ts',
+      lines: 'L18-L20',
+      code: `const list = this.list.value()
+Object.assign(list?.find((item) => item.id === ticket.id) ?? {}, optimistic)
+this.list.value.set(list)`,
+    },
+    { file: 'tickets-store.ts', lines: 'L22', code: 'this.list.value.update((list) => list && replaceTicket(list, optimistic))' },
+  ],
+  'double-subscribe': [
+    {
+      file: 'ticket-list.ts',
+      lines: 'L14-L29',
+      code: `function habitTotals(http: HttpClient) {
+  const tickets$ = http.get<Ticket[]>(ticketsUrl(conditions.rows))
+  return {
+    all: tickets$.pipe(map((tickets) => tickets.length)),
+    resolved: tickets$.pipe(map((tickets) => tickets.filter((ticket) => ticket.status === 'resolved').length)),
+  }
+}
+// …
+<p class="tickets-total">전체 {{ totals.all | async }}건 · 처리 완료 {{ totals.resolved | async }}건</p>`,
+    },
+    {
+      file: 'tickets-store.ts',
+      lines: 'L8-L33',
+      code: `@Injectable({ providedIn: 'root' })
+export class TicketsStore {
+  // …
+  readonly list = httpResource<Ticket[]>(() => ticketsUrl(conditions.rows))
+  // …
+}`,
+    },
+  ],
+  'track-index': [
+    {
+      file: 'ticket-list.ts',
+      lines: 'L45-L47',
+      code: `@for (ticket of current().items; track … $index …) {
+  <tr appTicketRow [ticket]="ticket" [selected]="ticket.id === listQuery.query().ticket"></tr>
+}`,
+    },
+    {
+      file: 'ticket-list.ts',
+      lines: 'L45-L47',
+      code: `@for (ticket of current().items; track … ticket.id) {
+  <tr appTicketRow [ticket]="ticket" [selected]="ticket.id === listQuery.query().ticket"></tr>
+}`,
+    },
+  ],
+  'linked-source': [
+    {
+      file: 'ticket-detail.ts',
+      lines: 'L82-L83',
+      code: `private readonly draft = …
+  linkedSignal({ source: () => this.ticket().id, computation: () => draftFrom(this.ticket()) })`,
+    },
+    {
+      file: 'ticket-detail.ts',
+      lines: 'L82-L84',
+      code: `private readonly draft = …
+  linkedSignal<Ticket, TicketDraft>({ source: this.ticket, computation: (ticket, previous) => previous?.source.id === ticket.id ? previous.value : draftFrom(ticket) })`,
+    },
+  ],
+  'reuse-detail': [
+    {
+      file: 'app.ts',
+      lines: 'L26-L28',
+      code: `@if (selected(); as ticket) {
+  <app-ticket-detail [ticket]="ticket" />
+}`,
+    },
+    {
+      file: 'app.ts',
+      lines: 'L30-L52',
+      code: `@for (ticket of selectedTickets(); track ticket.id) {
+  <app-ticket-detail [ticket]="ticket" />
+}
+// …
+protected readonly selectedTickets = computed(() => {
+  const ticket = this.selected()
+  return ticket ? [ticket] : []
+})`,
+    },
+  ],
+}
+
+function HabitCode() {
+  return (
+    <ExperimentCode summary="습관 변형별 코드">
+      <p>습관 코드와 권하는 코드는 같은 소스에 있고, 주소의 <code>variant</code> 값이 하나를 고릅니다. <code>…</code>는 생략한 줄이거나 그 값을 보는 조건입니다.</p>
+      {frameworks.flatMap((framework) => Object.entries(variants[framework]).filter(([, { kind }]) => kind === 'habit').map(([id, { label }]) => (
+        <CodeGroup key={id} title={`${frameworkLabels[framework]} · ${label}`}>
+          {habitCode[id].map(({ file, lines, code }, index) => (
+            <CodeExcerpt key={index} label={index ? '권하는 코드' : '습관 코드'} href={repositoryPath(`frameworks/${framework}/experiments/framework-tickets/${file}#${lines}`)} file={file} code={code} />
+          ))}
+        </CodeGroup>
+      )))}
+    </ExperimentCode>
+  )
+}
+
 export function FrameworkOptions() {
   return (
     <>
@@ -24,6 +135,7 @@ export function FrameworkOptions() {
         { label: 'Angular 22', description: 'signal, httpResource, Signal Forms, Router를 씁니다. 라우터·폼·HTTP가 같은 버전으로 함께 배포됩니다.' },
       ]} />
       <p>세 후보는 CSS, 모의 API, 시드 데이터, 검증 함수가 같습니다. 습관 변형은 React 습관을 그대로 옮긴 코드로, 직접 해보기의 ‘변형’에서 고릅니다. React의 <code>memo</code>와 Vue의 href 문자열 변형은 습관이 아니라 다시 그리는 범위를 비교하는 최적화 빌드입니다.</p>
+      <HabitCode />
     </>
   )
 }

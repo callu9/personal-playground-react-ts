@@ -196,6 +196,36 @@ export function ExperimentOptions({ title, items }: { title?: string; items: rea
   )
 }
 
+/** Under 선택지: the code that differs between candidates, closed until asked for so the Playground stays near the top. */
+export function ExperimentCode({ summary, children }: { summary: string; children: ReactNode }) {
+  return (
+    <details className={styles.code}>
+      <summary>{summary}</summary>
+      {children}
+    </details>
+  )
+}
+
+/** Excerpts to read against each other: side by side on a wide screen, stacked on a phone. A child that wraps several excerpts keeps them in one column. */
+export function CodeGroup({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className={styles.codeGroup} role="group" aria-label={title}>
+      <h3>{title}</h3>
+      <div className={styles.codeGrid}>{children}</div>
+    </div>
+  )
+}
+
+/** `href` points at the lines the code was taken from, and `file` is the link's text. An elided part is written as `…`. */
+export function CodeExcerpt({ label, href, file, code }: { label: ReactNode; href: string; file: string; code: string }) {
+  return (
+    <figure className={styles.excerpt}>
+      <figcaption>{label} <a href={href}>{file}</a></figcaption>
+      <pre><code>{code}</code></pre>
+    </figure>
+  )
+}
+
 export function ExperimentWorkbench({ children }: { children: ReactNode }) {
   return <div className={styles.workbench}>{children}</div>
 }

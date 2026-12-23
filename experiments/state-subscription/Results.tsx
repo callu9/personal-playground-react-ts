@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { aggregate } from '../../docs/experiments/state-subscription/evidence/state-subscription-benchmark.json'
-import { reportSection } from '../shared/experiment-documents'
-import { ExperimentComparison, ExperimentCriteria, ExperimentOptions } from '../shared/ExperimentPage'
+import { reportSection, repositoryPath } from '../shared/experiment-documents'
+import { CodeExcerpt, CodeGroup, ExperimentCode, ExperimentComparison, ExperimentCriteria, ExperimentOptions } from '../shared/ExperimentPage'
 import { approachLabels, placementLabels, type Approach, type Interaction, type Placement, type Settings } from './contract'
 
 interface InpRow { kind: string; approach: Approach; placement: Placement; rows: number; interaction: Interaction; cpuRate: number; loads: number; inpMs: number }
@@ -16,6 +16,46 @@ const approachDescription: Record<Approach, ReactNode> = {
   'zustand-selector': <><code>{'useStore((state) => …)'}</code>로 필요한 값만 구독합니다.</>,
 }
 
+const source = (file: string, lines: string) => ({ href: repositoryPath(`experiments/state-subscription/${file}#${lines}`), file })
+
+// Copied from the linked lines; tests/code-excerpts.spec.ts compares each one with its source.
+const approachCode: Record<Approach, { lines: string; code: string }> = {
+  'context-one': {
+    lines: 'L22-L34',
+    code: `const Context = createContext<State>(null as never)
+// …
+useIsWon: () => useContext(Context).isWon,
+useSelected: (id) => useContext(Context).selectedId === id,
+useToggle: () => useContext(Context).toggle,
+useSelect: () => useContext(Context).select,`,
+  },
+  'context-split': {
+    lines: 'L39-L54',
+    code: `const Unit = createContext(true)
+const Selected = createContext<string | null>(null)
+const Actions = createContext<Pick<State, 'toggle' | 'select'>>(null as never)
+// …
+useIsWon: () => useContext(Unit),
+useSelected: (id) => useContext(Selected) === id,
+useToggle: () => useContext(Actions).toggle,
+useSelect: () => useContext(Actions).select,`,
+  },
+  'zustand-full': {
+    lines: 'L68-L71',
+    code: `useIsWon: () => useStore().isWon,
+useSelected: (id) => useStore().selectedId === id,
+useToggle: () => useStore().toggle,
+useSelect: () => useStore().select,`,
+  },
+  'zustand-selector': {
+    lines: 'L76-L79',
+    code: `useIsWon: () => useStore((state) => state.isWon),
+useSelected: (id) => useStore((state) => state.selectedId === id),
+useToggle: () => useStore((state) => state.toggle),
+useSelect: () => useStore((state) => state.select),`,
+  },
+}
+
 export function StateOptions() {
   return (
     <>
@@ -24,6 +64,43 @@ export function StateOptions() {
         { label: placementLabels.row, description: '행이 구독합니다. 상태가 바뀌면 이름·차트·금액·버튼이 함께 다시 렌더링됩니다.' },
         { label: placementLabels.leaf, description: <>행은 <code>{'memo'}</code>로 고정하고 금액 셀과 선택 버튼이 구독합니다.</> },
       ]} />
+      <ExperimentCode summary="후보별 구독 코드">
+        <CodeGroup title="구독 방식별 훅">
+          {approaches.map((id) => <CodeExcerpt key={id} label={approachLabels[id]} {...source('bindings.tsx', approachCode[id].lines)} code={approachCode[id].code} />)}
+        </CodeGroup>
+        <CodeGroup title="구독 위치별 행 컴포넌트">
+          <CodeExcerpt label={placementLabels.row} {...source('screen.tsx', 'L41-L57')} code={`function SubscribedRow({ stock }: { stock: Stock }) {
+  renders.row++
+  const isWon = useIsWon()
+  const selected = useSelected(stock.code)
+  const select = useSelect()
+  return (
+    <li className={styles.row} data-selected={selected}>
+      {/* … */}
+      <span className={styles.amount}>{formatAmount(stock.currentPrice, isWon)}</span>
+      {/* … */}
+    </li>
+  )
+}`} />
+          <div>
+            <CodeExcerpt label={`${placementLabels.leaf} · 행`} {...source('screen.tsx', 'L60-L73')} code={`const LeafRow = memo(function LeafRow({ stock }: { stock: Stock }) {
+  renders.row++
+  return (
+    <li className={styles.row}>
+      {/* … */}
+      <Amount krw={stock.currentPrice} />
+      {/* … */}
+      <SelectButton id={stock.code} />
+    </li>
+  )
+})`} />
+            <CodeExcerpt label={`${placementLabels.leaf} · 금액 셀`} {...source('screen.tsx', 'L28-L31')} code={`function Amount({ krw }: { krw: number }) {
+  renders.amount++
+  return <span className={styles.amount}>{formatAmount(krw, useIsWon())}</span>
+}`} />
+          </div>
+        </CodeGroup>
+      </ExperimentCode>
     </>
   )
 }
